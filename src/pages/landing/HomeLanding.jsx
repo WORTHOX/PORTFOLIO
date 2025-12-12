@@ -242,7 +242,6 @@ export default function HomeLanding({ isPreloaderActive, hasLandingIntroPlayed, 
                                     <span>Creative Developer</span>
                                     <span className="hidden md:inline text-[var(--color-neon-purple)]">|</span>
                                     <span>Problem Solver</span>
-                                    <span className="hidden md:inline text-[var(--color-neon-purple)]">|</span>
                                 </div>
 
                                 <p className="mt-4 text-sm md:text-base text-gray-400 max-w-lg font-sans leading-relaxed">
