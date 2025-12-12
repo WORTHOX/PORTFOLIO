@@ -23,53 +23,51 @@ export default function Layout({ children, isLoading, hasLandingIntroPlayed }) {
         navigate(routes[nextIndex]);
     };
 
-    // Hide navigation on loading OR on Info pages
-    const showNav = !isLoading && !isInfoPage;
+    // Hide navigation on loading (only).
+    // Note: We now control Bottom Nav visibility separately.
+    const showNav = !isLoading;
 
     // Determine navbar text color based on page
-    const isDarkPage = location.pathname === '/' || location.pathname === '/contact' || location.pathname === '/projects' || location.pathname === '/interests' || location.pathname === '/works';
+    const isDarkPage = location.pathname === '/' || location.pathname === '/contact' || location.pathname === '/projects' || location.pathname === '/interests' || location.pathname === '/works' || isInfoPage;
     const navTextColor = isDarkPage ? 'text-white' : 'text-black';
     const navHoverColor = isDarkPage ? 'hover:text-gray-300' : 'hover:text-gray-600';
     const navLineColor = isDarkPage ? 'bg-white' : 'bg-black';
 
     return (
         <div className="relative min-h-screen">
-            {/* Top Navigation - Hidden during preloader AND on Info pages */}
+            {/* Top Navigation - Visible even on Info pages */}
             {showNav && (
                 <nav className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-8 py-6 pointer-events-none">
-                    {/* 
-                        Use FadeContent to handle the fade-out logic.
-                        1. Appear instantly (duration 0, delay 0)
-                        2. Disappear after 1.5s (to match Hero transition start)
-                        3. Only vanish on Home/Playground pages
-                    */}
-                    {(location.pathname === '/') ? (
-                        // If we have already played the landing intro, don't show the navbar name on Home
-                        // because the Hero content name "Sumit Prasad" is already visible.
-                        !hasLandingIntroPlayed ? (
-                            <FadeContent
-                                blur={true}
-                                duration={0} // Appear instantly
-                                initialOpacity={0}
-                                delay={0}
-                                disappearAfter={1500} // Wait 1.5s
-                                disappearDuration={500} // Then fade out
-                                className={`text-2xl font-bebas tracking-wider ${navTextColor} pointer-events-auto`}
-                            >
-                                <Link to="/">Sumit Prasad</Link>
-                            </FadeContent>
+                    {/* LEFT SIDE: Name or Return Button */}
+                    <div className="flex items-center gap-4 pointer-events-auto">
+                        {/* Standard Name Logic */}
+                        {(location.pathname === '/') ? (
+                            !hasLandingIntroPlayed ? (
+                                <FadeContent
+                                    blur={true}
+                                    duration={0}
+                                    initialOpacity={0}
+                                    delay={0}
+                                    disappearAfter={1500}
+                                    disappearDuration={500}
+                                    className={`text-2xl font-bebas tracking-wider ${navTextColor}`}
+                                >
+                                    <Link to="/">Sumit Prasad</Link>
+                                </FadeContent>
+                            ) : (
+                                // Invisible placeholder to keep alignment
+                                <div className={`text-2xl font-bebas tracking-wider text-transparent select-none pointer-events-none`}>
+                                    Sumit Prasad
+                                </div>
+                            )
                         ) : (
-                            // Placeholder to keep "Contact Us" on the right when name is hidden
-                            <div className={`text-2xl font-bebas tracking-wider text-transparent select-none pointer-events-none`}>
-                                Sumit Prasad
+                            <div className={`text-2xl font-bebas tracking-wider ${navTextColor}`}>
+                                <Link to="/">Sumit Prasad</Link>
                             </div>
-                        )
-                    ) : (
-                        <div className={`text-2xl font-bebas tracking-wider ${navTextColor} pointer-events-auto`}>
-                            <Link to="/">Sumit Prasad</Link>
-                        </div>
-                    )}
+                        )}
+                    </div>
 
+                    {/* RIGHT SIDE: Contact Link */}
                     <Link
                         to="/contact"
                         className={`flex items-center gap-2 text-sm uppercase tracking-wider ${navTextColor} ${navHoverColor} transition-colors pointer-events-auto`}
@@ -83,8 +81,8 @@ export default function Layout({ children, isLoading, hasLandingIntroPlayed }) {
             {/* Page Content */}
             {children}
 
-            {/* Bottom Navigation - Hidden during preloader AND on Info pages */}
-            {showNav && (
+            {/* Bottom Navigation - Hidden on Info pages */}
+            {showNav && !isInfoPage && (
                 <nav className="fixed bottom-8 left-1/2 -translate-x-1/2 z-50">
                     <div className="flex items-center gap-1 bg-black/20 backdrop-blur-md rounded-full px-6 py-3 border border-white/10">
                         <button

@@ -1,42 +1,92 @@
-import React, { useRef } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import { OrbitControls, PerspectiveCamera, MeshTransmissionMaterial, Float, Environment } from '@react-three/drei';
+import { PerspectiveCamera, MeshTransmissionMaterial, Float, Environment } from '@react-three/drei';
 import * as THREE from 'three';
 import { motion } from "framer-motion";
+import { useNavigate } from 'react-router-dom';
 import FadeContent from "../../components/FadeContent";
 
 // The "Artifact" - Octahedron (Diamond/Gem)
-function WorkArtifact() {
+function WorkArtifact({ scrollProgress }) {
     const meshRef = useRef();
     const groupRef = useRef();
     const { mouse } = useThree();
 
     useFrame((state) => {
-        if (groupRef.current) {
+        if (!groupRef.current) return;
+
+        if (scrollProgress < 0.05) {
+            // Idle State (Mirrored)
             const targetRotationY = mouse.x * 0.5;
             const targetRotationX = -mouse.y * 0.2;
             groupRef.current.rotation.y = THREE.MathUtils.lerp(groupRef.current.rotation.y, targetRotationY, 0.1);
             groupRef.current.rotation.x = THREE.MathUtils.lerp(groupRef.current.rotation.x, targetRotationX, 0.1);
-        }
-        if (meshRef.current) {
-            // Slow, steady rotation for a premium look
-            meshRef.current.rotation.y += 0.005;
-            meshRef.current.position.y = Math.sin(state.clock.elapsedTime * 0.5) * 0.1;
+
+            if (meshRef.current) {
+                meshRef.current.rotation.y += 0.002;
+                meshRef.current.position.y = Math.sin(state.clock.elapsedTime * 0.5) * 0.1;
+                meshRef.current.scale.setScalar(1);
+            }
+            // Start at LEFT side
+            groupRef.current.position.set(-2.5, 0, 0);
+            groupRef.current.rotation.z = 0;
+        } else {
+            // MIRRORED SPIRAL TRANSITION
+            const t = scrollProgress;
+
+            // Spiral Params
+            const theta = t * Math.PI * 1.5;
+            const currentTheta = -theta;
+
+            // Tight Growth
+            const spiralRadius = 2.5 * Math.exp(0.08 * theta);
+
+            // Raw Positions (MIRRORED X)
+            // Normal was: spiralRadius * cos
+            // Mirrored: -1 * ...
+            const rawX = -1 * (spiralRadius * Math.cos(currentTheta));
+            const rawZ = (spiralRadius * Math.sin(currentTheta)) * 0.4; // Z depth stays same (Back is Back)
+
+            // Center Force (Lerp to X=0, Z=6.5)
+            const centerStrength = Math.pow(t, 3);
+            const finalX = THREE.MathUtils.lerp(rawX, 0, centerStrength);
+            const finalZ = THREE.MathUtils.lerp(rawZ, 6.5, centerStrength);
+
+            groupRef.current.position.x = finalX;
+            groupRef.current.position.z = finalZ;
+            groupRef.current.position.y = 0;
+
+            // Rotation
+            groupRef.current.rotation.x = 0;
+            groupRef.current.rotation.z = 0;
+            // Spin opposite direction for mirror feel? Or same?
+            groupRef.current.rotation.y = -t * Math.PI * 4;
+
+            // Expansion
+            if (meshRef.current) {
+                if (t > 0.96) {
+                    const explosionT = (t - 0.96) * 25;
+                    const scale = 1 + (explosionT * 80);
+                    meshRef.current.scale.setScalar(scale);
+                } else {
+                    meshRef.current.scale.setScalar(1);
+                }
+            }
         }
     });
 
     return (
-        <group ref={groupRef}>
-            <Float speed={1.5} rotationIntensity={0.2} floatIntensity={0.5}>
+        <group ref={groupRef} position={[-2.5, 0, 0]}>
+            <Float speed={scrollProgress < 0.1 ? 1.5 : 0} rotationIntensity={scrollProgress < 0.1 ? 0.2 : 0} floatIntensity={scrollProgress < 0.1 ? 0.5 : 0}>
                 <mesh ref={meshRef}>
                     <octahedronGeometry args={[2.5, 0]} />
                     <MeshTransmissionMaterial
                         backside
                         samples={16}
                         thickness={0.5}
-                        chromaticAberration={0.4}
+                        chromaticAberration={0.4 + (scrollProgress * 2)}
                         anisotropy={0.3}
-                        distortion={0.2}
+                        distortion={0.2 + (scrollProgress * 2)}
                         distortionScale={0.3}
                         temporalDistortion={0.1}
                         color="#00fa9a" // Medium Spring Green
@@ -44,10 +94,9 @@ function WorkArtifact() {
                         roughness={0.1}
                     />
                 </mesh>
-                {/* Wireframe overlay */}
                 <mesh scale={[1.01, 1.01, 1.01]}>
                     <octahedronGeometry args={[2.5, 0]} />
-                    <meshBasicMaterial color="#ccffcc" wireframe transparent opacity={0.1} />
+                    <meshBasicMaterial color="#ccffcc" wireframe transparent opacity={0.1 + scrollProgress} />
                 </mesh>
             </Float>
         </group>
@@ -66,24 +115,53 @@ function SceneLighting() {
 }
 
 export default function WorksLanding() {
+    const navigate = useNavigate();
+    const [scrollProgress, setScrollProgress] = useState(0);
+    const [hasNavigated, setHasNavigated] = useState(false);
+
+    useEffect(() => {
+        const handleScroll = () => {
+            const totalScroll = document.documentElement.scrollHeight - window.innerHeight;
+            const currentScroll = window.scrollY;
+            const progress = Math.min(Math.max(currentScroll / totalScroll, 0), 1);
+            setScrollProgress(progress);
+
+            if (progress > 0.99 && !hasNavigated) {
+                setHasNavigated(true);
+                navigate('/works/info');
+            }
+        };
+        window.addEventListener('scroll', handleScroll);
+        return () => window.removeEventListener('scroll', handleScroll);
+    }, [hasNavigated, navigate]);
+
+    const uiOpacity = Math.max(0, 1 - (scrollProgress * 2.5));
+    const whiteoutOpacity = Math.max(0, (scrollProgress - 0.9) * 10);
+
     return (
-        <div className="w-full h-screen bg-[#020b0a] relative overflow-hidden flex items-center">
-            {/* Background Gradient - Deep Emerald/Dark Teal */}
-            <div className="absolute inset-0 bg-gradient-to-b from-[#021a15] via-[#020b0a] to-[#011410] opacity-90 z-0"></div>
-            {/* Subtle Texture Overlay */}
-            <div className="absolute inset-0 opacity-10 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] z-0 mix-blend-overlay"></div>
+        <div className="relative w-full h-[350vh] bg-[#020b0a]">
+            {/* 1. FIXED BACKGROUND */}
+            <div className="fixed inset-0 z-0">
+                <div className="absolute inset-0 bg-gradient-to-b from-[#021a15] via-[#020b0a] to-[#011410] opacity-90 z-[-1]"></div>
+                <div className="absolute inset-0 opacity-10 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] z-[-1] mix-blend-overlay"></div>
 
-            {/* UI Overlay - Mirrored Layout (Right Content) */}
-            <div className="relative z-10 w-full max-w-7xl mx-auto px-8 grid grid-cols-1 lg:grid-cols-5 h-full pointer-events-none">
+                <Canvas>
+                    <PerspectiveCamera makeDefault position={[0, 0, 8]} />
+                    <SceneLighting />
+                    <WorkArtifact scrollProgress={scrollProgress} />
+                </Canvas>
+            </div>
 
-                {/* Left Column: Space for 3D Artifact (2/5 cols) */}
+            {/* 2. FIXED UI (Mirrored Layout) */}
+            <div
+                className="fixed inset-0 z-10 w-full max-w-7xl mx-auto px-8 grid grid-cols-1 lg:grid-cols-5 h-screen pointer-events-none transition-opacity duration-100"
+                style={{ opacity: uiOpacity }}
+            >
+                {/* Left Column: Empty (Mirror) */}
                 <div className="col-span-1 lg:col-span-2"></div>
 
-                {/* Right Column: Text Content (3/5 cols) */}
+                {/* Right Column: Text Content */}
                 <motion.div
-                    initial={{ opacity: 0, x: 20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 1, ease: "easeOut" }}
                     className="col-span-1 lg:col-span-3 flex flex-col justify-between h-full pointer-events-auto pl-4 md:pl-0 py-24 md:py-32 lg:pr-12 text-right items-end"
                 >
                     <div className="flex flex-col justify-center space-y-2 items-end">
@@ -110,7 +188,6 @@ export default function WorksLanding() {
                                 Professional <br />
                                 <span className="relative inline-block text-transparent bg-clip-text bg-gradient-to-r from-emerald-400 via-cyan-400 to-lime-400 animate-gradient-x pb-2">
                                     Internships
-                                    {/* Noise Texture Overlay */}
                                     <span className="absolute inset-0 bg-repeat opacity-20 pointer-events-none mix-blend-overlay" style={{ backgroundImage: 'url("data:image/svg+xml,%3Csvg viewBox=%220 0 200 200%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Cfilter id=%22noise%22%3E%3CfeTurbulence type=%22fractalNoise%22 baseFrequency=%220.65%22 numOctaves=%223%22 stitchTiles=%22stitch%22/%3E%3C/filter%3E%3Crect width=%22100%25%22 height=%22100%25%22 filter=%22url(%23noise)%22 opacity=%220.5%22/%3E%3C/svg%3E")' }}></span>
                                 </span>
                             </motion.h1>
@@ -130,7 +207,10 @@ export default function WorksLanding() {
                     </div>
 
                     <div className="mt-6">
-                        <div className="inline-flex items-center gap-2 cursor-pointer opacity-60 hover:opacity-100 transition-opacity">
+                        <div
+                            className="inline-flex items-center gap-2 cursor-pointer opacity-60 hover:opacity-100 transition-opacity"
+                            onClick={() => window.scrollTo({ top: window.innerHeight, behavior: 'smooth' })}
+                        >
                             <span className="text-xs font-mono text-[#00fa9a] whitespace-nowrap leading-tight animate-pulse">
                                 Scroll To Experience
                             </span>
@@ -139,18 +219,11 @@ export default function WorksLanding() {
                 </motion.div>
             </div>
 
-            {/* 3D Scene Layer */}
-            <div className="absolute inset-0 z-0">
-                <Canvas>
-                    <PerspectiveCamera makeDefault position={[0, 0, 8]} />
-                    <SceneLighting />
-                    {/* Mirrored Position: Left Side */}
-                    <group position={[-2.5, 0, 0]}>
-                        <WorkArtifact />
-                    </group>
-                    <OrbitControls enableZoom={false} enablePan={false} enableRotate={false} />
-                </Canvas>
-            </div>
+            {/* 3. WHITEOUT */}
+            <div
+                className="fixed inset-0 bg-white z-50 pointer-events-none"
+                style={{ opacity: whiteoutOpacity }}
+            />
         </div>
     );
 }

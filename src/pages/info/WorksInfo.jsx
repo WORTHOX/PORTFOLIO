@@ -27,7 +27,7 @@ export default function WorksInfo() {
                 </div>
             </div>
 
-            <ScrollToNext nextPath="/interests" nextName="Interests" />
+            <ScrollToNext nextPath="/projects" nextName="Projects" />
         </div>
     );
 }

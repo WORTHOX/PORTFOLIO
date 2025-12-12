@@ -25,7 +25,7 @@ export default function InterestsInfo() {
                 </div>
             </div>
 
-            <ScrollToNext nextPath="/" nextName="Back to Home" />
+            <ScrollToNext nextPath="/contact" nextName="Contact Me" />
         </div>
     );
 }

@@ -1,43 +1,88 @@
-import React, { useRef } from 'react';
+import React, { useRef, useState, useEffect } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import { OrbitControls, PerspectiveCamera, MeshTransmissionMaterial, Float, Environment } from '@react-three/drei';
+import { PerspectiveCamera, MeshTransmissionMaterial, Float, Environment } from '@react-three/drei';
 import * as THREE from 'three';
 import { motion } from "framer-motion";
+import { useNavigate } from 'react-router-dom';
 import FadeContent from "../../components/FadeContent";
 
 // The "Artifact" - TorusKnot (Organic/Creative)
-function InterestArtifact() {
+function InterestArtifact({ scrollProgress }) {
     const meshRef = useRef();
     const groupRef = useRef();
     const { mouse } = useThree();
 
     useFrame((state) => {
-        if (groupRef.current) {
+        if (!groupRef.current) return;
+
+        if (scrollProgress < 0.05) {
+            // Idle State
             const targetRotationY = mouse.x * 0.5;
             const targetRotationX = -mouse.y * 0.2;
             groupRef.current.rotation.y = THREE.MathUtils.lerp(groupRef.current.rotation.y, targetRotationY, 0.1);
             groupRef.current.rotation.x = THREE.MathUtils.lerp(groupRef.current.rotation.x, targetRotationX, 0.1);
-        }
-        if (meshRef.current) {
-            // Complex rotation for a "funky" feel
-            meshRef.current.rotation.z = Math.sin(state.clock.elapsedTime * 0.3) * 0.2;
-            meshRef.current.rotation.x += 0.005;
-            meshRef.current.position.y = Math.sin(state.clock.elapsedTime * 0.6) * 0.15;
+
+            if (meshRef.current) {
+                meshRef.current.rotation.z = Math.sin(state.clock.elapsedTime * 0.3) * 0.2;
+                meshRef.current.rotation.x += 0.002;
+                meshRef.current.position.y = Math.sin(state.clock.elapsedTime * 0.6) * 0.15;
+                meshRef.current.scale.setScalar(1);
+            }
+            groupRef.current.position.set(-2.5, 0, 0);
+            groupRef.current.rotation.z = 0;
+        } else {
+            // MIRRORED SPIRAL TRANSITION
+            const t = scrollProgress;
+
+            // Spiral Params
+            const theta = t * Math.PI * 1.5;
+            const currentTheta = -theta;
+
+            // Tight Growth
+            const spiralRadius = 2.5 * Math.exp(0.08 * theta);
+
+            // Raw Positions (MIRRORED X)
+            const rawX = -1 * (spiralRadius * Math.cos(currentTheta));
+            const rawZ = (spiralRadius * Math.sin(currentTheta)) * 0.4;
+
+            // Center Force (Lerp to X=0, Z=6.5)
+            const centerStrength = Math.pow(t, 3);
+            const finalX = THREE.MathUtils.lerp(rawX, 0, centerStrength);
+            const finalZ = THREE.MathUtils.lerp(rawZ, 6.5, centerStrength);
+
+            groupRef.current.position.x = finalX;
+            groupRef.current.position.z = finalZ;
+            groupRef.current.position.y = 0;
+
+            groupRef.current.rotation.x = 0;
+            groupRef.current.rotation.z = 0;
+            groupRef.current.rotation.y = -t * Math.PI * 4;
+
+            // Expansion
+            if (meshRef.current) {
+                if (t > 0.96) {
+                    const explosionT = (t - 0.96) * 25;
+                    const scale = 1 + (explosionT * 80);
+                    meshRef.current.scale.setScalar(scale);
+                } else {
+                    meshRef.current.scale.setScalar(1);
+                }
+            }
         }
     });
 
     return (
-        <group ref={groupRef}>
-            <Float speed={2.5} rotationIntensity={0.3} floatIntensity={0.6}>
+        <group ref={groupRef} position={[-2.5, 0, 0]}>
+            <Float speed={scrollProgress < 0.1 ? 2.5 : 0} rotationIntensity={scrollProgress < 0.1 ? 0.3 : 0} floatIntensity={scrollProgress < 0.1 ? 0.6 : 0}>
                 <mesh ref={meshRef}>
                     <torusKnotGeometry args={[1.3, 0.4, 128, 32]} />
                     <MeshTransmissionMaterial
                         backside
                         samples={16}
                         thickness={0.5}
-                        chromaticAberration={0.6} // High aberration for funky look
+                        chromaticAberration={0.6 + (scrollProgress * 2)}
                         anisotropy={0.4}
-                        distortion={0.5}
+                        distortion={0.5 + (scrollProgress * 2)}
                         distortionScale={0.6}
                         temporalDistortion={0.2}
                         color="#ff00cc" // Neon Pink base
@@ -45,10 +90,9 @@ function InterestArtifact() {
                         roughness={0.15}
                     />
                 </mesh>
-                {/* Wireframe overlay - Cyan */}
                 <mesh scale={[1.02, 1.02, 1.02]}>
                     <torusKnotGeometry args={[1.3, 0.4, 128, 32]} />
-                    <meshBasicMaterial color="#00f3ff" wireframe transparent opacity={0.05} />
+                    <meshBasicMaterial color="#00f3ff" wireframe transparent opacity={0.05 + scrollProgress} />
                 </mesh>
             </Float>
         </group>
@@ -67,24 +111,53 @@ function SceneLighting() {
 }
 
 export default function InterestsLanding() {
+    const navigate = useNavigate();
+    const [scrollProgress, setScrollProgress] = useState(0);
+    const [hasNavigated, setHasNavigated] = useState(false);
+
+    useEffect(() => {
+        const handleScroll = () => {
+            const totalScroll = document.documentElement.scrollHeight - window.innerHeight;
+            const currentScroll = window.scrollY;
+            const progress = Math.min(Math.max(currentScroll / totalScroll, 0), 1);
+            setScrollProgress(progress);
+
+            if (progress > 0.99 && !hasNavigated) {
+                setHasNavigated(true);
+                navigate('/interests/info');
+            }
+        };
+        window.addEventListener('scroll', handleScroll);
+        return () => window.removeEventListener('scroll', handleScroll);
+    }, [hasNavigated, navigate]);
+
+    const uiOpacity = Math.max(0, 1 - (scrollProgress * 2.5));
+    const whiteoutOpacity = Math.max(0, (scrollProgress - 0.9) * 10);
+
     return (
-        <div className="w-full h-screen bg-[#030005] relative overflow-hidden flex items-center">
-            {/* Background Gradient - Funky Dark */}
-            <div className="absolute inset-0 bg-gradient-to-b from-[#1a001a] via-[#030005] to-[#0f0a00] opacity-90 z-0"></div>
-            {/* Vibrant Overlay */}
-            <div className="absolute inset-0 bg-gradient-to-tr from-pink-900/20 via-transparent to-yellow-900/20 z-0 mix-blend-screen"></div>
+        <div className="relative w-full h-[350vh] bg-[#030005]">
+            {/* 1. FIXED BACKGROUND */}
+            <div className="fixed inset-0 z-0">
+                <div className="absolute inset-0 bg-gradient-to-b from-[#1a001a] via-[#030005] to-[#0f0a00] opacity-90 z-[-1]"></div>
+                <div className="absolute inset-0 bg-gradient-to-tr from-pink-900/20 via-transparent to-yellow-900/20 z-[-1] mix-blend-screen"></div>
 
-            {/* UI Overlay - Mirrored Layout (Right Content) */}
-            <div className="relative z-10 w-full max-w-7xl mx-auto px-8 grid grid-cols-1 lg:grid-cols-5 h-full pointer-events-none">
+                <Canvas>
+                    <PerspectiveCamera makeDefault position={[0, 0, 8]} />
+                    <SceneLighting />
+                    <InterestArtifact scrollProgress={scrollProgress} />
+                </Canvas>
+            </div>
 
-                {/* Left Column: 3D Artifact */}
+            {/* 2. FIXED UI (Mirrored) */}
+            <div
+                className="fixed inset-0 z-10 w-full max-w-7xl mx-auto px-8 grid grid-cols-1 lg:grid-cols-5 h-screen pointer-events-none transition-opacity duration-100"
+                style={{ opacity: uiOpacity }}
+            >
+                {/* Left Column: Empty */}
                 <div className="col-span-1 lg:col-span-2"></div>
 
                 {/* Right Column: Content */}
                 <motion.div
-                    initial={{ opacity: 0, x: 20 }}
-                    animate={{ opacity: 1, x: 0 }}
-                    transition={{ duration: 1, ease: "easeOut" }}
                     className="col-span-1 lg:col-span-3 flex flex-col justify-between h-full pointer-events-auto pl-4 md:pl-0 py-24 md:py-32 lg:pr-12 text-right items-end"
                 >
                     <div className="flex flex-col justify-center space-y-2 items-end">
@@ -130,7 +203,10 @@ export default function InterestsLanding() {
                     </div>
 
                     <div className="mt-6">
-                        <div className="inline-flex items-center gap-2 cursor-pointer opacity-60 hover:opacity-100 transition-opacity">
+                        <div
+                            className="inline-flex items-center gap-2 cursor-pointer opacity-60 hover:opacity-100 transition-opacity"
+                            onClick={() => window.scrollTo({ top: window.innerHeight, behavior: 'smooth' })}
+                        >
                             <span className="text-xs font-mono text-[#ff00cc] whitespace-nowrap leading-tight animate-pulse">
                                 Scroll To Jam
                             </span>
@@ -139,17 +215,11 @@ export default function InterestsLanding() {
                 </motion.div>
             </div>
 
-            {/* 3D Scene */}
-            <div className="absolute inset-0 z-0">
-                <Canvas>
-                    <PerspectiveCamera makeDefault position={[0, 0, 8]} />
-                    <SceneLighting />
-                    <group position={[-2.5, 0, 0]}>
-                        <InterestArtifact />
-                    </group>
-                    <OrbitControls enableZoom={false} enablePan={false} enableRotate={false} />
-                </Canvas>
-            </div>
+            {/* 3. WHITEOUT */}
+            <div
+                className="fixed inset-0 bg-white z-50 pointer-events-none"
+                style={{ opacity: whiteoutOpacity }}
+            />
         </div>
     );
 }

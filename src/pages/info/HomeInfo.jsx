@@ -100,7 +100,7 @@ export default function HomeInfo() {
                 </motion.div>
             </div>
 
-            <ScrollToNext nextPath="/projects" nextName="Load Projects" />
+            <ScrollToNext nextPath="/works" nextName="Featured Works" />
         </div>
     );
 }
