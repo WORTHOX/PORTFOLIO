@@ -1,5 +1,6 @@
 import React from 'react';
 import ScrollToNext from '../../components/ScrollToNext';
+import Footer from '../../components/Footer';
 import TechStack from '../../components/TechStack';
 import { motion } from 'framer-motion';
 
@@ -100,6 +101,7 @@ export default function HomeInfo() {
                 </motion.div>
             </div>
 
+            <Footer />
             <ScrollToNext nextPath="/works" nextName="Featured Works" />
         </div>
     );

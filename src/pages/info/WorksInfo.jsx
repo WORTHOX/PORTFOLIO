@@ -1,6 +1,6 @@
 import React from 'react';
 import ScrollToNext from '../../components/ScrollToNext';
-
+import Footer from '../../components/Footer';
 
 export default function WorksInfo() {
     return (
@@ -27,6 +27,7 @@ export default function WorksInfo() {
                 </div>
             </div>
 
+            <Footer />
             <ScrollToNext nextPath="/projects" nextName="Projects" />
         </div>
     );
