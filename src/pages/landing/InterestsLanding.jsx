@@ -5,6 +5,7 @@ import * as THREE from 'three';
 import { motion } from "framer-motion";
 import { useNavigate } from 'react-router-dom';
 import FadeContent from "../../components/FadeContent";
+import useAutoScrollReset from '../../hooks/useAutoScrollReset';
 
 // The "Artifact" - TorusKnot (Organic/Creative)
 function InterestArtifact({ scrollProgress }) {
@@ -15,58 +16,55 @@ function InterestArtifact({ scrollProgress }) {
     useFrame((state) => {
         if (!groupRef.current) return;
 
-        if (scrollProgress < 0.05) {
-            // Idle State
-            const targetRotationY = mouse.x * 0.5;
-            const targetRotationX = -mouse.y * 0.2;
-            groupRef.current.rotation.y = THREE.MathUtils.lerp(groupRef.current.rotation.y, targetRotationY, 0.1);
-            groupRef.current.rotation.x = THREE.MathUtils.lerp(groupRef.current.rotation.x, targetRotationX, 0.1);
+        // UNIFIED ANIMATION LOGIC
+        const t = scrollProgress;
 
-            if (meshRef.current) {
-                meshRef.current.rotation.z = Math.sin(state.clock.elapsedTime * 0.3) * 0.2;
-                meshRef.current.rotation.x += 0.002;
-                meshRef.current.position.y = Math.sin(state.clock.elapsedTime * 0.6) * 0.15;
-                meshRef.current.scale.setScalar(1);
-            }
-            groupRef.current.position.set(-2.5, 0, 0);
-            groupRef.current.rotation.z = 0;
-        } else {
-            // MIRRORED SPIRAL TRANSITION
-            const t = scrollProgress;
+        // 1. Spiral Position
+        const theta = t * Math.PI * 1.5;
+        const currentTheta = -theta;
+        const spiralRadius = 2.5 * Math.exp(0.08 * theta);
 
-            // Spiral Params
-            const theta = t * Math.PI * 1.5;
-            const currentTheta = -theta;
+        // MIRRORED X
+        const rawX = -1 * (spiralRadius * Math.cos(currentTheta));
+        const rawZ = (spiralRadius * Math.sin(currentTheta)) * 0.4;
 
-            // Tight Growth
-            const spiralRadius = 2.5 * Math.exp(0.08 * theta);
+        const centerStrength = Math.pow(t, 3);
+        const finalX = THREE.MathUtils.lerp(rawX, 0, centerStrength);
+        const finalZ = THREE.MathUtils.lerp(rawZ, 6.5, centerStrength);
 
-            // Raw Positions (MIRRORED X)
-            const rawX = -1 * (spiralRadius * Math.cos(currentTheta));
-            const rawZ = (spiralRadius * Math.sin(currentTheta)) * 0.4;
+        // 2. Idle Influence
+        const idleStrength = Math.max(0, 1 - t * 10);
 
-            // Center Force (Lerp to X=0, Z=6.5)
-            const centerStrength = Math.pow(t, 3);
-            const finalX = THREE.MathUtils.lerp(rawX, 0, centerStrength);
-            const finalZ = THREE.MathUtils.lerp(rawZ, 6.5, centerStrength);
+        // 3. Apply Position
+        groupRef.current.position.x = finalX;
+        groupRef.current.position.z = finalZ;
+        groupRef.current.position.y = Math.sin(state.clock.elapsedTime * 0.5) * 0.1 * idleStrength;
 
-            groupRef.current.position.x = finalX;
-            groupRef.current.position.z = finalZ;
-            groupRef.current.position.y = 0;
+        // 4. Rotations
+        const spiralRotY = -t * Math.PI * 4; // Mirrored Spin
+        const mouseRotY = mouse.x * 0.5 * idleStrength;
+        const mouseRotX = -mouse.y * 0.2 * idleStrength;
 
-            groupRef.current.rotation.x = 0;
-            groupRef.current.rotation.z = 0;
-            groupRef.current.rotation.y = -t * Math.PI * 4;
+        groupRef.current.rotation.y = spiralRotY + mouseRotY;
+        groupRef.current.rotation.x = mouseRotX;
+        groupRef.current.rotation.z = 0;
+
+        // Mesh Logic
+        if (meshRef.current) {
+            // TorusKnot Special Animation (Z wobble + X spin)
+            meshRef.current.rotation.z = Math.sin(state.clock.elapsedTime * 0.3) * 0.2;
+            meshRef.current.rotation.x += 0.002;
+
+            // Idle bob
+            meshRef.current.position.y = Math.sin(state.clock.elapsedTime * 0.6) * 0.15 * idleStrength;
 
             // Expansion
-            if (meshRef.current) {
-                if (t > 0.96) {
-                    const explosionT = (t - 0.96) * 25;
-                    const scale = 1 + (explosionT * 80);
-                    meshRef.current.scale.setScalar(scale);
-                } else {
-                    meshRef.current.scale.setScalar(1);
-                }
+            if (t > 0.96) {
+                const explosionT = (t - 0.96) * 25;
+                const scale = 1 + (explosionT * 80);
+                meshRef.current.scale.setScalar(scale);
+            } else {
+                meshRef.current.scale.setScalar(1);
             }
         }
     });
@@ -110,10 +108,15 @@ function SceneLighting() {
     );
 }
 
+// ... (InterestArtifact component remains unchanged) ...
+
 export default function InterestsLanding() {
     const navigate = useNavigate();
     const [scrollProgress, setScrollProgress] = useState(0);
     const [hasNavigated, setHasNavigated] = useState(false);
+
+    // Auto-Scroll Reset Hook
+    // useAutoScrollReset(scrollProgress);
 
     useEffect(() => {
         const handleScroll = () => {

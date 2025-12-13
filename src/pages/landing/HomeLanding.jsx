@@ -15,86 +15,60 @@ function Monolith({ scrollProgress }) {
     useFrame((state, delta) => {
         if (!groupRef.current) return;
 
-        // ANIMATION LOGIC
-        // If progress is low (< 0.05), act like Idle
-        if (scrollProgress < 0.05) {
-            // Normal Mouse Follow (Idle)
-            // Need to dampen simple mouse movement
-            const targetRotationY = mouse.x * 0.5;
-            const targetRotationX = -mouse.y * 0.2;
-            groupRef.current.rotation.y = THREE.MathUtils.lerp(groupRef.current.rotation.y, targetRotationY, 0.1);
-            groupRef.current.rotation.x = THREE.MathUtils.lerp(groupRef.current.rotation.x, targetRotationX, 0.1);
+        // UNIFIED ANIMATION LOGIC (Smooth Blend)
+        const t = scrollProgress;
 
-            // Idle Float
-            if (meshRef.current) {
-                meshRef.current.position.y = Math.sin(state.clock.elapsedTime * 0.5) * 0.1;
-                meshRef.current.rotation.y += 0.002;
-                // Reset scale if we came back
+        // 1. Calculate Spiral Position (Valid from t=0)
+        // At t=0, theta=0, radius=2.5, x=2.5, z=0 (Matches Idle Start)
+        const theta = t * Math.PI * 1.5;
+        const thetaScale = 1 + (t * 1.5);
+        const currentTheta = -theta;
+        const spiralRadius = 2.5 * Math.exp(0.08 * theta);
+
+        const rawX = spiralRadius * Math.cos(currentTheta);
+        const rawZ = (spiralRadius * Math.sin(currentTheta)) * 0.4;
+
+        const centerStrength = Math.pow(t, 3);
+        const finalX = THREE.MathUtils.lerp(rawX, 0, centerStrength);
+        const finalZ = THREE.MathUtils.lerp(rawZ, 6.5, centerStrength);
+
+        // 2. Idle Influence (Fades out by 10% scroll)
+        const idleStrength = Math.max(0, 1 - t * 10);
+
+        // 3. Apply Transforms
+        groupRef.current.position.x = finalX;
+        groupRef.current.position.z = finalZ;
+        // Bobbing only from Idle
+        groupRef.current.position.y = Math.sin(state.clock.elapsedTime * 0.5) * 0.1 * idleStrength;
+
+        // Rotations: Blend Spiral Spin + Mouse Tilt
+        // Spiral Spin
+        const spiralRotY = t * Math.PI * 4;
+
+        // Mouse Tilt (Direct mapping for stability during transition)
+        const mouseRotY = mouse.x * 0.5 * idleStrength;
+        const mouseRotX = -mouse.y * 0.2 * idleStrength;
+
+        groupRef.current.rotation.y = spiralRotY + mouseRotY;
+        groupRef.current.rotation.x = mouseRotX;
+        groupRef.current.rotation.z = 0;
+
+        // Mesh Internal Animation
+        if (meshRef.current) {
+            // Constant Spin
+            meshRef.current.rotation.y += 0.002;
+
+            // Idle Float (Opposite bob for complexity?) or just keep it simple
+            // Let's keep the internal Y bob from the idle logic, but scaled
+            meshRef.current.position.y = Math.sin(state.clock.elapsedTime * 0.5) * 0.1 * idleStrength;
+
+            // Whiteout Expansion
+            if (t > 0.96) {
+                const explosionT = (t - 0.96) * 25;
+                const scale = 1 + (explosionT * 80);
+                meshRef.current.scale.setScalar(scale);
+            } else {
                 meshRef.current.scale.setScalar(1);
-            }
-            // Reset Position (Idle State)
-            groupRef.current.position.set(2.5, 0, 0);
-            groupRef.current.rotation.z = 0;
-        }
-        else {
-            // XZ-PLANE SPIRAL TRANSITION (Keyboard Plane)
-            const t = scrollProgress;
-
-            // Parameters for the path
-            // Reduced angle range for a "smaller" loop
-            const theta = t * Math.PI * 1.5;
-
-            // Radius expansion - Slower growth
-            const thetaScale = 1 + (t * 1.5);
-
-            // Modified Golden Spiral for XZ Plane
-            const currentTheta = -theta;
-
-            // Tighten the spiral growth
-            const spiralRadius = 2.5 * Math.exp(0.08 * theta);
-
-            // Calculate Raw Spiral Positions
-            const rawX = spiralRadius * Math.cos(currentTheta);
-            // Squeeze Z-axis to prevent going "too much back"
-            // Multiply by 0.4 to flatten the depth of the loop even further
-            const rawZ = (spiralRadius * Math.sin(currentTheta)) * 0.4;
-
-            // CENTER FORCE:
-            // As we get closer to the end (t > 0.5), we want to force the X position to 0
-            // so it aligns with the camera for the "Screen Cover" effect.
-            // Lerp from "raw spiral X" to "0".
-
-            const centerStrength = Math.pow(t, 3); // Strong ease-in to center logic at the end
-            const finalX = THREE.MathUtils.lerp(rawX, 0, centerStrength);
-
-            // Z Logic: We want it to end right in front of the camera (Cam Z=8)
-            // Raw spiral Z might not be enough.
-            // Let's blend raw Z with a forceful approach to Z=6.5
-            const finalZ = THREE.MathUtils.lerp(rawZ, 6.5, centerStrength);
-
-            // Apply calculated positions
-            groupRef.current.position.x = finalX;
-            groupRef.current.position.z = finalZ;
-            groupRef.current.position.y = 0; // "Vertical only" means stays on this plane
-
-            // ROTATION: "Stays the way as it is"
-            // Means UPRIGHT. Rotation only on Y axis (spinning).
-            groupRef.current.rotation.x = 0;
-            groupRef.current.rotation.z = 0;
-
-            // Spin on Y axis nicely
-            groupRef.current.rotation.y = t * Math.PI * 4;
-
-            // WHITE OUT EXPLOSION
-            if (meshRef.current) {
-                // Trigger explosion slightly later, when it's centered
-                if (t > 0.96) {
-                    const explosionT = (t - 0.96) * 25;
-                    const scale = 1 + (explosionT * 80); // Bigger scale to ensure coverage
-                    meshRef.current.scale.setScalar(scale);
-                } else {
-                    meshRef.current.scale.setScalar(1);
-                }
             }
         }
     });
@@ -145,6 +119,9 @@ export default function HomeLanding({ isPreloaderActive, hasLandingIntroPlayed, 
     const navigate = useNavigate();
     const [scrollProgress, setScrollProgress] = useState(0);
     const [hasNavigated, setHasNavigated] = useState(false);
+
+    // Auto-Scroll Reset Hook
+    // useAutoScrollReset(scrollProgress);
 
     // NATIVE SCROLL ENGINE
     useEffect(() => {

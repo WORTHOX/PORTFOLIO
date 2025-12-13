@@ -1,5 +1,5 @@
 import { useEffect, useState, useRef } from 'react';
-import { motion } from 'motion/react';
+import { motion } from 'framer-motion';
 
 export default function DecryptedText({
     text,
@@ -13,6 +13,8 @@ export default function DecryptedText({
     parentClassName = '',
     encryptedClassName = '',
     animateOn = 'hover',
+    animate = false, // Added to support manual trigger
+    reveal = true, // Added: Control when to start the sequential reveal (while allowing scrambling)
     ...props
 }) {
     const [displayText, setDisplayText] = useState(text);
@@ -26,7 +28,7 @@ export default function DecryptedText({
         let interval;
         let currentIteration = 0;
 
-        const getNextIndex = (revealedSet) => {
+        const getNextIndex = revealedSet => {
             const textLength = text.length;
             switch (revealDirection) {
                 case 'start':
@@ -91,12 +93,17 @@ export default function DecryptedText({
             }
         };
 
-        if (isHovering) {
+        if (isHovering || animate) { // Trigger on hover OR animate prop
             setIsScrambling(true);
             interval = setInterval(() => {
                 setRevealedIndices(prevRevealed => {
                     if (sequential) {
                         if (prevRevealed.size < text.length) {
+                            if (!reveal) {
+                                // If reveal is false, just scramble without advancing
+                                setDisplayText(shuffleText(text, prevRevealed));
+                                return prevRevealed;
+                            }
                             const nextIndex = getNextIndex(prevRevealed);
                             const newRevealed = new Set(prevRevealed);
                             newRevealed.add(nextIndex);
@@ -128,12 +135,12 @@ export default function DecryptedText({
         return () => {
             if (interval) clearInterval(interval);
         };
-    }, [isHovering, text, speed, maxIterations, sequential, revealDirection, characters, useOriginalCharsOnly]);
+    }, [isHovering, animate, reveal, text, speed, maxIterations, sequential, revealDirection, characters, useOriginalCharsOnly]); // Added animate and reveal to deps
 
     useEffect(() => {
         if (animateOn !== 'view' && animateOn !== 'both') return;
 
-        const observerCallback = (entries) => {
+        const observerCallback = entries => {
             entries.forEach(entry => {
                 if (entry.isIntersecting && !hasAnimated) {
                     setIsHovering(true);
@@ -170,7 +177,7 @@ export default function DecryptedText({
     return (
         <motion.span
             ref={containerRef}
-            className={`inline-block whitespace-pre-wrap ${parentClassName}`}
+            className={`inline - block whitespace - pre - wrap ${parentClassName} `}
             {...hoverProps}
             {...props}
         >
@@ -178,7 +185,7 @@ export default function DecryptedText({
 
             <span aria-hidden="true">
                 {displayText.split('').map((char, index) => {
-                    const isRevealedOrDone = revealedIndices.has(index) || !isScrambling || !isHovering;
+                    const isRevealedOrDone = revealedIndices.has(index) || !isScrambling || (!isHovering && !animate);
 
                     return (
                         <span key={index} className={isRevealedOrDone ? className : encryptedClassName}>

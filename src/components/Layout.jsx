@@ -65,6 +65,26 @@ export default function Layout({ children, isLoading, hasLandingIntroPlayed }) {
                                 <Link to="/">Sumit Prasad</Link>
                             </div>
                         )}
+
+                        {/* Return Button for Info Pages - Right side of Name */}
+                        {isInfoPage && (
+                            <button
+                                onClick={() => {
+                                    const parentPath = location.pathname.replace('/info', '').replace('/home', '/');
+                                    const target = parentPath === '' ? '/' : parentPath;
+                                    navigate(target);
+                                }}
+                                className={`group flex flex-col items-start justify-center ml-4 text-[10px] font-mono tracking-widest uppercase ${navTextColor} opacity-60 hover:opacity-100 transition-opacity leading-tight text-left`}
+                            >
+                                <span className="opacity-70">Return to</span>
+                                <span className="font-bold border-b border-transparent group-hover:border-current transition-all">
+                                    {location.pathname.includes('home') ? 'Home' :
+                                        location.pathname.includes('works') ? 'Works' :
+                                            location.pathname.includes('projects') ? 'Projects' :
+                                                location.pathname.includes('interests') ? 'Interests' : 'Page'}
+                                </span>
+                            </button>
+                        )}
                     </div>
 
                     {/* RIGHT SIDE: Contact Link */}

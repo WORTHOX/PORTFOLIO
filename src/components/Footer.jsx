@@ -68,18 +68,18 @@ const Footer = () => {
                 {/* Column 2: Navigation */}
                 <div className="col-span-1 flex flex-col gap-4">
                     <span className="text-gray-500 mb-2">Explore</span>
-                    <Link to="/works" className="hover:text-gray-300 transition-colors">Selected Works</Link>
-                    <Link to="/projects" className="hover:text-gray-300 transition-colors">Projects</Link>
-                    <Link to="/interests" className="hover:text-gray-300 transition-colors">Interests</Link>
+                    <Link to="/works/info" className="hover:text-gray-300 transition-colors">Selected Works</Link>
+                    <Link to="/projects/info" className="hover:text-gray-300 transition-colors">Projects</Link>
+                    <Link to="/interests/info" className="hover:text-gray-300 transition-colors">Interests</Link>
                     <Link to="/contact" className="hover:text-gray-300 transition-colors">Contact</Link>
                 </div>
 
                 {/* Column 3: Socials */}
                 <div className="col-span-1 flex flex-col gap-4">
                     <span className="text-gray-500 mb-2">Socials</span>
-                    <a href="#" target="_blank" rel="noopener noreferrer" className="hover:text-gray-300 transition-colors">Instagram</a>
-                    <a href="#" target="_blank" rel="noopener noreferrer" className="hover:text-gray-300 transition-colors">LinkedIn</a>
-                    <a href="#" target="_blank" rel="noopener noreferrer" className="hover:text-gray-300 transition-colors">Github</a>
+                    <a href="https://www.instagram.com/_sumit_2853/" target="_blank" rel="noopener noreferrer" className="hover:text-gray-300 transition-colors">Instagram</a>
+                    <a href="https://www.linkedin.com/in/sumitprasadwork/" target="_blank" rel="noopener noreferrer" className="hover:text-gray-300 transition-colors">LinkedIn</a>
+                    <a href="https://github.com/WORTHOX" target="_blank" rel="noopener noreferrer" className="hover:text-gray-300 transition-colors">Github</a>
                 </div>
 
                 {/* Column 4: Context */}
@@ -90,7 +90,7 @@ const Footer = () => {
                         Crafting digital experiences that merge technical precision with artistic intuition.
                     </p>
                 </div>
-            </div>
+            </motion.div>
 
             {/* Background Texture Overlay */}
             <div className="absolute inset-0 opacity-10 pointer-events-none bg-[url('https://grainy-gradients.vercel.app/noise.svg')] mix-blend-overlay"></div>
