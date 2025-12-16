@@ -34,6 +34,7 @@ body {
   overflow-x: hidden;
   background-color: var(--color-dark-bg);
   color: #e0e0e0;
+  overscroll-behavior-x: none;
 }
 
 /* Hide Scrollbar */

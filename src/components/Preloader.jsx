@@ -85,7 +85,7 @@ const Preloader = ({ loading, name = "Sumit", duration = 4.0, onFinish }) => {
             tl.fromTo(
                 underlineRef.current,
                 { width: "0%" },
-                { width: "100%", duration: 0.8, ease: "power3.out" },
+                { width: "100%", duration: 0.9, ease: "power3.out" },
                 3.6 // Start slightly before end
             );
 

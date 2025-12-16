@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import { useNavigate } from 'react-router-dom';
 import FadeContent from "../../components/FadeContent";
 import useAutoScrollReset from '../../hooks/useAutoScrollReset';
+import L3Bg from '../../assets/images/backgrounds/L3.jpg'; // Corrected: L3 Background for 3rd Page (Projects)
 
 // The "Artifact" - Icosahedron (Geometric Complexity)
 function ProjectArtifact({ scrollProgress }) {
@@ -140,9 +141,28 @@ export default function ProjectsLanding() {
     return (
         <div className="relative w-full h-[350vh] bg-[#050505]">
             {/* 1. FIXED BACKGROUND */}
+            {/* 1. FIXED BACKGROUND */}
             <div className="fixed inset-0 z-0">
-                <div className="absolute inset-0 bg-gradient-to-b from-[#1a1a1a] via-[#14100b] to-[#0a0a0a] opacity-90 z-[-1]"></div>
-                <div className="absolute inset-0 opacity-10 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] z-[-1] mix-blend-overlay"></div>
+                {/* Experimental Background Image (Alive) */}
+                <div className="absolute inset-0 z-[-2] overflow-hidden">
+                    <motion.img
+                        src={L3Bg}
+                        alt=""
+                        className="w-full h-full object-cover"
+                        initial={{ scale: 1, opacity: 0.5 }}
+                        animate={{
+                            scale: [1, 1.15, 1],
+                            opacity: [0.5, 0.85, 0.5],
+                        }}
+                        transition={{
+                            duration: 22,
+                            repeat: Infinity,
+                            ease: "easeInOut"
+                        }}
+                    />
+                </div>
+                {/* Background Gradient overlay */}
+                <div className="absolute inset-0 bg-gradient-to-b from-[#1a1a1a]/90 via-[#14100b]/60 to-[#0a0a0a]/90 z-[-1]"></div>
 
                 <Canvas>
                     <PerspectiveCamera makeDefault position={[0, 0, 8]} />

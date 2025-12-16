@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import { useNavigate } from 'react-router-dom';
 import FadeContent from "../../components/FadeContent";
 import useAutoScrollReset from '../../hooks/useAutoScrollReset';
+import L4Bg from '../../assets/images/backgrounds/L4.jpg'; // Experimental: L4 Background
 
 // The "Artifact" - TorusKnot (Organic/Creative)
 function InterestArtifact({ scrollProgress }) {
@@ -141,8 +142,26 @@ export default function InterestsLanding() {
         <div className="relative w-full h-[350vh] bg-[#030005]">
             {/* 1. FIXED BACKGROUND */}
             <div className="fixed inset-0 z-0">
-                <div className="absolute inset-0 bg-gradient-to-b from-[#1a001a] via-[#030005] to-[#0f0a00] opacity-90 z-[-1]"></div>
-                <div className="absolute inset-0 bg-gradient-to-tr from-pink-900/20 via-transparent to-yellow-900/20 z-[-1] mix-blend-screen"></div>
+                {/* Experimental Background Image (Alive) */}
+                <div className="absolute inset-0 z-[-2] overflow-hidden">
+                    <motion.img
+                        src={L4Bg}
+                        alt=""
+                        className="w-full h-full object-cover"
+                        initial={{ scale: 1, opacity: 0.5 }}
+                        animate={{
+                            scale: [1, 1.15, 1],
+                            opacity: [0.5, 0.85, 0.5],
+                        }}
+                        transition={{
+                            duration: 18,
+                            repeat: Infinity,
+                            ease: "easeInOut"
+                        }}
+                    />
+                </div>
+                {/* Background Gradient overlay */}
+                <div className="absolute inset-0 bg-gradient-to-b from-[#1a001a]/90 via-[#030005]/60 to-[#0f0a00]/90 z-[-1]"></div>
 
                 <Canvas>
                     <PerspectiveCamera makeDefault position={[0, 0, 8]} />

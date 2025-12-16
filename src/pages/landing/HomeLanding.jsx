@@ -5,6 +5,8 @@ import * as THREE from 'three';
 import { motion } from "framer-motion";
 import { useNavigate } from 'react-router-dom';
 import FadeContent from "../../components/FadeContent";
+import L1Bg from '../../assets/images/backgrounds/L1.jpg'; // Experimental: L1 Background
+
 
 // PROPS for Monolith: passing scrollProgress directly
 function Monolith({ scrollProgress }) {
@@ -156,9 +158,26 @@ export default function HomeLanding({ isPreloaderActive, hasLandingIntroPlayed, 
 
             {/* 1. FIXED 3D BACKGROUND (Stays in place) */}
             <div className="fixed inset-0 z-0">
-                {/* Background Gradient */}
-                <div className="absolute inset-0 bg-gradient-to-b from-gray-800/80 via-black to-gray-900 opacity-90 z-[-1]"></div>
-                <div className="absolute inset-0 bg-gradient-to-br from-blue-900/20 via-transparent to-blue-950/30 z-[-1]"></div>
+                {/* Experimental Background Image (Alive) */}
+                <div className="absolute inset-0 z-[-2] overflow-hidden">
+                    <motion.img
+                        src={L1Bg}
+                        alt=""
+                        className="w-full h-full object-cover scale-x-[-1]"
+                        initial={{ scale: 1, opacity: 0.5 }}
+                        animate={{
+                            scale: [1, 1.15, 1],
+                            opacity: [0.5, 0.85, 0.5],
+                        }}
+                        transition={{
+                            duration: 20,
+                            repeat: Infinity,
+                            ease: "easeInOut"
+                        }}
+                    />
+                </div>
+                {/* Background Gradient overlay (Dark Shade) */}
+                <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/40 to-black/90 z-[-1]"></div>
 
                 <Canvas>
                     <PerspectiveCamera makeDefault position={[0, 0, 8]} />

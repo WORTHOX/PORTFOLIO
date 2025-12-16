@@ -22,17 +22,21 @@ function AppContent() {
   const location = useLocation();
   const [hasPreloaderRun, setHasPreloaderRun] = useState(false);
   const [hasLandingIntroPlayed, setHasLandingIntroPlayed] = useState(false);
+  // Separate state for user interaction to trigger fullscreen
+  const [hasUserInteracted, setHasUserInteracted] = useState(false);
   const [isLoading, setIsLoading] = useState(location.pathname === '/' && !hasPreloaderRun);
 
   useEffect(() => {
+    // If we're on home and preloader hasn't run, we want to load.
+    // BUT we wait for user interaction first to trigger fullscreen.
     if (location.pathname === '/' && !hasPreloaderRun) {
       setIsLoading(true);
     } else {
       setIsLoading(false);
-      // If we are on any other page, mark preloader as "run/skipped"
-      // so it doesn't appear when navigating back to Home
       if (location.pathname !== '/') {
         setHasPreloaderRun(true);
+        // If user navigated directly to another page, we might miss fullscreen trigger.
+        setHasUserInteracted(true);
       }
     }
   }, [location.pathname, hasPreloaderRun]);
@@ -42,52 +46,84 @@ function AppContent() {
     setHasPreloaderRun(true);
   };
 
+  const handleEnterExperience = async () => {
+    try {
+      if (!document.fullscreenElement) {
+        await document.documentElement.requestFullscreen();
+      }
+    } catch (err) {
+      console.error("Error attempting to enable fullscreen:", err);
+    }
+    setHasUserInteracted(true);
+  };
+
   return (
     <div className="antialiased text-white bg-black min-h-screen">
       <ScrollToTop />
 
-      {/* Show Preloader on initial load */}
-      {isLoading && location.pathname === '/' && (
+      {/* 
+        Step 1: User Interaction Trigger (Fullscreen)
+        Show this ONLY if we are supposed to load (Home) AND haven't interacted yet AND preloader hasn't finished 
+      */}
+      {isLoading && location.pathname === '/' && !hasUserInteracted && (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black">
+          <button
+            onClick={handleEnterExperience}
+            className="px-8 py-3 text-sm tracking-[0.2em] uppercase border border-white/20 hover:bg-white hover:text-black transition-colors duration-300 font-light"
+          >
+            Enter Experience
+          </button>
+        </div>
+      )}
+
+      {/* 
+        Step 2: Preloader 
+        Only show AFTER user interacted (clicked Enter) 
+      */}
+      {isLoading && location.pathname === '/' && hasUserInteracted && (
         <div className="fixed inset-0 z-50 bg-black">
           <Preloader
             loading={isLoading}
             name="Sumit"
-            duration={2.5}
+            duration={4.0}
             onFinish={handlePreloaderFinish}
           />
         </div>
       )}
 
-      <Layout isLoading={isLoading} hasLandingIntroPlayed={hasLandingIntroPlayed}>
-        <Routes>
-          {/* Home Redirect */}
-          <Route path="/home" element={<Navigate to="/" replace />} />
+      {/* Main Content (Hidden while waiting for enter or loading) */}
+      <div className={isLoading || (location.pathname === '/' && !hasUserInteracted) ? "opacity-0" : "opacity-100 transition-opacity duration-1000"}>
+        <Layout isLoading={isLoading} hasLandingIntroPlayed={hasLandingIntroPlayed}>
+          <Routes>
+            {/* Home Redirect */}
+            <Route path="/home" element={<Navigate to="/" replace />} />
 
-          {/* Home Landing */}
-          <Route
-            path="/"
-            element={
-              <HomeLanding
-                isPreloaderActive={isLoading}
-                hasLandingIntroPlayed={hasLandingIntroPlayed}
-                setHasLandingIntroPlayed={setHasLandingIntroPlayed}
-              />
-            }
-          />
+            {/* Home Landing */}
+            <Route
+              path="/"
+              element={
+                <HomeLanding
+                  isPreloaderActive={isLoading}
+                  hasLandingIntroPlayed={hasLandingIntroPlayed}
+                  setHasLandingIntroPlayed={setHasLandingIntroPlayed}
+                />
+              }
+            />
 
-          {/* Info Pages */}
-          <Route path="/home/info" element={<HomeInfo />} />
-          <Route path="/projects/info" element={<ProjectsInfo />} />
-          <Route path="/works/info" element={<WorksInfo />} />
-          <Route path="/interests/info" element={<InterestsInfo />} />
+            {/* Info Pages */}
+            <Route path="/home/info" element={<HomeInfo />} />
+            <Route path="/projects/info" element={<ProjectsInfo />} />
+            <Route path="/works/info" element={<WorksInfo />} />
+            <Route path="/interests/info" element={<InterestsInfo />} />
 
-          {/* Landing Pages */}
-          <Route path="/projects" element={<ProjectsLanding />} />
-          <Route path="/works" element={<WorksLanding />} />
-          <Route path="/interests" element={<InterestsLanding />} />
-          <Route path="/contact" element={<ContactUsLanding />} />
-        </Routes>
-      </Layout>
+            {/* Landing Pages */}
+            <Route path="/projects" element={<ProjectsLanding />} />
+            <Route path="/works" element={<WorksLanding />} />
+            <Route path="/interests" element={<InterestsLanding />} />
+            <Route path="/contact" element={<ContactUsLanding />} />
+          </Routes>
+        </Layout>
+      </div>
     </div>
   );
 }
