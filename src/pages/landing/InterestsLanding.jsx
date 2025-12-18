@@ -6,7 +6,7 @@ import { motion } from "framer-motion";
 import { useNavigate } from 'react-router-dom';
 import FadeContent from "../../components/FadeContent";
 import useAutoScrollReset from '../../hooks/useAutoScrollReset';
-import L4Bg from '../../assets/images/backgrounds/L4.jpg'; // Experimental: L4 Background
+import L4Bg from '../../assets/images/backgrounds/L4a.jpg'; // Experimental: L4 Background
 
 // The "Artifact" - TorusKnot (Organic/Creative)
 function InterestArtifact({ scrollProgress }) {

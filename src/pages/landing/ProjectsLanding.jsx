@@ -6,7 +6,7 @@ import { motion } from "framer-motion";
 import { useNavigate } from 'react-router-dom';
 import FadeContent from "../../components/FadeContent";
 import useAutoScrollReset from '../../hooks/useAutoScrollReset';
-import L3Bg from '../../assets/images/backgrounds/L3.jpg'; // Corrected: L3 Background for 3rd Page (Projects)
+import L3Bg from '../../assets/images/backgrounds/L3a.jpg'; // Corrected: L3 Background for 3rd Page (Projects)
 
 // The "Artifact" - Icosahedron (Geometric Complexity)
 function ProjectArtifact({ scrollProgress }) {
@@ -149,6 +149,7 @@ export default function ProjectsLanding() {
                         src={L3Bg}
                         alt=""
                         className="w-full h-full object-cover"
+                        style={{ filter: 'sepia(0.4) saturate(1.4) hue-rotate(-10deg) brightness(0.8) contrast(1.1)' }}
                         initial={{ scale: 1, opacity: 0.5 }}
                         animate={{
                             scale: [1, 1.15, 1],
@@ -161,8 +162,9 @@ export default function ProjectsLanding() {
                         }}
                     />
                 </div>
-                {/* Background Gradient overlay */}
-                <div className="absolute inset-0 bg-gradient-to-b from-[#1a1a1a]/90 via-[#14100b]/60 to-[#0a0a0a]/90 z-[-1]"></div>
+                {/* Background Gradient overlay (Mars Sand/Brownish Tint) */}
+                <div className="absolute inset-0 bg-gradient-to-b from-[#1a0f05]/90 via-[#3d2b1f]/50 to-[#0f0a05]/90 z-[-1] mix-blend-overlay"></div>
+                <div className="absolute inset-0 bg-black/40 z-[-1]"></div>
 
                 <Canvas>
                     <PerspectiveCamera makeDefault position={[0, 0, 8]} />

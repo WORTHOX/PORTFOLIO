@@ -5,7 +5,7 @@ import * as THREE from 'three';
 import { motion } from "framer-motion";
 import { useNavigate } from 'react-router-dom';
 import FadeContent from "../../components/FadeContent";
-import L1Bg from '../../assets/images/backgrounds/L1.jpg'; // Experimental: L1 Background
+import L1Bg from '../../assets/images/backgrounds/L1b.jpg'; // Experimental: L1 Background
 
 
 // PROPS for Monolith: passing scrollProgress directly
