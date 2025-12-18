@@ -60,9 +60,12 @@ A high-performance, immersive 3D portfolio website crafted to showcase creative 
 *   `src/hooks`: Custom React hooks for behavior management.
 *   `src/assets`: Static assets and media.
 
-## ⚠️ Performance Note
+## ⚠️ Precaution & System Requirements
 
-This website utilizes advanced WebGL graphics and heavy animation threads. A device with hardware acceleration enabled is recommended for the intended 60fps experience.
+**This portfolio is a graphics-intensive application.** 
+To experience the immersive 3D environments, fluid simulations, and complex animations as intended, a **High-Spec Computer** with dedicated graphics acceleration is strongly recommended. 
+
+Running this on low-end devices or without hardware acceleration enabled may result in lower frame rates or reduced visual fidelity.
 
 ---
-© 2024 Sumit Prasad. All Rights Reserved.
+© 2025 Sumit Prasad. All Rights Reserved.
