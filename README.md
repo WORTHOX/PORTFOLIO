@@ -4,7 +4,7 @@
 
 ### *Where Code Meets Chaos (and a lot of floating particles)*
 
-![Welcome](src/assets/images/backgrounds/L5a.jpg)
+![Welcome](src/assets/images/readme_banner.png)
 
 </div>
 
