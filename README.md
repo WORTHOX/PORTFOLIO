@@ -1,72 +1,85 @@
-# Sumit Prasad - Creative Resume / Portfolio
+<div align="center">
 
-A high-performance, immersive 3D portfolio website crafted to showcase creative engineering and design. Built with the latest web technologies to deliver a cinematic user experience.
+# 🧠 Sumit's Digital Mind Palace
 
-![Portfolio Banner](./public/thumbnail.png)
+### *Where Code Meets Chaos (and a lot of floating particles)*
 
-## ✨ Key Features
+![Welcome](src/assets/images/backgrounds/L5a.jpg)
 
-*   **Cinematic Preloader**: A custom-built, 4-second staged loading sequence featuring:
-    *   **Sequential Text Decryption**: "Matrix-style" character scrambling and revealing effect using custom hooks.
-    *   **Liquid Fill & Glitch Effects**: SVG-based liquid animations and chromatic aberration glitches.
-    *   **Synched Audio/Visuals**: Precise GSAP timelines coordinating text, progress bars, and screen transitions.
-*   **3D Interactive Monolith**: A central floating 3D artifact (Three.js/R3F) that responds to user interaction and scroll state.
-*   **Agentic UI**: A futuristic, data-driven interface with "Status" panels, live clocks, and dynamic location tracking.
-*   **Smart Gliding Navbar**: Context-aware global navigation that intuitively hides on scroll down to maximize content visibility and reappears on demand.
-*   **Smooth Navigation**: optimized client-side routing with `AnimatePresence` for seamless page transitions.
-*   **Responsive Design**: Fully adapted for desktop and mobile experiences, maintaining visual fidelity across devices.
-
-## 🛠️ Tech Stack & Dependencies
-
-### Core
-*   **React 18** + **Vite**: For lightning-fast development and optimized production builds.
-*   **TailwindCSS**: For rapid, utility-first styling and responsive layouts.
-
-### Animation & Graphics
-*   **GSAP (GreenSock)**: Handling complex sequenced animations (Preloader timelines, refined easings).
-*   **Framer Motion**: Powering UI element transitions, entrance/exit animations, and state-based motion.
-*   **Three.js / @react-three/fiber**: Rendering the high-fidelity 3D scene and post-processing effects.
-
-### Logic & Hooks
-*   custom **`useAutoScrollReset`**: Ensuring scroll stability across route changes.
-*   **`DecryptedText` Component**: A specialized component for granular control over text scrambling/descrambling effects.
-
-## 🚀 How to Run Locally
-
-1.  **Clone the repository:**
-    ```bash
-    git clone https://github.com/WORTHOX/PORTFOLIO.git
-    cd PORTFOLIO
-    ```
-
-2.  **Install Dependencies:**
-    ```bash
-    npm install
-    # or
-    yarn install
-    ```
-
-3.  **Start the Development Server:**
-    ```bash
-    npm run dev
-    ```
-
-4.  **Open in Browser:**
-    Navigate to `http://localhost:5173`
-
-## 📂 Project Structure
-
-*   `src/components`: Reusable UI blocks (Preloader, DecryptedText, Layout).
-*   `src/pages`: Feature-specific landing pages (Home, Works, Interests).
-*   `src/hooks`: Custom React hooks for behavior management.
-*   `src/assets`: Static assets and media.
-
-## ⚠️ Precaution & System Requirements
-
-**This portfolio is a graphics-intensive application.** 
-To experience the immersive 3D environments, fluid simulations, and complex animations as intended, a **High-Spec Computer** with dedicated graphics acceleration is strongly recommended. 
-
-Running this on low-end devices or without hardware acceleration enabled may result in lower frame rates or reduced visual fidelity.
+</div>
 
 ---
-© 2025 Sumit Prasad. All Rights Reserved.
+
+## 👋 Welocme, Traveler!
+
+Yes, **you**. The person staring at a screen wondering, "Is this just another portfolio?"
+
+**Spoiler:** No. It's a portal. A glitchy, shiny, highly animated portal into my brain.
+
+I built this place because plain resumes are boring, and frankly, I wanted to see if I could make your GPU sweat a little. This isn't just a list of my skills; it's a **cinematic experience** where I show off everything I can do—from 3D wizardry to making text scramble like you're in a hacker movie.
+
+---
+
+## 📸 A Sneak Peek Inside
+
+Imagine walking into a room where gravity is optional and the walls are made of code. That's the vibe here.
+
+### 🌌 The "I Build Cool Stuff" Visuals
+I gathered some of the coolest pixels I could find to make sure your eyes are entertained while you scroll.
+
+<div align="center">
+  <img src="src/assets/images/backgrounds/L1e.jpg" width="45%" alt="Atmosphere" />
+  &nbsp;
+  <img src="src/assets/images/backgrounds/L4f.jpg" width="45%" alt="Vibes" />
+</div>
+
+> *"It's like The Matrix, but with better CSS."* — Me, probably.
+
+---
+
+## 🕵️‍♂️ What's Actually in Here?
+
+If you manage to stop staring at the sparkly animations, you'll find:
+
+*   **Project Showcases**: The actual work I do (yes, I do real work).
+*   **The "Contact Me" Portal**: A form so smooth it feels like DMs, but professional.
+*   **My Interests**: A peek into what fuels this creative madness.
+*   **Easter Eggs**: Maybe? Maybe not. You'll have to click around to find out.
+
+---
+
+## ⚠️ WARNING: Heavy Machinery
+
+**Listen closely.** This website is powered by **React, Three.js, and pure caffeine**.
+
+It is designed to be **IMMERSIVE**. That means if you open this on a toaster, your toaster might get warm.
+
+*   **Recommended**: A nice laptop or desktop with a GPU that purrs.
+*   **Not Recommended**: Your grandma's iPad from 2013.
+
+> *We are not responsible for melted CPUs, mind-crushing awe, or sudden urges to hire me immediately.*
+
+---
+
+## 🛠️ How to Run This (For the Nerds)
+
+Want to see how the sausage is made? Clone it. Break it. Fix it.
+
+```bash
+# 1. Steal the code (legally)
+git clone https://github.com/WORTHOX/PORTFOLIO.git
+
+# 2. Feed the beast
+npm install
+
+# 3. Press the "Go" button
+npm run dev
+```
+
+---
+
+### *Made with ❤️, ☕, and 📉 < 1% sleep by Sumit Prasad.*
+
+<div align="center">
+    <img src="src/assets/images/backgrounds/L2a.jpg" height="200" style="border-radius: 20px;" />
+</div>
