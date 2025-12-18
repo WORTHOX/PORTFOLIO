@@ -1,11 +1,22 @@
 import React from "react";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { motion } from "framer-motion";
+import { motion, useScroll, useMotionValueEvent } from "framer-motion";
 import FadeContent from "./FadeContent";
 
 export default function Layout({ children, isLoading, hasLandingIntroPlayed }) {
     const location = useLocation();
     const navigate = useNavigate();
+    const [hidden, setHidden] = React.useState(false);
+    const { scrollY } = useScroll();
+
+    useMotionValueEvent(scrollY, "change", (latest) => {
+        const previous = scrollY.getPrevious();
+        if (latest > previous && latest > 50) {
+            setHidden(true);
+        } else {
+            setHidden(false);
+        }
+    });
 
     // Check if current page is an Info page
     const isInfoPage = location.pathname.includes('/info');
@@ -37,7 +48,15 @@ export default function Layout({ children, isLoading, hasLandingIntroPlayed }) {
         <div className="relative min-h-screen">
             {/* Top Navigation - Visible even on Info pages */}
             {showNav && (
-                <nav className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-8 py-6 pointer-events-none">
+                <motion.nav
+                    variants={{
+                        visible: { y: 0 },
+                        hidden: { y: "-100%" },
+                    }}
+                    animate={isInfoPage && hidden ? "hidden" : "visible"}
+                    transition={{ duration: 0.3, ease: "easeInOut" }}
+                    className="fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-8 py-6 pointer-events-none"
+                >
                     {/* LEFT SIDE: Name or Return Button */}
                     <div className="flex items-center gap-4 pointer-events-auto">
                         {/* Standard Name Logic */}
@@ -95,7 +114,7 @@ export default function Layout({ children, isLoading, hasLandingIntroPlayed }) {
                         Contact Us
                         <span>→</span>
                     </Link>
-                </nav>
+                </motion.nav>
             )}
 
             {/* Page Content */}

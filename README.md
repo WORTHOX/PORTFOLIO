@@ -12,6 +12,7 @@ A high-performance, immersive 3D portfolio website crafted to showcase creative 
     *   **Synched Audio/Visuals**: Precise GSAP timelines coordinating text, progress bars, and screen transitions.
 *   **3D Interactive Monolith**: A central floating 3D artifact (Three.js/R3F) that responds to user interaction and scroll state.
 *   **Agentic UI**: A futuristic, data-driven interface with "Status" panels, live clocks, and dynamic location tracking.
+*   **Smart Gliding Navbar**: Context-aware global navigation that intuitively hides on scroll down to maximize content visibility and reappears on demand.
 *   **Smooth Navigation**: optimized client-side routing with `AnimatePresence` for seamless page transitions.
 *   **Responsive Design**: Fully adapted for desktop and mobile experiences, maintaining visual fidelity across devices.
 

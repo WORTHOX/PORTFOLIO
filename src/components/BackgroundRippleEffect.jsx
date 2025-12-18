@@ -1,5 +1,4 @@
 import React, { useMemo, useRef, useState, useEffect } from "react";
-import { cn } from "../lib/utils";
 
 export const BackgroundRippleEffect = () => {
     const [clickedCell, setClickedCell] = useState(null);
@@ -64,10 +63,8 @@ export const BackgroundRippleEffect = () => {
                         return (
                             <div
                                 key={idx}
-                                className={cn(
-                                    "cell relative border-[0.5px] border-[#1a1a1a] transition-colors duration-300 will-change-transform",
-                                    clickedCell && "animate-cell-ripple [animation-fill-mode:none]"
-                                )}
+                                className={`cell relative border-[0.5px] border-[#1a1a1a] transition-colors duration-300 will-change-transform ${clickedCell ? "animate-cell-ripple [animation-fill-mode:none]" : ""
+                                    }`}
                                 style={{
                                     backgroundColor: isHovered
                                         ? "rgba(0, 243, 255, 0.15)"
