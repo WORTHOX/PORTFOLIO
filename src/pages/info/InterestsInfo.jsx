@@ -18,13 +18,13 @@ const SectionHeader = ({ title, subtitle, color = "text-rose-400" }) => (
     </div>
 );
 
-const InterestCard = ({ icon, title, description, delay, large }) => (
+const InterestCard = ({ icon, title, description, delay, large, tall }) => (
     <motion.div
         initial={{ opacity: 0, scale: 0.9 }}
         whileInView={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.5, delay }}
         viewport={{ once: true }}
-        className={`group relative border border-white/10 bg-black/40 backdrop-blur-sm p-8 hover:border-rose-500/30 transition-all duration-300 ${large ? 'md:col-span-2' : ''}`}
+        className={`group relative border border-white/10 bg-black/40 backdrop-blur-sm p-8 hover:border-rose-500/30 transition-all duration-300 ${large ? 'md:col-span-2' : ''} ${tall ? 'md:row-span-2' : ''}`}
     >
         <div className="absolute top-0 right-0 p-4 opacity-20 group-hover:opacity-100 transition-opacity duration-300">
             <div className="text-rose-500 text-4xl">{icon}</div>
@@ -61,7 +61,7 @@ export default function InterestsInfo() {
                 <section className="mb-32">
                     <SectionHeader title="PURSUITS" subtitle="PERSONAL INTERESTS" />
 
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-16">
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-16 auto-rows-fr">
                         <InterestCard
                             icon={<FaMapMarkedAlt />}
                             title="The Nomad Soul"
@@ -71,18 +71,18 @@ export default function InterestsInfo() {
                         />
 
                         <InterestCard
-                            icon={<FaCube />}
-                            title="Algorithmic Speed"
-                            description="Fascination with permutations. Solving 2x2 to 5x5, Megaminx, and Gear Cubes. It's hands-on algorithm execution and pattern recognition."
-                            delay={0.2}
-                        />
-
-                        <InterestCard
                             icon={<FaPalette />}
                             title="Creative Synergy"
                             description="A fusion of digital culture and traditional art. From the narratives of Anime and open-world gaming to sketching and keyboard composition. I find harmony in blending strategy, storytelling, and sound."
+                            delay={0.2}
+                            tall={true}
+                        />
+
+                        <InterestCard
+                            icon={<FaCube />}
+                            title="Algorithmic Speed"
+                            description="Fascination with permutations. Solving 2x2 to 5x5, Megaminx, and Gear Cubes. It's hands-on algorithm execution and pattern recognition."
                             delay={0.3}
-                            large={true}
                         />
 
                         <InterestCard
