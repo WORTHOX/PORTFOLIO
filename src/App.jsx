@@ -4,6 +4,7 @@ import Layout from "./components/Layout";
 import ScrollToTop from "./components/ScrollToTop";
 import { LenisProvider } from './components/LenisContext';
 import Preloader from './components/Preloader';
+import CustomCursor from './components/CustomCursor';
 
 // Landing Pages
 import HomeLanding from "./pages/landing/HomeLanding";
@@ -59,6 +60,7 @@ function AppContent() {
 
   return (
     <div className="antialiased text-white bg-black min-h-screen">
+      <CustomCursor />
       <ScrollToTop />
 
       {/* 

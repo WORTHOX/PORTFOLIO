@@ -6,7 +6,7 @@ import { motion } from "framer-motion";
 import { useNavigate } from 'react-router-dom';
 import FadeContent from "../../components/FadeContent";
 import useAutoScrollReset from '../../hooks/useAutoScrollReset';
-import L2Bg from '../../assets/images/backgrounds/L2a.jpg'; // Corrected: L2 Background for 2nd Page (Works)
+import L2Bg from '../../assets/images/backgrounds/L2f.jpeg'; // Corrected: L2 Background for 2nd Page (Works)
 
 // The "Artifact" - Octahedron (Diamond/Gem)
 function WorkArtifact({ scrollProgress }) {

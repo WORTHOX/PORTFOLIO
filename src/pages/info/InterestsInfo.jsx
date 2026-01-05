@@ -5,82 +5,94 @@ import { motion } from 'framer-motion';
 import { FaMusic, FaUsers, FaLightbulb, FaHeart } from 'react-icons/fa';
 import L4fBg from '../../assets/images/backgrounds/L4f.jpg';
 
-const SectionTitle = ({ children }) => (
-    <h2 className="text-2xl md:text-3xl font-bebas tracking-wider text-white mb-8 flex items-center gap-3">
-        {children}
-        <span className="flex-grow h-[1px] bg-gradient-to-r from-[var(--color-neon-cyan)] to-transparent opacity-50"></span>
-    </h2>
+// --- COMPONENTS ---
+const SectionHeader = ({ title, subtitle, color = "text-rose-400" }) => (
+    <div className="mb-16 md:mb-24 relative pl-4 md:pl-0 border-l-2 border-white/10 md:border-none">
+        <h2 className="text-5xl md:text-8xl font-bebas text-white opacity-90 leading-none">{title}</h2>
+        <div className={`absolute -bottom-4 left-0 md:left-2 w-24 h-1 bg-gradient-to-r from-rose-500 to-transparent`}></div>
+        {subtitle && <div className={`absolute top-0 left-6 md:left-2 text-sm font-mono ${color} uppercase tracking-widest translate-y-2 md:-translate-y-full`}>{subtitle}</div>}
+    </div>
 );
 
-// Helper Component
-const InterestCard = ({ icon, title, description }) => (
+const InterestCard = ({ icon, title, description, delay, large }) => (
     <motion.div
-        whileHover={{ scale: 1.02 }}
-        className="bg-[#0a0a0a]/80 backdrop-blur-sm border border-[#222] p-6 rounded-xl hover:border-[var(--color-neon-cyan)] transition-colors h-full"
+        initial={{ opacity: 0, scale: 0.9 }}
+        whileInView={{ opacity: 1, scale: 1 }}
+        transition={{ duration: 0.5, delay }}
+        viewport={{ once: true }}
+        className={`group relative border border-white/10 bg-black/40 backdrop-blur-sm p-8 hover:border-rose-500/30 transition-all duration-300 ${large ? 'md:col-span-2' : ''}`}
     >
-        <div className="text-[var(--color-neon-purple)] text-2xl mb-4">{icon}</div>
-        <h3 className="text-xl font-bold text-white mb-2">{title}</h3>
-        <p className="text-gray-400 text-sm leading-relaxed">{description}</p>
+        <div className="absolute top-0 right-0 p-4 opacity-20 group-hover:opacity-100 transition-opacity duration-300">
+            <div className="text-rose-500 text-4xl">{icon}</div>
+        </div>
+
+        <h3 className="text-2xl font-bebas text-white mb-4 group-hover:text-rose-200 transition-colors relative z-10">{title}</h3>
+        <p className="text-gray-300 font-light text-sm leading-relaxed relative z-10 group-hover:text-white transition-colors ml-4 border-l border-rose-500/30 pl-4">
+            {description}
+        </p>
     </motion.div>
 );
 
 export default function InterestsInfo() {
     return (
-        <div className="min-h-screen bg-[#050505] text-white px-4 md:px-8 py-24 relative z-10 w-full overflow-hidden">
-            {/* Background Image L4f - Fixed behind everything */}
-            <div className="fixed inset-0 z-[-1]">
-                <img
-                    src={L4fBg}
-                    alt="Background"
-                    className="w-full h-full object-cover opacity-60"
-                />
-                <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/50 to-black/90"></div>
+        <div className="min-h-screen bg-[#050505] text-white selection:bg-rose-500/30 selection:text-rose-200 overflow-hidden font-sans">
+
+            {/* Background Texture - L4 (Rose/Personal Theme) */}
+            <div className="fixed inset-0 z-0 pointer-events-none">
+                <img src={L4fBg} alt="" className="w-full h-full object-cover opacity-70" /> {/* Higher Opacity as requested */}
+                <div className="absolute inset-0 bg-gradient-to-b from-black via-black/80 to-black"></div>
+                <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 mix-blend-overlay"></div>
             </div>
 
-            <div className="max-w-5xl mx-auto">
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.8 }}
-                    viewport={{ once: true }}
-                >
-                    <div className="mb-16">
-                        <h1 className="text-4xl md:text-6xl font-bebas mb-4 text-transparent bg-clip-text bg-gradient-to-r from-white to-gray-400">
-                            Beyond Code
-                        </h1>
-                        <p className="text-lg text-gray-400 max-w-2xl font-sans leading-relaxed">
-                            While technology drives my career, these passions drive my spirit. They keep me grounded, creative, and constantly learning.
-                        </p>
-                    </div>
+            <main className="relative z-10 px-6 md:px-12 py-32 max-w-[1400px] mx-auto">
+                <div className="flex flex-col justify-center items-start min-h-[50vh] mb-24">
+                    <span className="font-mono text-rose-400 tracking-[0.3em] uppercase text-sm block mb-4">Passion & Soul</span>
+                    <h1 className="text-[12vw] lg:text-[10rem] font-bebas leading-[0.8] tracking-tighter text-white mix-blend-difference mb-6">
+                        LIFE <br />
+                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-rose-400 via-pink-200 to-rose-400">BEYOND</span>
+                    </h1>
+                </div>
 
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-20">
+                {/* --- INTERESTS GRID --- */}
+                <section className="mb-32">
+                    <SectionHeader title="PURSUITS" subtitle="PERSONAL INTERESTS" />
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-16">
                         <InterestCard
                             icon={<FaMusic />}
-                            title="Music & Performance"
-                            description="Active participant in college musical events as a keyboard player. Music teaches me rhythm, harmony, and the importance of synchronization—skills that surprisingly translate well to coding!"
+                            title="Sonic Landscapes"
+                            description="Music isn't just background noise; it's a structural language. As a keyboard player, I explore rhythm and harmony, finding parallels between musical composition and code architecture."
+                            delay={0.1}
+                            large={true}
                         />
+
                         <InterestCard
                             icon={<FaUsers />}
-                            title="Community & Events"
-                            description="I thrive in collaborative environments. Whether organizing tech fests or participating in hackathons, I love the energy of people coming together to build and create."
+                            title="Community"
+                            description="Thriving in the collective energy of tech fests and hackathons. Building together is always better."
+                            delay={0.2}
                         />
+
                         <InterestCard
                             icon={<FaLightbulb />}
                             title="Problem Solving"
-                            description="Beyond algorithms, I enjoy solving real-world puzzles. Finding efficient, elegant solutions to everyday challenges is a mindset I carry everywhere."
+                            description="Finding elegant solutions to complex puzzles, whether in algorithms or daily life."
+                            delay={0.3}
                         />
+
                         <InterestCard
                             icon={<FaHeart />}
-                            title="Continuous Learning"
-                            description="The tech landscape changes daily. I'm passionate about staying curious, whether it's exploring a new AI model or learning a new instrument."
+                            title="Continuous Growth"
+                            description="An insatiable curiosity to learn, adapt, and evolve with the ever-changing world."
+                            delay={0.4}
+                            large={true}
                         />
                     </div>
+                </section>
 
-                </motion.div>
-            </div>
-
-            <Footer />
-            <ScrollToNext nextPath="/" nextName="Home" />
+                <Footer />
+                <ScrollToNext nextPath="/" nextName="Home" />
+            </main>
         </div>
     );
 }

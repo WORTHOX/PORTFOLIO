@@ -27,12 +27,6 @@ Imagine walking into a room where gravity is optional and the walls are made of 
 ### 🌌 The "I Build Cool Stuff" Visuals
 I gathered some of the coolest pixels I could find to make sure your eyes are entertained while you scroll.
 
-<div align="center">
-  <img src="src/assets/images/backgrounds/L1e.jpg" width="45%" alt="Atmosphere" />
-  &nbsp;
-  <img src="src/assets/images/backgrounds/L4f.jpg" width="45%" alt="Vibes" />
-</div>
-
 > *"It's like The Matrix, but with better CSS."* — Me, probably.
 
 ---
@@ -80,6 +74,3 @@ npm run dev
 
 ### *Made with ❤️, ☕, and 📉 < 1% sleep by Sumit Prasad.*
 
-<div align="center">
-    <img src="src/assets/images/backgrounds/L2a.jpg" height="200" style="border-radius: 20px;" />
-</div>

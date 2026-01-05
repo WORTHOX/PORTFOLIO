@@ -1,5 +1,5 @@
 import React from "react";
-import Snowfall from "react-snowfall";
+
 import { Link, useLocation, useNavigate } from "react-router-dom";
 import { motion, useScroll, useMotionValueEvent } from "framer-motion";
 import FadeContent from "./FadeContent";
@@ -47,19 +47,7 @@ export default function Layout({ children, isLoading, hasLandingIntroPlayed }) {
 
     return (
         <div className="relative min-h-screen">
-            <Snowfall
-                style={{
-                    position: 'fixed',
-                    width: '100vw',
-                    height: '100vh',
-                    zIndex: 1000,
-                    pointerEvents: 'none'
-                }}
-                snowflakeCount={200}
-                radius={[0.5, 3.0]}
-                speed={[0.5, 3.0]}
-                wind={[-0.5, 2.0]}
-            />
+
             {/* Top Navigation - Visible even on Info pages */}
             {showNav && (
                 <motion.nav

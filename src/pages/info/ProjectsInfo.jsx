@@ -2,115 +2,191 @@ import React from 'react';
 import ScrollToNext from '../../components/ScrollToNext';
 import Footer from '../../components/Footer';
 import { motion } from 'framer-motion';
-import { FaGithub, FaExternalLinkAlt, FaCode } from 'react-icons/fa';
+import { FaGithub, FaExternalLinkAlt } from 'react-icons/fa';
 import L3eBg from '../../assets/images/backgrounds/L3e.jpg';
 
-// Helper Component
-const ProjectCard = ({ title, type, stack, description, points, links }) => (
-    <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-        viewport={{ once: true }}
-        className="mb-12 bg-[#0a0a0a]/80 backdrop-blur-sm border border-[#222] rounded-xl overflow-hidden hover:border-[var(--color-neon-purple)] transition-colors group"
-    >
-        <div className="p-6 md:p-8">
-            <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-4">
-                <div>
-                    <span className="text-xs font-mono text-[var(--color-neon-cyan)] uppercase tracking-widest mb-1 block">{type}</span>
-                    <h3 className="text-2xl md:text-3xl font-bold text-white group-hover:text-[var(--color-neon-purple)] transition-colors">{title}</h3>
-                </div>
-                <div className="flex gap-3 mt-3 md:mt-0">
-                    <a href={links.github} className="p-2 bg-[#111] rounded-full text-gray-400 hover:text-white hover:bg-[#333] transition-all" title="View Code">
-                        <FaGithub size={18} />
-                    </a>
-                    {links.live && (
-                        <a href={links.live} className="p-2 bg-[#111] rounded-full text-gray-400 hover:text-[var(--color-neon-cyan)] hover:bg-[#333] transition-all" title="Live Demo">
-                            <FaExternalLinkAlt size={16} />
-                        </a>
-                    )}
-                </div>
-            </div>
-
-            <div className="flex flex-wrap gap-2 mb-6">
-                {stack.map((tech) => (
-                    <span key={tech} className="px-3 py-1 bg-[#111] border border-[#333] rounded-full text-xs text-gray-300 font-mono">
-                        {tech}
-                    </span>
-                ))}
-            </div>
-
-            <ul className="space-y-3 text-gray-400 text-sm leading-relaxed mb-6">
-                {points.map((point, idx) => (
-                    <li key={idx} className="flex items-start gap-2">
-                        <span className="text-[var(--color-neon-purple)] mt-1.5 text-[6px]">●</span>
-                        <span>{point}</span>
-                    </li>
-                ))}
-            </ul>
-        </div>
-    </motion.div>
+// --- COMPONENTS ---
+const SectionHeader = ({ title, subtitle, color = "text-purple-400" }) => (
+    <div className="mb-16 md:mb-24 relative pl-4 md:pl-0 border-l-2 border-white/10 md:border-none">
+        <h2 className="text-5xl md:text-8xl font-bebas text-white opacity-90 leading-none">{title}</h2>
+        <div className={`absolute -bottom-4 left-0 md:left-2 w-24 h-1 bg-gradient-to-r from-purple-500 to-transparent`}></div>
+        {subtitle && <div className={`absolute top-0 left-6 md:left-2 text-sm font-mono ${color} uppercase tracking-widest translate-y-2 md:-translate-y-full`}>{subtitle}</div>}
+    </div>
 );
+
+const ProjectCard = ({ title, type, stack, description, points, links, index }) => {
+    // Dynamic top offset for sticky stacking effect
+    // Base offset (e.g., 8rem / 128px) + incremental step
+    const stickyTop = `calc(15vh + ${index * 40}px)`;
+
+    return (
+        <motion.div
+            style={{ top: stickyTop }}
+            initial={{ opacity: 0, y: 50, scale: 0.95 }}
+            whileInView={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.6, delay: 0.1 }}
+            viewport={{ once: true, margin: "-10%" }}
+            className="sticky w-full max-w-4xl mx-auto mb-24 last:mb-0"
+        >
+            <div className="group relative border border-white/10 bg-[#080808] backdrop-blur-xl p-8 md:p-12 hover:border-purple-500/40 transition-all duration-500 shadow-2xl shadow-black/50 overflow-hidden">
+
+                {/* Card Index (Subtle Background Number) */}
+                <span className="absolute -top-6 -right-6 text-[120px] font-bebas text-white/5 group-hover:text-purple-500/10 transition-colors pointer-events-none select-none">
+                    0{index + 1}
+                </span>
+
+                {/* Hover Gradient */}
+                <div className="absolute inset-0 bg-gradient-to-b from-purple-500/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none"></div>
+
+                {/* Content */}
+                <div className="relative z-10">
+                    <div className="flex flex-col md:flex-row justify-between items-start md:items-center mb-8 border-b border-white/5 pb-8">
+                        <div>
+                            <span className="text-xs font-mono text-purple-400 uppercase tracking-[0.2em] block mb-3">{type}</span>
+                            <h3 className="text-4xl md:text-5xl font-bebas text-white group-hover:text-purple-200 transition-colors">{title}</h3>
+                        </div>
+                        <div className="flex gap-6 mt-6 md:mt-0">
+                            {links.github && (
+                                <a href={links.github} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-gray-500 hover:text-white transition-colors group/link">
+                                    <FaGithub size={20} />
+                                    <span className="text-xs font-mono opacity-0 group-hover/link:opacity-100 transition-opacity translate-x-2 group-hover/link:translate-x-0">CODE</span>
+                                </a>
+                            )}
+                            {links.live && (
+                                <a href={links.live} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-gray-500 hover:text-purple-400 transition-colors group/link">
+                                    <FaExternalLinkAlt size={18} />
+                                    <span className="text-xs font-mono opacity-0 group-hover/link:opacity-100 transition-opacity translate-x-2 group-hover/link:translate-x-0">DEMO</span>
+                                </a>
+                            )}
+                        </div>
+                    </div>
+
+                    <p className="text-gray-300 font-light text-lg leading-relaxed mb-8 max-w-3xl">
+                        {points[0]}
+                    </p>
+
+                    <ul className="space-y-4 mb-8">
+                        {points.slice(1).map((point, idx) => (
+                            <li key={idx} className="flex items-start gap-4 text-gray-500 font-light text-sm leading-relaxed">
+                                <span className="w-1.5 h-1.5 rounded-full bg-purple-500/50 mt-2 shrink-0"></span>
+                                {point}
+                            </li>
+                        ))}
+                    </ul>
+
+                    <div className="flex flex-wrap gap-2 pt-6 border-t border-white/5">
+                        {stack.map((tech) => (
+                            <span key={tech} className="px-4 py-1.5 bg-white/5 border border-white/5 rounded-full text-xs text-gray-400 font-mono uppercase tracking-wider group-hover:bg-purple-500/10 group-hover:text-purple-300 group-hover:border-purple-500/20 transition-all">
+                                {tech}
+                            </span>
+                        ))}
+                    </div>
+                </div>
+            </div>
+        </motion.div>
+    );
+};
 
 export default function ProjectsInfo() {
     return (
-        <div className="min-h-screen bg-[#050505] text-white px-4 md:px-8 py-24 relative z-10 w-full overflow-hidden">
-            {/* Background Image L3e - Fixed behind everything */}
-            <div className="fixed inset-0 z-[-1]">
-                <img
-                    src={L3eBg}
-                    alt="Background"
-                    className="w-full h-full object-cover opacity-60"
-                />
-                <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/50 to-black/90"></div>
+        <div className="min-h-screen bg-[#050505] text-white selection:bg-purple-500/30 selection:text-purple-200 overflow-hidden font-sans">
+
+            {/* Background Texture - L3 (Purple/Industrial Theme) */}
+            <div className="fixed inset-0 z-0 pointer-events-none">
+                <img src={L3eBg} alt="" className="w-full h-full object-cover opacity-70" />
+                <div className="absolute inset-0 bg-gradient-to-b from-black via-black/80 to-black"></div>
+                <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 mix-blend-overlay"></div>
             </div>
 
-            <div className="max-w-5xl mx-auto">
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    whileInView={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.8 }}
-                    viewport={{ once: true }}
-                >
-                    <h1 className="text-5xl md:text-7xl font-bebas mb-16 text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-400">
-                        Selected Projects
+            <main className="relative z-10 px-6 md:px-12 py-32 max-w-[1400px] mx-auto">
+                <div className="flex flex-col justify-center items-start min-h-[50vh] mb-24">
+                    <span className="font-mono text-purple-400 tracking-[0.3em] uppercase text-sm block mb-4">Innovation & Code</span>
+                    <h1 className="text-[12vw] lg:text-[10rem] font-bebas leading-[0.8] tracking-tighter text-white mix-blend-difference mb-6">
+                        BUILD <br />
+                        <span className="text-transparent bg-clip-text bg-gradient-to-r from-purple-500 to-pink-500">LOG</span>
                     </h1>
+                </div>
 
-                    <div className="grid grid-cols-1 gap-8">
-                        {/* Project 1 */}
+                {/* --- PROJECT DECK --- */}
+                <section className="pb-64"> {/* Extra padding bottom for last card scroll */}
+                    <SectionHeader title="DEPLOYMENTS" subtitle="SELECTED WORKS" />
+
+                    <div className="flex flex-col mt-16 px-2 md:px-0">
+                        {/* 1. PMS */}
                         <ProjectCard
-                            title="Job Listing Portal"
-                            type="Freelance Project"
-                            stack={["HTML", "CSS", "JavaScript", "PHP"]}
+                            index={0}
+                            title="PMS (Project Mgmt System)"
+                            type="Enterprise Application"
+                            stack={["Angular 12", "Spring Boot", "Oracle 19c", "Highcharts"]}
                             points={[
-                                "Developed a static job listing portal website for a client to display company information and job openings.",
-                                "Implemented responsive multi-page layouts with animated UI elements.",
-                                "Added a contact form using PHP for job applications and feedback collection.",
-                                "Prototyped a social interaction section inspired by Instagram to showcase future engagement features."
+                                "A comprehensive dual-role (Admin/Employee) management system developed for DRDO.",
+                                "Features secure authentication, real-time task progress tracking, and hierarchical reporting structures.",
+                                "Integrated complex analytics dashboards using Highcharts to visualize project health and resource allocation."
+                            ]}
+                            links={{ github: "https://github.com/WORTHOX/PMS.git" }}
+                        />
+
+                        {/* 2. Web Scraping ACKO */}
+                        <ProjectCard
+                            index={1}
+                            title="Insurance Data Scraper"
+                            type="Data Engineering"
+                            stack={["Python", "Selenium", "Beautiful Soup", "Pandas"]}
+                            points={[
+                                "Automated extraction of insurance premium data from ACKO to analyze pricing models.",
+                                "Implemented robust stealth techniques to bypass bot detection and rate limits.",
+                                "Processed and structured unstructured HTML data into CSV/Excel formats for statistical analysis."
+                            ]}
+                            links={{ github: "https://github.com/WORTHOX/Web-Scraping-ACKO.git" }}
+                        />
+
+                        {/* 3. Portfolio V2 */}
+                        <ProjectCard
+                            index={2}
+                            title="Portfolio V2"
+                            type="Interactive Experience"
+                            stack={["React", "Three.js", "Framer Motion", "Tailwind"]}
+                            points={[
+                                "A hyper-modern portfolio site featuring 3D immersive elements and glitched typography.",
+                                "Implemented a custom 'Classical Modern' design system with parallax scroll effects.",
+                                "Optimized for performance with lazy loading and GPU-accelerated animations."
+                            ]}
+                            links={{ github: "https://github.com/WORTHOX/PORTFOLIO.git" }}
+                        />
+
+                        {/* 4. Bharat Abhiyantrik */}
+                        <ProjectCard
+                            index={3}
+                            title="Bharat Abhiyantrik"
+                            type="Desktop Software"
+                            stack={["Electron", "Node.js", "MongoDB", "Chart.js"]}
+                            points={[
+                                "Built an offline-first desktop application for material composition analysis in engineering sectors.",
+                                "Integrated Chart.js for visualizing chemical data trends and material properties.",
+                                "Full local CRUD operations using MongoDB with strict data validation."
                             ]}
                             links={{ github: "#" }}
                         />
 
-                        {/* Project 2 */}
+                        {/* 5. Job Listing Portal */}
                         <ProjectCard
-                            title="Bharat Abhiyantrik"
-                            type="Desktop Application"
-                            stack={["Electron.js", "Node.js", "Express.js", "MongoDB", "Chart.js"]}
+                            index={4}
+                            title="Job Listing Portal"
+                            type="Web Development"
+                            stack={["PHP", "JavaScript", "HTML/CSS"]}
                             points={[
-                                "Built an offline desktop app for mechanical engineers with a material composition database, replacing outdated tools.",
-                                "Developed an admin panel with Excel import and full CRUD support for updating international material standards.",
-                                "Used MongoDB for storage and Chart.js to visualize chemical compositions and trends.",
-                                "Designed for offline use and internal deployment in petroleum-based industries."
+                                "Developed a responsive job portal allowing dynamic job postings and candidate applications.",
+                                "Implemented secure backend logic with PHP for handling user data and contact forms.",
+                                "Designed a clean, intuitive UI for seamless navigation."
                             ]}
                             links={{ github: "#" }}
                         />
                     </div>
+                </section>
 
-                </motion.div>
-            </div>
-
-            <Footer />
-            <ScrollToNext nextPath="/interests" nextName="Interests" />
+                <Footer />
+                <ScrollToNext nextPath="/interests" nextName="Interests" />
+            </main>
         </div>
     );
 }
