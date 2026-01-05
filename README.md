@@ -1,76 +1,74 @@
-<div align="center">
+# SUMIT PRASAD | AVANT-GARDE PORTFOLIO
 
-# 🧠 Sumit's Digital Mind Palace
-
-### *Where Code Meets Chaos (and a lot of floating particles)*
-
-![Welcome](src/assets/images/readme_banner.png)
-
-</div>
+> **A High-Fidelity Digital Experience.**
+> *Where technical precision meets cinematic design.*
 
 ---
 
-## 👋 Welocme, Traveler!
+## ✦ OVERVIEW
 
-Yes, **you**. The person staring at a screen wondering, "Is this just another portfolio?"
+This is not just a portfolio; it is an **immersive digital statement**. Designed to break the mold of traditional resume websites, this project leverages advanced web technologies to create a feeling of weight, depth, and interactivity.
 
-**Spoiler:** No. It's a portal. A glitchy, shiny, highly animated portal into my brain.
-
-I built this place because plain resumes are boring, and frankly, I wanted to see if I could make your GPU sweat a little. This isn't just a list of my skills; it's a **cinematic experience** where I show off everything I can do—from 3D wizardry to making text scramble like you're in a hacker movie.
+It functions as a **Single Page Application (SPA)** built on **React**, driven by a hyper-modern aesthetic that blends **Brutalist Architecture**, **Swiss Typography**, and **WebGL 3D visuals**.
 
 ---
 
-## 📸 A Sneak Peek Inside
+## ✨ KEY FEATURES
 
-Imagine walking into a room where gravity is optional and the walls are made of code. That's the vibe here.
+### 1. Immersive 3D Architecture
+Powered by **React Three Fiber (R3F)**, the site features real-time 3D artifacts—floating octahedrons, manipulated lighting, and particle systems—that respond to user interaction, creating a tangible sense of space.
 
-### 🌌 The "I Build Cool Stuff" Visuals
-I gathered some of the coolest pixels I could find to make sure your eyes are entertained while you scroll.
+### 2. High-Fidelity Visuals (4k)
+Every background texture has been upscaled to **4k resolution (3840x2160)**. The interface uses sophisticated glassmorphism, grainy gradients, and fluid animations to ensure a premium, app-like feel on high-density displays.
 
-> *"It's like The Matrix, but with better CSS."* — Me, probably.
+### 3. Advanced Content Protection 🛡️
+This portfolio implements an aggressive **Anti-Theft System** to protect intellectual property:
+*   **Screenshot Defense**: The screen "blinks" (hides content) when `PrintScreen` is detected.
+*   **Privacy Blur**: The application blurs immediately when the window loses focus.
+*   **Anti-Debug**: Prevents inspection via DevTools and blocks `Right Click` / `Save` shortcuts.
+*   **Watermarking**: Sensitive documents are overlaid with a dynamic "CONFIDENTIAL" watermark.
 
----
-
-## 🕵️‍♂️ What's Actually in Here?
-
-If you manage to stop staring at the sparkly animations, you'll find:
-
-*   **Project Showcases**: The actual work I do (yes, I do real work).
-*   **The "Contact Me" Portal**: A form so smooth it feels like DMs, but professional.
-*   **My Interests**: A peek into what fuels this creative madness.
-*   **Easter Eggs**: Maybe? Maybe not. You'll have to click around to find out.
+### 4. Cinematic Interaction
+The navigation is non-linear and event-driven. Transitions are handled by **Framer Motion**, ensuring that every page load, scroll, and hover feels deliberate and smooth.
 
 ---
 
-## ⚠️ WARNING: Heavy Machinery
+## 🛠️ TECHNOLOGY STACK
 
-**Listen closely.** This website is powered by **React, Three.js, and pure caffeine**.
-
-It is designed to be **IMMERSIVE**. That means if you open this on a toaster, your toaster might get warm.
-
-*   **Recommended**: A nice laptop or desktop with a GPU that purrs.
-*   **Not Recommended**: Your grandma's iPad from 2013.
-
-> *We are not responsible for melted CPUs, mind-crushing awe, or sudden urges to hire me immediately.*
+*   **Core**: React 18, Vite
+*   **Styling**: TailwindCSS (Utility-first)
+*   **3D / WebGL**: React Three Fiber, Drei, Three.js
+*   **Animation**: Framer Motion
+*   **Architecture**: Component-based, Hook-driven state management.
 
 ---
 
-## 🛠️ How to Run This (For the Nerds)
+## 🚀 LOCAL DEVELOPMENT
 
-Want to see how the sausage is made? Clone it. Break it. Fix it.
+To explore the codebase or run the experience locally:
 
 ```bash
-# 1. Steal the code (legally)
+# 1. Clone the repository
 git clone https://github.com/WORTHOX/PORTFOLIO.git
 
-# 2. Feed the beast
+# 2. Install dependencies
 npm install
 
-# 3. Press the "Go" button
+# 3. Ignite the development server
 npm run dev
 ```
 
 ---
 
-### *Made with ❤️, ☕, and 📉 < 1% sleep by Sumit Prasad.*
+## 📬 CONTACT
 
+I am always open to discussing advanced web development, creative coding, or potential collaborations.
+
+*   **GitHub**: [WORTHOX](https://github.com/WORTHOX)
+*   **Portfolio**: [Constructing...]
+
+---
+
+<div align="center">
+    <sub>Designed & Engineered by Sumit Prasad. © 2024. All Rights Reserved.</sub>
+</div>
