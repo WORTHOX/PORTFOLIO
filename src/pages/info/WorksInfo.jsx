@@ -18,8 +18,8 @@ const SectionHeader = ({ title, subtitle, color = "text-emerald-400" }) => (
     </div>
 );
 
-const ExperienceItem = ({ year, duration, role, company, points, onOpenCertificate }) => (
-    <div className="group relative py-16 border-b border-white/5 hover:border-emerald-500/30 transition-all duration-500">
+const ExperienceItem = ({ year, duration, role, company, points, onOpenCertificate, isLast }) => (
+    <div className={`group relative py-16 ${!isLast ? 'border-b border-white/5' : ''} hover:border-emerald-500/30 transition-all duration-500`}>
         <div className="absolute inset-0 bg-gradient-to-r from-emerald-500/[0.02] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
 
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6 lg:gap-16 relative z-10">
@@ -143,10 +143,10 @@ export default function WorksInfo() {
                 </div>
 
                 {/* --- 1. EXPERIENCE TIMELINE --- */}
-                <section className="mb-32">
+                <section className="pt-1 pb-0">
                     <SectionHeader title="JOURNEY" subtitle="PROFESSIONAL EXPERIENCE" />
 
-                    <div className="mt-16 border-t border-white/10">
+                    <div className="mt-16 border-y border-white/10 pl-1 md:pl-6">
                         <ExperienceItem
                             year="2025"
                             duration="Jan 2025 – May 2025"
@@ -169,12 +169,13 @@ export default function WorksInfo() {
                                 "Analyzed large-scale embedded datasets to optimize aircraft engine performance metrics.",
                             ]}
                             onOpenCertificate={() => setSelectedCertificate(GtreCert)}
+                            isLast={true}
                         />
                     </div>
                 </section>
 
                 {/* --- 2. CERTIFICATIONS & AWARDS --- */}
-                <section className="mb-32 border-t border-white/5 pt-24">
+                <section className="pt-50 pb-32">
                     <div className="grid grid-cols-1 lg:grid-cols-[1fr_2fr] gap-16">
                         <div>
                             <SectionHeader title="BADGES" subtitle="CERTIFICATIONS & AWARDS" />

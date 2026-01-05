@@ -204,10 +204,10 @@ export default function HomeInfo() {
 
 
                 {/* --- 3. TIMELINE (Vertical Classical) --- */}
-                <section className="py-32">
+                <section className="pt-32 pb-0">
                     <SectionHeader title="ACADEMIC LOG" subtitle="HISTORY" />
 
-                    <div className="mt-16 border-t border-white/10">
+                    <div className="mt-16 border-y border-white/10 pl-1 md:pl-6">
                         <EducationItem
                             year="2021-25"
                             title="Parul University"
@@ -231,17 +231,18 @@ export default function HomeInfo() {
                             description="Built the initial academic groundwork with distinction. Active member of computers and electronics clubs."
                             tags={["Bengaluru", "85.6%", "General"]}
                             onOpenMarksheet={() => setSelectedMarksheet(Marksheet10)}
+                            isLast={true}
                         />
                     </div>
                 </section>
 
 
                 {/* --- 4. ARSENAL (Clean Tech Stack) --- */}
-                <section className="py-32 border-t border-white/5">
+                <section className="pt-55 pb-32">
                     <div className="max-w-[1400px] mx-auto">
-                        <div className="flex flex-col md:flex-row justify-between items-end mb-16">
+                        <div className="flex flex-col md:flex-row justify-between items-end mb-8">
                             <SectionHeader title="ARSENAL" subtitle="SKILLS" />
-                            <p className="text-gray-500 font-mono text-xs uppercase tracking-widest mb-8 md:mb-24 max-w-md text-right">
+                            <p className="text-gray-500 font-mono text-xs uppercase tracking-widest mb-4 md:mb-12 max-w-md text-right">
                                 Tools and technologies leveraged to build high-performance digital solutions.
                             </p>
                         </div>
