@@ -80,11 +80,11 @@ export default function InterestsInfo() {
                                     </span>
                                     <span className="block mb-2 text-rose-400 font-mono text-xs uppercase tracking-widest">Analog Roots</span>
                                     <span className="block mb-4">
-                                        When screens fade, I turn to charcoal sketching and keyboard composition. Finding rhythm in music and structure in architectural drawing helps me orchestrate better code.
+                                        When screens fade, I pick up the pencil. I focus on drawing anime characters, capturing emotion through the eyes. It's about conveying a feeling, not just lines.
                                     </span>
                                     <span className="block mb-2 text-rose-400 font-mono text-xs uppercase tracking-widest">Digital Realm</span>
                                     <span className="block">
-                                        Immersed in the open worlds of Genshin Impact and the narrative depth of Anime. These visual encyclopedias fuel my UI/UX intuition, teaching me about world-building and user immersion.
+                                        Immersed in various storytelling mediums. These visual narratives fuel my UI/UX intuition, teaching me about expression and user immersion.
                                     </span>
                                 </>
                             }
@@ -121,10 +121,10 @@ export default function InterestsInfo() {
                             viewport={{ once: true }}
                             className="md:col-span-8 md:row-span-2 relative group overflow-hidden border border-white/10"
                         >
-                            <img src={SketchImg} alt="Architectural Sketch" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-80 group-hover:opacity-100 grayscale group-hover:grayscale-0" />
+                            <img src={SketchImg} alt="Anime Art Sketch" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-80 group-hover:opacity-100 grayscale group-hover:grayscale-0" />
                             <div className="absolute bottom-0 left-0 p-6 bg-gradient-to-t from-black via-black/50 to-transparent w-full">
                                 <span className="text-rose-400 font-mono text-xs uppercase tracking-widest">01 • Sketching</span>
-                                <h3 className="text-2xl font-bebas text-white mt-1">BRUTALIST FORMS</h3>
+                                <h3 className="text-2xl font-bebas text-white mt-1">EMOTIVE STROKES</h3>
                             </div>
                         </motion.div>
 
