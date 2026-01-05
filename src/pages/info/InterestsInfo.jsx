@@ -73,7 +73,21 @@ export default function InterestsInfo() {
                         <InterestCard
                             icon={<FaPalette />}
                             title="Creative Synergy"
-                            description="A fusion of digital culture and traditional art. From the narratives of Anime and open-world gaming to sketching and keyboard composition. I find harmony in blending strategy, storytelling, and sound."
+                            description={
+                                <>
+                                    <span className="block mb-4">
+                                        A fusion of digital culture and traditional art. I believe true creativity lies in the intersection of disciplines.
+                                    </span>
+                                    <span className="block mb-2 text-rose-400 font-mono text-xs uppercase tracking-widest">Analog Roots</span>
+                                    <span className="block mb-4">
+                                        When screens fade, I turn to charcoal sketching and keyboard composition. Finding rhythm in music and structure in architectural drawing helps me orchestrate better code.
+                                    </span>
+                                    <span className="block mb-2 text-rose-400 font-mono text-xs uppercase tracking-widest">Digital Realm</span>
+                                    <span className="block">
+                                        Immersed in the open worlds of Genshin Impact and the narrative depth of Anime. These visual encyclopedias fuel my UI/UX intuition, teaching me about world-building and user immersion.
+                                    </span>
+                                </>
+                            }
                             delay={0.2}
                             tall={true}
                         />
