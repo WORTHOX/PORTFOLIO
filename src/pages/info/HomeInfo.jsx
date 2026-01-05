@@ -9,6 +9,7 @@ import L1eBg from '../../assets/images/backgrounds/L1e.jpg';
 import Marksheet10 from '../../assets/marksheets/10th marksheet.pdf';
 import Marksheet12 from '../../assets/marksheets/12th marksheet.pdf';
 import MarksheetUni from '../../assets/marksheets/University Marksheet.pdf';
+import ResumePdf from '../../assets/SUMIT RESUME.pdf';
 
 // --- COMPONENTS ---
 
@@ -84,19 +85,27 @@ const TraitCard = ({ icon, title, desc, delay }) => (
     </motion.div>
 );
 
-const MarksheetModal = ({ isOpen, onClose, pdfUrl }) => {
+const MarksheetModal = ({ isOpen, onClose, pdfUrl, downloadUrl }) => {
     if (!isOpen) return null;
     return (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/90 backdrop-blur-sm" onClick={onClose}>
             <div className="bg-[#0a0a0a] w-full max-w-5xl h-[85vh] border border-white/10 rounded-lg relative flex flex-col" onClick={e => e.stopPropagation()}>
                 <div className="flex justify-between items-center p-4 border-b border-white/10">
-                    <h3 className="text-xl font-bebas text-white tracking-wider">ACADEMIC RECORD</h3>
-                    <button onClick={onClose} className="text-gray-400 hover:text-white transition-colors">
-                        CLOSE [X]
-                    </button>
+                    <h3 className="text-xl font-bebas text-white tracking-wider">DOCUMENT VIEWER</h3>
+                    <div className="flex items-center gap-6">
+                        {downloadUrl && (
+                            <a href={downloadUrl} download="Sumit_Prasad_Resume.pdf" className="text-cyan-400 hover:text-cyan-300 font-mono text-xs uppercase tracking-widest flex items-center gap-2 transition-colors">
+                                [ DOWNLOAD PDF ] <FaArrowRight />
+                            </a>
+                        )}
+                        <button onClick={onClose} className="text-gray-400 hover:text-white transition-colors font-mono text-xs">
+                            [ CLOSE ]
+                        </button>
+                    </div>
                 </div>
                 <div className="flex-grow bg-white/5 relative">
-                    <iframe src={`${pdfUrl}#toolbar=0&navpanes=0&scrollbar=0`} className="w-full h-full" title="Marksheet Viewer"></iframe>
+                    <iframe src={`${pdfUrl}#toolbar=0&navpanes=0&scrollbar=0`} className="w-full h-full" title="Document Viewer"></iframe>
+                    <WatermarkOverlay />
                 </div>
             </div>
         </div>
@@ -109,14 +118,16 @@ export default function HomeInfo() {
     const heroScale = useTransform(scrollYProgress, [0, 0.3], [1, 0.95]);
 
     const [selectedMarksheet, setSelectedMarksheet] = useState(null);
+    const [isResumeOpen, setIsResumeOpen] = useState(false);
 
     return (
         <div className="min-h-screen bg-[#050505] text-white selection:bg-cyan-500/30 selection:text-cyan-200 overflow-hidden font-sans">
 
             <MarksheetModal
-                isOpen={!!selectedMarksheet}
-                onClose={() => setSelectedMarksheet(null)}
-                pdfUrl={selectedMarksheet}
+                isOpen={!!selectedMarksheet || isResumeOpen}
+                onClose={() => { setSelectedMarksheet(null); setIsResumeOpen(false); }}
+                pdfUrl={isResumeOpen ? ResumePdf : selectedMarksheet}
+                downloadUrl={isResumeOpen ? ResumePdf : null}
             />
 
             {/* Background Texture */}
@@ -158,6 +169,25 @@ export default function HomeInfo() {
                                     <span className="text-white font-normal mx-1">monoliths</span>
                                     from code and chaos.
                                 </p>
+                            </motion.div>
+
+                            {/* Resume View Button */}
+                            <motion.div
+                                initial={{ opacity: 0, y: 20 }}
+                                animate={{ opacity: 1, y: 0 }}
+                                transition={{ delay: 0.6, duration: 0.8 }}
+                                className="mt-12 mb-8 md:mb-0"
+                            >
+                                <button
+                                    onClick={() => setIsResumeOpen(true)}
+                                    className="group relative inline-flex items-center gap-3 px-8 py-4 bg-white/5 border border-white/10 overflow-hidden hover:border-cyan-500/50 transition-all duration-500"
+                                >
+                                    <div className="absolute inset-0 bg-cyan-500/10 translate-y-full group-hover:translate-y-0 transition-transform duration-500 ease-out"></div>
+                                    <span className="relative font-mono text-sm text-cyan-400 uppercase tracking-widest group-hover:text-cyan-300 transition-colors">
+                                        [ VIEW_CV ]
+                                    </span>
+                                    <FaArrowRight className="text-cyan-500/50 group-hover:text-cyan-400 group-hover:translate-x-1 transition-all duration-300" />
+                                </button>
                             </motion.div>
                         </div>
 

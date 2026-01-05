@@ -102,12 +102,13 @@ const CertificateModal = ({ isOpen, onClose, pdfUrl }) => {
             <div className="bg-[#0a0a0a] w-full max-w-5xl h-[85vh] border border-white/10 rounded-lg relative flex flex-col" onClick={e => e.stopPropagation()}>
                 <div className="flex justify-between items-center p-4 border-b border-white/10">
                     <h3 className="text-xl font-bebas text-white tracking-wider">CERTIFICATE OF ACHIEVEMENT</h3>
-                    <button onClick={onClose} className="text-gray-400 hover:text-white transition-colors">
-                        CLOSE [X]
+                    <button onClick={onClose} className="text-gray-400 hover:text-white transition-colors font-mono text-xs">
+                        [ CLOSE ]
                     </button>
                 </div>
                 <div className="flex-grow bg-white/5 relative">
                     <iframe src={`${pdfUrl}#toolbar=0&navpanes=0&scrollbar=0`} className="w-full h-full" title="Certificate Viewer"></iframe>
+                    <WatermarkOverlay />
                 </div>
             </div>
         </div>
@@ -146,7 +147,8 @@ export default function WorksInfo() {
                 <section className="pt-1 pb-0">
                     <SectionHeader title="JOURNEY" subtitle="PROFESSIONAL EXPERIENCE" />
 
-                    <div className="mt-16 border-y border-white/10 pl-1 md:pl-6">
+                    <div className="mt-16 border-y border-white/10 pl-1 md:pl-6 relative">
+                        <div className="absolute -top-[1px] left-0 w-24 h-[3px] bg-emerald-500 z-10"></div>
                         <ExperienceItem
                             year="2025"
                             duration="Jan 2025 – May 2025"
