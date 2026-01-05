@@ -2,7 +2,7 @@ import React from 'react';
 import ScrollToNext from '../../components/ScrollToNext';
 import Footer from '../../components/Footer';
 import { motion } from 'framer-motion';
-import { FaMusic, FaUsers, FaLightbulb, FaHeart } from 'react-icons/fa';
+import { FaPalette, FaGamepad, FaFighterJet, FaMapMarkedAlt } from 'react-icons/fa';
 import L4fBg from '../../assets/images/backgrounds/L4f.jpg';
 
 // --- COMPONENTS ---
@@ -39,7 +39,7 @@ export default function InterestsInfo() {
 
             {/* Background Texture - L4 (Rose/Personal Theme) */}
             <div className="fixed inset-0 z-0 pointer-events-none">
-                <img src={L4fBg} alt="" className="w-full h-full object-cover opacity-70" /> {/* Higher Opacity as requested */}
+                <img src={L4fBg} alt="" className="w-full h-full object-cover opacity-70" />
                 <div className="absolute inset-0 bg-gradient-to-b from-black via-black/80 to-black"></div>
                 <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 mix-blend-overlay"></div>
             </div>
@@ -59,31 +59,31 @@ export default function InterestsInfo() {
 
                     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mt-16">
                         <InterestCard
-                            icon={<FaMusic />}
-                            title="Sonic Landscapes"
-                            description="Music isn't just background noise; it's a structural language. As a keyboard player, I explore rhythm and harmony, finding parallels between musical composition and code architecture."
+                            icon={<FaMapMarkedAlt />}
+                            title="The Nomad Soul"
+                            description="Raised in an Army background, I've lived across 24 states. This nomadic upbringing ingrained a deep adaptability and a diverse cultural lens that influences my creative work."
                             delay={0.1}
                             large={true}
                         />
 
                         <InterestCard
-                            icon={<FaUsers />}
-                            title="Community"
-                            description="Thriving in the collective energy of tech fests and hackathons. Building together is always better."
+                            icon={<FaGamepad />}
+                            title="Digital Tactics"
+                            description="Immersed in the open worlds of Genshin Impact and the fast-paced tactics of Brawl Stars. Gaming is my playground for strategy and resource optimization."
                             delay={0.2}
                         />
 
                         <InterestCard
-                            icon={<FaLightbulb />}
-                            title="Problem Solving"
-                            description="Finding elegant solutions to complex puzzles, whether in algorithms or daily life."
+                            icon={<FaPalette />}
+                            title="Artistic Synthesis"
+                            description="From sketching visuals to composing on the keyboard. I believe art isn't just expression; it's the soul of good design and UI/UX."
                             delay={0.3}
                         />
 
                         <InterestCard
-                            icon={<FaHeart />}
-                            title="Continuous Growth"
-                            description="An insatiable curiosity to learn, adapt, and evolve with the ever-changing world."
+                            icon={<FaFighterJet />}
+                            title="Defence & Automation"
+                            description="Obsessed with Defence Technology and building automation tools (scrapers) that simplify life. My engineering philosophy is military-grade: precise, functional, and aesthetic."
                             delay={0.4}
                             large={true}
                         />
