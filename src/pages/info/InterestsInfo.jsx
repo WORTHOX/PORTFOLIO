@@ -2,8 +2,12 @@ import React from 'react';
 import ScrollToNext from '../../components/ScrollToNext';
 import Footer from '../../components/Footer';
 import { motion } from 'framer-motion';
-import { FaPalette, FaGamepad, FaFighterJet, FaMapMarkedAlt } from 'react-icons/fa';
+import { FaPalette, FaGamepad, FaFighterJet, FaMapMarkedAlt, FaCube } from 'react-icons/fa';
 import L4fBg from '../../assets/images/backgrounds/L4f.jpg';
+import SketchImg from '../../assets/gallery/sketch.png';
+import TravelImg from '../../assets/gallery/travel.png';
+import TechImg from '../../assets/gallery/tech.png';
+import GamingImg from '../../assets/gallery/gaming.png';
 
 // --- COMPONENTS ---
 const SectionHeader = ({ title, subtitle, color = "text-rose-400" }) => (
@@ -68,8 +72,8 @@ export default function InterestsInfo() {
 
                         <InterestCard
                             icon={<FaGamepad />}
-                            title="Digital Tactics"
-                            description="Immersed in the open worlds of Genshin Impact and the fast-paced tactics of Brawl Stars. Gaming is my playground for strategy and resource optimization."
+                            title="Digital & Visual"
+                            description="From the open world of Genshin Impact to the narratives of Anime. I immerse myself in digital cultures that blend strategy, storytelling, and art."
                             delay={0.2}
                         />
 
@@ -81,12 +85,86 @@ export default function InterestsInfo() {
                         />
 
                         <InterestCard
+                            icon={<FaCube />}
+                            title="Algorithmic Speed"
+                            description="Fascination with permutations. Solving 2x2 to 5x5, Megaminx, and Gear Cubes. It's hands-on algorithm execution and pattern recognition."
+                            delay={0.4}
+                        />
+
+                        <InterestCard
                             icon={<FaFighterJet />}
                             title="Defence & Automation"
-                            description="Obsessed with Defence Technology and building automation tools (scrapers) that simplify life. My engineering philosophy is military-grade: precise, functional, and aesthetic."
-                            delay={0.4}
-                            large={true}
+                            description="Obsessed with Defence Technology and building automation tools. My engineering philosophy is military-grade: precise, functional, and aesthetic."
+                            delay={0.5}
                         />
+                    </div>
+                </section>
+
+                {/* --- VISUAL VAULT (GALLERY) --- */}
+                <section className="mb-32">
+                    <SectionHeader title="VISUAL VAULT" subtitle="SNAPSHOTS OF INSPIRATION" color="text-rose-400" />
+
+                    <div className="grid grid-cols-1 md:grid-cols-12 gap-4 mt-16 md:h-[800px]">
+
+                        {/* 1. Sketch - Large, Artistic - 8 cols */}
+                        <motion.div
+                            initial={{ opacity: 0, y: 20 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            viewport={{ once: true }}
+                            className="md:col-span-8 md:row-span-2 relative group overflow-hidden border border-white/10"
+                        >
+                            <img src={SketchImg} alt="Architectural Sketch" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-80 group-hover:opacity-100 grayscale group-hover:grayscale-0" />
+                            <div className="absolute bottom-0 left-0 p-6 bg-gradient-to-t from-black via-black/50 to-transparent w-full">
+                                <span className="text-rose-400 font-mono text-xs uppercase tracking-widest">01 • Sketching</span>
+                                <h3 className="text-2xl font-bebas text-white mt-1">BRUTALIST FORMS</h3>
+                            </div>
+                        </motion.div>
+
+                        {/* 2. Travel - Mood - 4 cols */}
+                        <motion.div
+                            initial={{ opacity: 0, y: 20 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            transition={{ delay: 0.1 }}
+                            viewport={{ once: true }}
+                            className="md:col-span-4 md:row-span-1 relative group overflow-hidden border border-white/10"
+                        >
+                            <img src={TravelImg} alt="Travel Photography" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-80 group-hover:opacity-100 grayscale group-hover:grayscale-0" />
+                            <div className="absolute bottom-0 left-0 p-6 bg-gradient-to-t from-black via-black/50 to-transparent w-full">
+                                <span className="text-rose-400 font-mono text-xs uppercase tracking-widest">02 • Exploration</span>
+                                <h3 className="text-xl font-bebas text-white mt-1">THE UNKNOWN</h3>
+                            </div>
+                        </motion.div>
+
+                        {/* 3. Tech - Macro - 4 cols */}
+                        <motion.div
+                            initial={{ opacity: 0, y: 20 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            transition={{ delay: 0.2 }}
+                            viewport={{ once: true }}
+                            className="md:col-span-4 md:row-span-1 relative group overflow-hidden border border-white/10"
+                        >
+                            <img src={TechImg} alt="Hardware Macro" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-80 group-hover:opacity-100 grayscale group-hover:grayscale-0" />
+                            <div className="absolute bottom-0 left-0 p-6 bg-gradient-to-t from-black via-black/50 to-transparent w-full">
+                                <span className="text-rose-400 font-mono text-xs uppercase tracking-widest">03 • Hardware</span>
+                                <h3 className="text-xl font-bebas text-white mt-1">CIRCUITRY</h3>
+                            </div>
+                        </motion.div>
+
+                        {/* 4. Gaming - Wide - 12 cols (Full Width Strip) */}
+                        <motion.div
+                            initial={{ opacity: 0, y: 20 }}
+                            whileInView={{ opacity: 1, y: 0 }}
+                            transition={{ delay: 0.3 }}
+                            viewport={{ once: true }}
+                            className="md:col-span-12 md:row-span-1 h-64 md:h-auto relative group overflow-hidden border border-white/10"
+                        >
+                            <img src={GamingImg} alt="Cyberpunk Aesthetic" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-80 group-hover:opacity-100 grayscale group-hover:grayscale-0" />
+                            <div className="absolute bottom-0 left-0 p-6 bg-gradient-to-t from-black via-black/50 to-transparent w-full">
+                                <span className="text-rose-400 font-mono text-xs uppercase tracking-widest">04 • Aesthetics</span>
+                                <h3 className="text-2xl font-bebas text-white mt-1">DIGITAL DREAMSCAPES</h3>
+                            </div>
+                        </motion.div>
+
                     </div>
                 </section>
 
