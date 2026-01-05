@@ -71,31 +71,25 @@ export default function InterestsInfo() {
                         />
 
                         <InterestCard
-                            icon={<FaGamepad />}
-                            title="Digital & Visual"
-                            description="From the open world of Genshin Impact to the narratives of Anime. I immerse myself in digital cultures that blend strategy, storytelling, and art."
+                            icon={<FaCube />}
+                            title="Algorithmic Speed"
+                            description="Fascination with permutations. Solving 2x2 to 5x5, Megaminx, and Gear Cubes. It's hands-on algorithm execution and pattern recognition."
                             delay={0.2}
                         />
 
                         <InterestCard
                             icon={<FaPalette />}
-                            title="Artistic Synthesis"
-                            description="From sketching visuals to composing on the keyboard. I believe art isn't just expression; it's the soul of good design and UI/UX."
+                            title="Creative Synergy"
+                            description="A fusion of digital culture and traditional art. From the narratives of Anime and open-world gaming to sketching and keyboard composition. I find harmony in blending strategy, storytelling, and sound."
                             delay={0.3}
-                        />
-
-                        <InterestCard
-                            icon={<FaCube />}
-                            title="Algorithmic Speed"
-                            description="Fascination with permutations. Solving 2x2 to 5x5, Megaminx, and Gear Cubes. It's hands-on algorithm execution and pattern recognition."
-                            delay={0.4}
+                            large={true}
                         />
 
                         <InterestCard
                             icon={<FaFighterJet />}
                             title="Defence & Automation"
                             description="Obsessed with Defence Technology and building automation tools. My engineering philosophy is military-grade: precise, functional, and aesthetic."
-                            delay={0.5}
+                            delay={0.4}
                         />
                     </div>
                 </section>
