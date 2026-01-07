@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Routes, Route, useLocation, Navigate } from 'r
 import Layout from "./components/Layout";
 import ScrollToTop from "./components/ScrollToTop";
 import { LenisProvider } from './components/LenisContext';
+import { PerformanceProvider } from './contexts/PerformanceContext';
 import Preloader from './components/Preloader';
 import CustomCursor from './components/CustomCursor';
 
@@ -133,9 +134,11 @@ function AppContent() {
 function App() {
   return (
     <Router>
-      <LenisProvider>
-        <AppContent />
-      </LenisProvider>
+      <PerformanceProvider>
+        <LenisProvider>
+          <AppContent />
+        </LenisProvider>
+      </PerformanceProvider>
     </Router>
   );
 }

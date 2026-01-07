@@ -52,8 +52,8 @@ function ProjectArtifact({ scrollProgress }) {
 
         // Mesh Logic
         if (meshRef.current) {
-            // Constant spin (Z axis for Icosahedron special touch? User asked to match ProjectsLanding speed - 0.002)
-            meshRef.current.rotation.z += 0.002;
+            // Constant spin (Y axis like HomePage)
+            meshRef.current.rotation.y += 0.002;
 
             // Idle bob (scaled)
             meshRef.current.position.y = Math.sin(state.clock.elapsedTime * 0.5) * 0.1 * idleStrength;
@@ -74,7 +74,7 @@ function ProjectArtifact({ scrollProgress }) {
             {/* Conditional Float (Disable during transition for stability) */}
             <Float speed={scrollProgress < 0.1 ? 2 : 0} rotationIntensity={scrollProgress < 0.1 ? 0.2 : 0} floatIntensity={scrollProgress < 0.1 ? 0.5 : 0}>
                 <mesh ref={meshRef}>
-                    <icosahedronGeometry args={[2.2, 0]} />
+                    <boxGeometry args={[1.8, 4.5, 1.8]} />
                     <MeshTransmissionMaterial
                         backside
                         samples={16}
@@ -89,8 +89,8 @@ function ProjectArtifact({ scrollProgress }) {
                         roughness={0.1}
                     />
                 </mesh>
-                <mesh scale={[1.01, 1.01, 1.01]}>
-                    <icosahedronGeometry args={[2.2, 0]} />
+                <mesh scale={[0.5, 0.8, 0.5]}>
+                    <boxGeometry args={[1.8, 4.5, 1.8]} />
                     <meshBasicMaterial color="#505050" wireframe transparent opacity={0.1 + scrollProgress} />
                 </mesh>
             </Float>

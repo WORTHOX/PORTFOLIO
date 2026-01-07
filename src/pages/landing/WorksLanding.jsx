@@ -74,7 +74,7 @@ function WorkArtifact({ scrollProgress }) {
         <group ref={groupRef} position={[-2.5, 0, 0]}>
             <Float speed={scrollProgress < 0.1 ? 1.5 : 0} rotationIntensity={scrollProgress < 0.1 ? 0.2 : 0} floatIntensity={scrollProgress < 0.1 ? 0.5 : 0}>
                 <mesh ref={meshRef}>
-                    <octahedronGeometry args={[2.5, 0]} />
+                    <boxGeometry args={[1.8, 4.5, 1.8]} />
                     <MeshTransmissionMaterial
                         backside
                         samples={16}
@@ -89,8 +89,8 @@ function WorkArtifact({ scrollProgress }) {
                         roughness={0.1}
                     />
                 </mesh>
-                <mesh scale={[1.01, 1.01, 1.01]}>
-                    <octahedronGeometry args={[2.5, 0]} />
+                <mesh scale={[0.5, 0.8, 0.5]}>
+                    <boxGeometry args={[1.8, 4.5, 1.8]} />
                     <meshBasicMaterial color="#ccffcc" wireframe transparent opacity={0.1 + scrollProgress} />
                 </mesh>
             </Float>

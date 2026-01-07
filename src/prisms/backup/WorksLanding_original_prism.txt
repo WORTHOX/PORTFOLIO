@@ -1,0 +1,26 @@
+                <mesh ref={meshRef}>
+                    <octahedronGeometry args={[2.5, 0]} />
+                    <MeshTransmissionMaterial
+                        backside
+                        samples={16}
+                        thickness={0.5}
+                        chromaticAberration={0.4 + (scrollProgress * 2)}
+                        anisotropy={0.3}
+                        distortion={0.2 + (scrollProgress * 2)}
+                        distortionScale={0.3}
+                        temporalDistortion={0.1}
+                        color="#00fa9a" // Medium Spring Green
+                        metalness={0.5}
+                        roughness={0.1}
+                    />
+                </mesh>
+                <mesh scale={[1.01, 1.01, 1.01]}>
+                    <octahedronGeometry args={[2.5, 0]} />
+                    <meshBasicMaterial color="#ccffcc" wireframe transparent opacity={0.1 + scrollProgress} />
+                </mesh>
+            </Float>
+        </group>
+    );
+}
+
+function SceneLighting() {

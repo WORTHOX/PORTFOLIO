@@ -52,12 +52,11 @@ function InterestArtifact({ scrollProgress }) {
 
         // Mesh Logic
         if (meshRef.current) {
-            // TorusKnot Special Animation (Z wobble + X spin)
-            meshRef.current.rotation.z = Math.sin(state.clock.elapsedTime * 0.3) * 0.2;
-            meshRef.current.rotation.x += 0.002;
+            // Constant spin (Y axis like HomePage)
+            meshRef.current.rotation.y += 0.002;
 
-            // Idle bob
-            meshRef.current.position.y = Math.sin(state.clock.elapsedTime * 0.6) * 0.15 * idleStrength;
+            // Idle bob (scaled)
+            meshRef.current.position.y = Math.sin(state.clock.elapsedTime * 0.5) * 0.1 * idleStrength;
 
             // Expansion
             if (t > 0.96) {
@@ -74,7 +73,7 @@ function InterestArtifact({ scrollProgress }) {
         <group ref={groupRef} position={[-2.5, 0, 0]}>
             <Float speed={scrollProgress < 0.1 ? 2.5 : 0} rotationIntensity={scrollProgress < 0.1 ? 0.3 : 0} floatIntensity={scrollProgress < 0.1 ? 0.6 : 0}>
                 <mesh ref={meshRef}>
-                    <torusKnotGeometry args={[1.3, 0.4, 128, 32]} />
+                    <boxGeometry args={[1.8, 4.5, 1.8]} />
                     <MeshTransmissionMaterial
                         backside
                         samples={16}
@@ -89,8 +88,8 @@ function InterestArtifact({ scrollProgress }) {
                         roughness={0.15}
                     />
                 </mesh>
-                <mesh scale={[1.02, 1.02, 1.02]}>
-                    <torusKnotGeometry args={[1.3, 0.4, 128, 32]} />
+                <mesh scale={[0.5, 0.8, 0.5]}>
+                    <boxGeometry args={[1.8, 4.5, 1.8]} />
                     <meshBasicMaterial color="#00f3ff" wireframe transparent opacity={0.05 + scrollProgress} />
                 </mesh>
             </Float>
