@@ -125,7 +125,8 @@ export default function HomeLanding({ isPreloaderActive, hasLandingIntroPlayed, 
 
     // REVERSE ANIMATION: Detect if returning from info page
     useEffect(() => {
-        if (location.state?.reverseAnimation) {
+        // CRITICAL: Check pathname to prevent race condition
+        if (location.state?.reverseAnimation && location.pathname === '/') {
             // 1. Instantly jump to bottom (without triggering navigation)
             setHasNavigated(true); // Prevent forward navigation
             const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
@@ -136,18 +137,18 @@ export default function HomeLanding({ isPreloaderActive, hasLandingIntroPlayed, 
                 setTimeout(() => {
                     const startScroll = maxScroll;
                     const endScroll = 0;
-                    const duration = 6000; // 6 seconds (1.7 + 2.5 + 1.8)
+                    const duration = 4000; // 4 seconds (1.03 + 1.83 + 1.14)
                     const startTime = performance.now();
 
-                    // 3-Phase Variable Speed: 25% in 1.7s, 50% in 2.5s, 25% in 1.8s
+                    // 3-Phase Variable Speed: 25% in 1.03s, 50% in 1.83s, 25% in 1.14s
                     const customEasing = (timeProgress) => {
-                        if (timeProgress <= 0.2833) { // 0-1.7s (1.7/6 = 0.2833)
-                            return 0.25 * (timeProgress / 0.2833);
+                        if (timeProgress <= 0.2575) { // 0-1.03s (1.03/4 = 0.2575)
+                            return 0.25 * (timeProgress / 0.2575);
                         }
-                        if (timeProgress <= 0.7) { // 1.7-4.2s (4.2/6 = 0.7)
-                            return 0.25 + (0.50 * ((timeProgress - 0.2833) / 0.4167));
+                        if (timeProgress <= 0.715) { // 1.03-2.86s (2.86/4 = 0.715)
+                            return 0.25 + (0.50 * ((timeProgress - 0.2575) / 0.4575));
                         }
-                        return 0.75 + (0.25 * ((timeProgress - 0.7) / 0.3)); // 4.2-6s
+                        return 0.75 + (0.25 * ((timeProgress - 0.715) / 0.285)); // 2.86-4s
                     };
 
                     const animateScroll = (currentTime) => {

@@ -119,7 +119,7 @@ export default function WorksLanding() {
 
     // REVERSE ANIMATION: Detect if returning from info page
     useEffect(() => {
-        if (location.state?.reverseAnimation) {
+        if (location.state?.reverseAnimation && location.pathname === '/works') {
             setHasNavigated(true);
             const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
             window.scrollTo(0, maxScroll);
@@ -129,18 +129,18 @@ export default function WorksLanding() {
                 setTimeout(() => {
                     const startScroll = maxScroll;
                     const endScroll = 0;
-                    const duration = 6000;
+                    const duration = 4000;
                     const startTime = performance.now();
 
-                    // 3-Phase Variable Speed: 25% in 1.7s, 50% in 2.5s, 25% in 1.8s
+                    // 3-Phase Variable Speed: 25% in 1.03s, 50% in 1.83s, 25% in 1.14s
                     const customEasing = (timeProgress) => {
-                        if (timeProgress <= 0.2833) {
-                            return 0.25 * (timeProgress / 0.2833);
+                        if (timeProgress <= 0.2575) {
+                            return 0.25 * (timeProgress / 0.2575);
                         }
-                        if (timeProgress <= 0.7) {
-                            return 0.25 + (0.50 * ((timeProgress - 0.2833) / 0.4167));
+                        if (timeProgress <= 0.715) {
+                            return 0.25 + (0.50 * ((timeProgress - 0.2575) / 0.4575));
                         }
-                        return 0.75 + (0.25 * ((timeProgress - 0.7) / 0.3));
+                        return 0.75 + (0.25 * ((timeProgress - 0.715) / 0.285));
                     };
 
                     const animateScroll = (currentTime) => {
