@@ -119,7 +119,12 @@ export default function ProjectsLanding() {
 
     // REVERSE ANIMATION: Detect if returning from info page
     useEffect(() => {
-        if (location.state?.reverseAnimation && location.pathname === '/projects') {
+        const shouldAnimate = location.state?.reverseAnimation;
+        if (location.state?.reverseAnimation) {
+            window.history.replaceState({}, document.title);
+        }
+
+        if (shouldAnimate && location.pathname === '/projects') {
             setHasNavigated(true);
             const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
             window.scrollTo(0, maxScroll);
@@ -129,18 +134,18 @@ export default function ProjectsLanding() {
                 setTimeout(() => {
                     const startScroll = maxScroll;
                     const endScroll = 0;
-                    const duration = 4000;
+                    const duration = 3400;
                     const startTime = performance.now();
 
-                    // 3-Phase Variable Speed: 25% in 1.03s, 50% in 1.83s, 25% in 1.14s
+                    // 3-Phase Variable Speed: 25% in 0.83s, 50% in 1.63s, 25% in 0.94s
                     const customEasing = (timeProgress) => {
-                        if (timeProgress <= 0.2575) {
-                            return 0.25 * (timeProgress / 0.2575);
+                        if (timeProgress <= 0.2441) {
+                            return 0.25 * (timeProgress / 0.2441);
                         }
-                        if (timeProgress <= 0.715) {
-                            return 0.25 + (0.50 * ((timeProgress - 0.2575) / 0.4575));
+                        if (timeProgress <= 0.7235) {
+                            return 0.25 + (0.50 * ((timeProgress - 0.2441) / 0.4794));
                         }
-                        return 0.75 + (0.25 * ((timeProgress - 0.715) / 0.285));
+                        return 0.75 + (0.25 * ((timeProgress - 0.7235) / 0.2765));
                     };
 
                     const animateScroll = (currentTime) => {

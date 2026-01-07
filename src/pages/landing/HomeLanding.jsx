@@ -125,30 +125,36 @@ export default function HomeLanding({ isPreloaderActive, hasLandingIntroPlayed, 
 
     // REVERSE ANIMATION: Detect if returning from info page
     useEffect(() => {
-        // CRITICAL: Check pathname to prevent race condition
-        if (location.state?.reverseAnimation && location.pathname === '/') {
+        // CRITICAL: Capture and clear state IMMEDIATELY to prevent race conditions
+        const shouldAnimate = location.state?.reverseAnimation;
+        if (location.state?.reverseAnimation) {
+            window.history.replaceState({}, document.title);
+        }
+
+        // Now validate pathname - only proceed if we're actually on HOME landing page
+        if (shouldAnimate && location.pathname === '/') {
             // 1. Instantly jump to bottom (without triggering navigation)
             setHasNavigated(true); // Prevent forward navigation
             const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
             window.scrollTo(0, maxScroll);
 
-            // 2. Custom Animated Scroll - 6 SECONDS for cinematic effect
+            // 2. Custom Animated Scroll - 3.4 seconds with 3-phase timing
             requestAnimationFrame(() => {
                 setTimeout(() => {
                     const startScroll = maxScroll;
                     const endScroll = 0;
-                    const duration = 4000; // 4 seconds (1.03 + 1.83 + 1.14)
+                    const duration = 3400; // 3.4 seconds (0.83 + 1.63 + 0.94)
                     const startTime = performance.now();
 
-                    // 3-Phase Variable Speed: 25% in 1.03s, 50% in 1.83s, 25% in 1.14s
+                    // 3-Phase Variable Speed: 25% in 0.83s, 50% in 1.63s, 25% in 0.94s
                     const customEasing = (timeProgress) => {
-                        if (timeProgress <= 0.2575) { // 0-1.03s (1.03/4 = 0.2575)
-                            return 0.25 * (timeProgress / 0.2575);
+                        if (timeProgress <= 0.2441) { // 0-0.83s (0.83/3.4 = 0.2441)
+                            return 0.25 * (timeProgress / 0.2441);
                         }
-                        if (timeProgress <= 0.715) { // 1.03-2.86s (2.86/4 = 0.715)
-                            return 0.25 + (0.50 * ((timeProgress - 0.2575) / 0.4575));
+                        if (timeProgress <= 0.7235) { // 0.83-2.46s (2.46/3.4 = 0.7235)
+                            return 0.25 + (0.50 * ((timeProgress - 0.2441) / 0.4794));
                         }
-                        return 0.75 + (0.25 * ((timeProgress - 0.715) / 0.285)); // 2.86-4s
+                        return 0.75 + (0.25 * ((timeProgress - 0.7235) / 0.2765)); // 2.46-3.4s
                     };
 
                     const animateScroll = (currentTime) => {
@@ -169,9 +175,6 @@ export default function HomeLanding({ isPreloaderActive, hasLandingIntroPlayed, 
                     requestAnimationFrame(animateScroll);
                 }, 100);
             });
-
-            // 3. Clear the state to prevent re-triggering
-            window.history.replaceState({}, document.title);
         }
     }, [location]);
 
