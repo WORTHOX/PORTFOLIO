@@ -3,10 +3,10 @@ import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { PerspectiveCamera, MeshTransmissionMaterial, Float, Environment } from '@react-three/drei';
 import * as THREE from 'three';
 import { motion } from "framer-motion";
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import FadeContent from "../../components/FadeContent";
 import useAutoScrollReset from '../../hooks/useAutoScrollReset';
-import L2Bg from '../../assets/images/backgrounds/L2f.jpeg'; // Corrected: L2 Background for 2nd Page (Works)
+import L2Bg from '../../assets/images/backgrounds/L2l.jpeg'; // Corrected: L2 Background for 2nd Page (Works)
 
 // The "Artifact" - Octahedron (Diamond/Gem)
 function WorkArtifact({ scrollProgress }) {
@@ -113,11 +113,58 @@ function SceneLighting() {
 
 export default function WorksLanding() {
     const navigate = useNavigate();
+    const location = useLocation();
     const [scrollProgress, setScrollProgress] = useState(0);
     const [hasNavigated, setHasNavigated] = useState(false);
 
-    // Auto-Scroll Reset Hook
-    // useAutoScrollReset(scrollProgress);
+    // REVERSE ANIMATION: Detect if returning from info page
+    useEffect(() => {
+        if (location.state?.reverseAnimation) {
+            setHasNavigated(true);
+            const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+            window.scrollTo(0, maxScroll);
+
+
+            requestAnimationFrame(() => {
+                setTimeout(() => {
+                    const startScroll = maxScroll;
+                    const endScroll = 0;
+                    const duration = 6000;
+                    const startTime = performance.now();
+
+                    // 3-Phase Variable Speed: 25% in 1.7s, 50% in 2.5s, 25% in 1.8s
+                    const customEasing = (timeProgress) => {
+                        if (timeProgress <= 0.2833) {
+                            return 0.25 * (timeProgress / 0.2833);
+                        }
+                        if (timeProgress <= 0.7) {
+                            return 0.25 + (0.50 * ((timeProgress - 0.2833) / 0.4167));
+                        }
+                        return 0.75 + (0.25 * ((timeProgress - 0.7) / 0.3));
+                    };
+
+                    const animateScroll = (currentTime) => {
+                        const elapsed = currentTime - startTime;
+                        const timeProgress = Math.min(elapsed / duration, 1);
+                        const scrollProgress = customEasing(timeProgress);
+
+                        const currentScroll = startScroll + (endScroll - startScroll) * scrollProgress;
+                        window.scrollTo(0, currentScroll);
+
+                        if (timeProgress < 1) {
+                            requestAnimationFrame(animateScroll);
+                        } else {
+                            setTimeout(() => setHasNavigated(false), 500);
+                        }
+                    };
+
+                    requestAnimationFrame(animateScroll);
+                }, 100);
+            });
+
+            window.history.replaceState({}, document.title);
+        }
+    }, [location]);
 
     useEffect(() => {
         const handleScroll = () => {
@@ -139,7 +186,7 @@ export default function WorksLanding() {
     const whiteoutOpacity = Math.max(0, (scrollProgress - 0.9) * 10);
 
     return (
-        <div className="relative w-full h-[350vh] bg-[#020b0a]">
+        <div className="relative w-full h-[800vh] bg-[#020b0a]">
             {/* 1. FIXED BACKGROUND */}
             <div className="fixed inset-0 z-0">
                 {/* Experimental Background Image (Alive) */}

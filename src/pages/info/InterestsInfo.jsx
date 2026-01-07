@@ -43,7 +43,7 @@ export default function InterestsInfo() {
 
             {/* Background Texture - L4 (Rose/Personal Theme) */}
             <div className="fixed inset-0 z-0 pointer-events-none">
-                <img src={L4fBg} alt="" className="w-full h-full object-cover opacity-70" />
+                <img src={L4fBg} alt="" className="w-full h-full object-cover opacity-85" />
                 <div className="absolute inset-0 bg-gradient-to-b from-black via-black/80 to-black"></div>
                 <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 mix-blend-overlay"></div>
             </div>

@@ -93,7 +93,7 @@ export default function Layout({ children, isLoading, hasLandingIntroPlayed }) {
                                 onClick={() => {
                                     const parentPath = location.pathname.replace('/info', '').replace('/home', '/');
                                     const target = parentPath === '' ? '/' : parentPath;
-                                    navigate(target);
+                                    navigate(target, { state: { reverseAnimation: true } });
                                 }}
                                 className={`group flex flex-col items-start justify-center ml-4 text-[10px] font-mono tracking-widest uppercase ${navTextColor} opacity-60 hover:opacity-100 transition-opacity leading-tight text-left`}
                             >

@@ -3,7 +3,7 @@ import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { PerspectiveCamera, MeshTransmissionMaterial, Float, Environment } from '@react-three/drei';
 import * as THREE from 'three';
 import { motion } from "framer-motion";
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, useLocation } from 'react-router-dom';
 import FadeContent from "../../components/FadeContent";
 import L1Bg from '../../assets/images/backgrounds/L1b.jpg'; // Experimental: L1 Background
 
@@ -119,21 +119,67 @@ function SceneLighting() {
 
 export default function HomeLanding({ isPreloaderActive, hasLandingIntroPlayed, setHasLandingIntroPlayed }) {
     const navigate = useNavigate();
+    const location = useLocation();
     const [scrollProgress, setScrollProgress] = useState(0);
     const [hasNavigated, setHasNavigated] = useState(false);
 
-    // Auto-Scroll Reset Hook
-    // useAutoScrollReset(scrollProgress);
+    // REVERSE ANIMATION: Detect if returning from info page
+    useEffect(() => {
+        if (location.state?.reverseAnimation) {
+            // 1. Instantly jump to bottom (without triggering navigation)
+            setHasNavigated(true); // Prevent forward navigation
+            const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+            window.scrollTo(0, maxScroll);
+
+            // 2. Custom Animated Scroll - 6 SECONDS for cinematic effect
+            requestAnimationFrame(() => {
+                setTimeout(() => {
+                    const startScroll = maxScroll;
+                    const endScroll = 0;
+                    const duration = 6000; // 6 seconds (1.7 + 2.5 + 1.8)
+                    const startTime = performance.now();
+
+                    // 3-Phase Variable Speed: 25% in 1.7s, 50% in 2.5s, 25% in 1.8s
+                    const customEasing = (timeProgress) => {
+                        if (timeProgress <= 0.2833) { // 0-1.7s (1.7/6 = 0.2833)
+                            return 0.25 * (timeProgress / 0.2833);
+                        }
+                        if (timeProgress <= 0.7) { // 1.7-4.2s (4.2/6 = 0.7)
+                            return 0.25 + (0.50 * ((timeProgress - 0.2833) / 0.4167));
+                        }
+                        return 0.75 + (0.25 * ((timeProgress - 0.7) / 0.3)); // 4.2-6s
+                    };
+
+                    const animateScroll = (currentTime) => {
+                        const elapsed = currentTime - startTime;
+                        const timeProgress = Math.min(elapsed / duration, 1);
+                        const scrollProgress = customEasing(timeProgress);
+
+                        const currentScroll = startScroll + (endScroll - startScroll) * scrollProgress;
+                        window.scrollTo(0, currentScroll);
+
+                        if (timeProgress < 1) {
+                            requestAnimationFrame(animateScroll);
+                        } else {
+                            setTimeout(() => setHasNavigated(false), 500);
+                        }
+                    };
+
+                    requestAnimationFrame(animateScroll);
+                }, 100);
+            });
+
+            // 3. Clear the state to prevent re-triggering
+            window.history.replaceState({}, document.title);
+        }
+    }, [location]);
 
     // NATIVE SCROLL ENGINE
     useEffect(() => {
         const handleScroll = () => {
-            // Total scrollable height is defined by the container height (e.g. 400vh)
-            // scrollY goes from 0 to (scrollHeight - innerHeight)
             const totalScroll = document.documentElement.scrollHeight - window.innerHeight;
             const currentScroll = window.scrollY;
 
-            // Clamp 0 to 1
             const progress = Math.min(Math.max(currentScroll / totalScroll, 0), 1);
             setScrollProgress(progress);
 
@@ -154,7 +200,7 @@ export default function HomeLanding({ isPreloaderActive, hasLandingIntroPlayed, 
 
     return (
         // MAIN CONTAINER: High height to enable native scrolling
-        <div className="relative w-full h-[350vh] bg-[#0a0a0a]">
+        <div className="relative w-full h-[800vh] bg-[#0a0a0a]">
 
             {/* 1. FIXED 3D BACKGROUND (Stays in place) */}
             <div className="fixed inset-0 z-0">

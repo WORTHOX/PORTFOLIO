@@ -16,11 +16,11 @@ const Footer = () => {
             >
                 <div className="flex-1">
                     <h2 className="text-5xl md:text-8xl font-bebas tracking-wide leading-[0.9] mb-6">
-                        Let's Build Something
-                        <span className="block text-gray-500">Immersive Together</span>
+                        Let's Engineer
+                        <span className="block text-gray-500">The Extraordinary</span>
                     </h2>
                     <p className="max-w-md text-gray-400 font-mono text-sm tracking-widest uppercase mb-8">
-                        Get in touch to explore how we can help your vision reach its full potential.
+                        Connect with me to turn your boldest ideas into living, breathing digital ecosystems.
                     </p>
                     <a
                         href="mailto:sumitpdgaya1984@gmail.com"
@@ -68,10 +68,10 @@ const Footer = () => {
                 {/* Column 2: Navigation */}
                 <div className="col-span-1 flex flex-col gap-4">
                     <span className="text-gray-500 mb-2">Explore</span>
+                    <Link to="/home/info" className="hover:text-gray-300 transition-colors">About</Link>
                     <Link to="/works/info" className="hover:text-gray-300 transition-colors">Selected Works</Link>
                     <Link to="/projects/info" className="hover:text-gray-300 transition-colors">Projects</Link>
                     <Link to="/interests/info" className="hover:text-gray-300 transition-colors">Interests</Link>
-                    <Link to="/contact" className="hover:text-gray-300 transition-colors">Contact</Link>
                 </div>
 
                 {/* Column 3: Socials */}
