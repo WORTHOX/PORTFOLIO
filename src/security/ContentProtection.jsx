@@ -111,26 +111,18 @@ export default function ContentProtection() {
         document.body.style.webkitUserSelect = 'none';
         document.body.style.webkitTouchCallout = 'none';
 
-        // Prevent image downloads
-        const preventImageDownload = () => {
-            const images = document.querySelectorAll('img');
-            images.forEach(img => {
-                img.setAttribute('draggable', 'false');
-                img.addEventListener('contextmenu', (e) => {
-                    e.preventDefault();
-                    return false;
-                });
-            });
+        // Helper to prevent image interactions
+        const isImage = (target) => {
+            return target.tagName === 'IMG' || target.closest('img');
         };
 
-        preventImageDownload();
+        // Prevent image dragging specifically if not covered by global
+        // The global handleDragStart (line 56) allows downloads but we might want to block images
+        // Let's rely on the global handlers we are about to update/verify.
 
-        // Re-apply to new images (for dynamic content)
-        const observer = new MutationObserver(preventImageDownload);
-        observer.observe(document.body, {
-            childList: true,
-            subtree: true
-        });
+        // Actually, we can just remove the entire preventImageDownload and observer block.
+        // And update the global handlers to be stricter on images if needed.
+        // For now, removing the observer is the key.
 
         // Cleanup
         return () => {
@@ -140,7 +132,7 @@ export default function ContentProtection() {
             document.removeEventListener('cut', handleCut);
             document.removeEventListener('dragstart', handleDragStart);
             document.removeEventListener('keydown', handleKeyDown);
-            observer.disconnect();
+
 
             document.body.style.userSelect = '';
             document.body.style.webkitUserSelect = '';

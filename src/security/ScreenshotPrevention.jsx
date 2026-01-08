@@ -42,14 +42,7 @@ export default function ScreenshotPrevention() {
             }
         };
 
-        // Blur content when window loses focus (screenshot attempt)
-        const handleBlur = () => {
-            document.body.style.filter = 'blur(5px)';
-        };
 
-        const handleFocus = () => {
-            document.body.style.filter = 'none';
-        };
 
         // Disable context menu globally
         const handleContextMenu = (e) => {
@@ -72,8 +65,7 @@ export default function ScreenshotPrevention() {
         // Add event listeners
         document.addEventListener('keydown', handleKeyDown);
         document.addEventListener('keyup', handleKeyDown);
-        window.addEventListener('blur', handleBlur);
-        window.addEventListener('focus', handleFocus);
+
         document.addEventListener('contextmenu', handleContextMenu);
         document.addEventListener('selectstart', handleSelectStart);
         document.addEventListener('dragstart', handleDragStart);
@@ -95,8 +87,7 @@ export default function ScreenshotPrevention() {
         return () => {
             document.removeEventListener('keydown', handleKeyDown);
             document.removeEventListener('keyup', handleKeyDown);
-            window.removeEventListener('blur', handleBlur);
-            window.removeEventListener('focus', handleFocus);
+
             document.removeEventListener('contextmenu', handleContextMenu);
             document.removeEventListener('selectstart', handleSelectStart);
             document.removeEventListener('dragstart', handleDragStart);

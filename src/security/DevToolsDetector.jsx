@@ -19,28 +19,7 @@ export default function DevToolsDetector() {
             return widthThreshold || heightThreshold;
         };
 
-        // Method 2: Console detection
-        const checkConsole = () => {
-            const element = new Image();
-            let detected = false;
-            Object.defineProperty(element, 'id', {
-                get: () => {
-                    detected = true;
-                    throw new Error('DevTools detected');
-                }
-            });
-            console.log(element);
-            console.clear();
-            return detected;
-        };
 
-        // Method 3: Debugger detection
-        const checkDebugger = () => {
-            const start = performance.now();
-            debugger; // Will pause if DevTools open
-            const end = performance.now();
-            return end - start > 100; // If paused, time difference is large
-        };
 
         // Method 4: toString detection
         const devtools = {
@@ -59,12 +38,14 @@ export default function DevToolsDetector() {
         // Combined detection
         const detectDevTools = () => {
             const sizeDetected = checkWindowSize();
+            // const consoleDetected = checkConsole(); // Console check can be flaky, relying on size usually covers most cases reliably without side effects
 
             // Show warning if detected
             if (sizeDetected) {
                 if (!isDevToolsOpen) {
                     setIsDevToolsOpen(true);
                     setShowWarning(true);
+                    // Only log warning once
                     console.log('%cWarning!', 'color: red; font-size: 40px; font-weight: bold;');
                     console.log('%cThis site is protected. Unauthorized code inspection may be logged.', 'color: orange; font-size: 16px;');
                 }
@@ -73,8 +54,9 @@ export default function DevToolsDetector() {
             }
         };
 
-        // Start monitoring
-        devToolsCheckInterval = setInterval(detectDevTools, 1000);
+        // Start monitoring with a longer interval to save resources
+        // 2 seconds is enough to catch it without killing the CPU
+        devToolsCheckInterval = setInterval(detectDevTools, 2000);
         detectDevTools(); // Initial check
 
         // Cleanup
