@@ -1,5 +1,5 @@
 import DevToolsDetector from './DevToolsDetector';
-import ScreenshotPrevention from './ScreenshotPrevention';
+
 import ContentProtection from './ContentProtection';
 import DOMIntegrity from './DOMIntegrity';
 import SecurityHeaders from './SecurityHeaders';
@@ -23,7 +23,7 @@ export default function CodeProtection({ children }) {
             {/* Security layer components */}
             <SecurityHeaders />
             <DevToolsDetector />
-            <ScreenshotPrevention />
+
             <ContentProtection />
             <DOMIntegrity />
             <MobileSecurity />
