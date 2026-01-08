@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { BrowserRouter as Router, Routes, Route, useLocation, Navigate } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, useLocation, Navigate, useNavigate } from 'react-router-dom';
 import Layout from "./components/Layout";
 import ScrollToTop from "./components/ScrollToTop";
 import { LenisProvider } from './components/LenisContext';
@@ -22,11 +22,29 @@ import InterestsInfo from "./pages/info/InterestsInfo";
 
 function AppContent() {
   const location = useLocation();
+  const navigate = useNavigate();
   const [hasPreloaderRun, setHasPreloaderRun] = useState(false);
   const [hasLandingIntroPlayed, setHasLandingIntroPlayed] = useState(false);
   // Separate state for user interaction to trigger fullscreen
   const [hasUserInteracted, setHasUserInteracted] = useState(false);
   const [isLoading, setIsLoading] = useState(location.pathname === '/' && !hasPreloaderRun);
+
+  // Reload Protection: Redirect Info pages to their Landing pages on refresh
+  useEffect(() => {
+    if (location.pathname.includes('/info')) {
+      // Calculate parent path
+      // /home/info -> /
+      // /works/info -> /works
+      const parentPath = location.pathname.replace('/info', '').replace('/home', '/');
+      const target = parentPath === '' || parentPath === '//' ? '/' : parentPath;
+
+      // Immediate redirect
+      navigate(target, { replace: true });
+    } else if (location.pathname !== '/') {
+      // Case 2: Reloading any other page (Landing pages) -> Redirect to Home
+      navigate('/', { replace: true });
+    }
+  }, []); // Run once on mount
 
   useEffect(() => {
     // If we're on home and preloader hasn't run, we want to load.
