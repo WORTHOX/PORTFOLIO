@@ -93,7 +93,7 @@ function Monolith({ scrollProgress }) {
                         temporalDistortion={0.1}
                         color="#a0c0ff"
                         metalness={0.4}
-                        roughness={0.2}
+                        roughness={0.3}
                     />
                 </mesh>
                 {/* Internal Core */}

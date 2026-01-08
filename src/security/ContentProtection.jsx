@@ -7,14 +7,15 @@ import { useEffect } from 'react';
 export default function ContentProtection() {
     useEffect(() => {
         // Disable right-click everywhere except on resume links
+        // Disable right-click everywhere except on resume links
         const handleContextMenu = (e) => {
             // Allow right-click on resume download links
-            const target = e.target;
-            if (target.tagName === 'A' && (
-                target.href?.includes('SUMIT') ||
-                target.href?.includes('resume') ||
-                target.href?.includes('cv') ||
-                target.download
+            const link = e.target.closest('a');
+            if (link && (
+                link.href?.includes('SUMIT') ||
+                link.href?.includes('resume') ||
+                link.href?.includes('cv') ||
+                link.download
             )) {
                 return true; // Allow
             }
@@ -54,8 +55,8 @@ export default function ContentProtection() {
         // Prevent dragging
         const handleDragStart = (e) => {
             // Allow dragging for resume downloads
-            const target = e.target;
-            if (target.tagName === 'A' && target.download) {
+            const link = e.target.closest('a');
+            if (link && link.download) {
                 return true;
             }
             e.preventDefault();

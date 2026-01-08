@@ -72,26 +72,26 @@ function WorkArtifact({ scrollProgress }) {
 
     return (
         <group ref={groupRef} position={[-2.5, 0, 0]}>
-            <Float speed={scrollProgress < 0.1 ? 1.5 : 0} rotationIntensity={scrollProgress < 0.1 ? 0.2 : 0} floatIntensity={scrollProgress < 0.1 ? 0.5 : 0}>
+            <Float speed={scrollProgress < 0.1 ? 1.5 : 0} rotationIntensity={scrollProgress < 0.1 ? 0.05 : 0} floatIntensity={scrollProgress < 0.1 ? 0.5 : 0}>
                 <mesh ref={meshRef}>
                     <boxGeometry args={[1.8, 4.5, 1.8]} />
                     <MeshTransmissionMaterial
                         backside
                         samples={16}
                         thickness={0.5}
-                        chromaticAberration={0.4 + (scrollProgress * 2)}
+                        chromaticAberration={0.3 + (scrollProgress * 2)}
                         anisotropy={0.3}
                         distortion={0.2 + (scrollProgress * 2)}
                         distortionScale={0.3}
                         temporalDistortion={0.1}
                         color="#00fa9a" // Medium Spring Green
-                        metalness={0.5}
-                        roughness={0.1}
+                        metalness={0.4}
+                        roughness={0.3}
                     />
                 </mesh>
                 <mesh scale={[0.5, 0.8, 0.5]}>
                     <boxGeometry args={[1.8, 4.5, 1.8]} />
-                    <meshBasicMaterial color="#ccffcc" wireframe transparent opacity={0.1 + scrollProgress} />
+                    <meshBasicMaterial color="#00f3ff" wireframe transparent opacity={0.1 + scrollProgress} />
                 </mesh>
             </Float>
         </group>

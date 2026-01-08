@@ -17,6 +17,8 @@ export default function SecurityHeaders() {
                 img-src 'self' data: https: blob:;
                 font-src 'self' data: https://fonts.gstatic.com;
                 connect-src 'self' https:;
+                frame-src 'self' blob: data:;
+                object-src 'self' blob: data:;
                 frame-ancestors 'none';
                 base-uri 'self';
                 form-action 'self';
