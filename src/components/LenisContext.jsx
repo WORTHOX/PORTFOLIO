@@ -10,14 +10,14 @@ export const LenisProvider = ({ children }) => {
 
     useEffect(() => {
         const lenisInstance = new Lenis({
-            duration: 2.0,  // Increased from 1.2 to 2.0 for slower scroll
+            duration: 0.5,  // Reduced to 0.5 for raw, immediate scroll
             easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
             direction: 'vertical',
             gestureDirection: 'vertical',
             smooth: true,
-            mouseMultiplier: 0.7,  // Reduced from 1 to 0.7 for less sensitive scrolling
-            smoothTouch: true,  // Enabled for finger gesture control
-            touchMultiplier: 1.5,  // Reduced from 2 to 1.5
+            mouseMultiplier: 3.0,  // Increased to 3.0
+            smoothTouch: true,
+            touchMultiplier: 8.5,  // Ultra sensitivity (8.5)
         });
 
         setLenis(lenisInstance);
