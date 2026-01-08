@@ -180,37 +180,7 @@ export default function MobileSecurity() {
                 </div>
             )}
 
-            {/* Persistent watermark for mobile recordings */}
-            <div
-                className="fixed inset-0 pointer-events-none z-[9998] select-none"
-                style={{
-                    background: `
-                        repeating-linear-gradient(
-                            45deg,
-                            transparent,
-                            transparent 100px,
-                            rgba(255,255,255,0.02) 100px,
-                            rgba(255,255,255,0.02) 200px
-                        )
-                    `,
-                    mixBlendMode: 'overlay'
-                }}
-            >
-                {/* Rotating watermark text - visible even in recordings */}
-                <div
-                    className="absolute inset-0 flex items-center justify-center opacity-10"
-                    style={{
-                        fontSize: 'clamp(60px, 10vw, 120px)',
-                        transform: 'rotate(-30deg)',
-                        color: 'white',
-                        fontWeight: 'bold',
-                        textShadow: '2px 2px 4px rgba(0,0,0,0.5)',
-                        whiteSpace: 'nowrap'
-                    }}
-                >
-                    © SUMIT PRASAD
-                </div>
-            </div>
+
         </>
     );
 }
