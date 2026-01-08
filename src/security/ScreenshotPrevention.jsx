@@ -97,18 +97,5 @@ export default function ScreenshotPrevention() {
         };
     }, []);
 
-    // Invisible watermark overlay
-    return (
-        <div
-            className="fixed inset-0 pointer-events-none z-[9999]"
-            style={{
-                background: 'repeating-linear-gradient(45deg, transparent, transparent 100px, rgba(255,255,255,0.01) 100px, rgba(255,255,255,0.01) 200px)',
-                mixBlendMode: 'overlay'
-            }}
-        >
-            <div className="absolute inset-0 flex items-center justify-center opacity-5 text-[200px] font-bold text-white rotate-[-30deg]">
-                © SUMIT PRASAD
-            </div>
-        </div>
-    );
+    return null;
 }
