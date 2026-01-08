@@ -43,6 +43,10 @@ function AppContent() {
     } else if (location.pathname !== '/') {
       // Case 2: Reloading any other page (Landing pages) -> Redirect to Home
       navigate('/', { replace: true });
+      // CRITICAL: Reset state so Home treats this as a fresh load (Preloader + Enter Button)
+      setIsLoading(true);
+      setHasPreloaderRun(false);
+      setHasUserInteracted(false);
     }
   }, []); // Run once on mount
 
