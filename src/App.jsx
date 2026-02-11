@@ -30,36 +30,46 @@ function AppContent() {
   const [isLoading, setIsLoading] = useState(location.pathname === '/' && !hasPreloaderRun);
 
   // Reload Protection: Redirect Info pages to their Landing pages on refresh
+  // Reload Protection & Navigation Logic
   useEffect(() => {
-    if (location.pathname.includes('/info')) {
-      // Calculate parent path
-      // /home/info -> /
-      // /works/info -> /works
-      const parentPath = location.pathname.replace('/info', '').replace('/home', '/');
-      const target = parentPath === '' || parentPath === '//' ? '/' : parentPath;
+    // Force scroll to top on every fresh mount
+    window.scrollTo(0, 0);
 
-      // Immediate redirect
-      navigate(target, { replace: true });
-    } else if (location.pathname !== '/') {
-      // Case 2: Reloading any other page (Landing pages) -> Redirect to Home
-      navigate('/', { replace: true });
-      // CRITICAL: Reset state so Home treats this as a fresh load (Preloader + Enter Button)
-      setIsLoading(true);
-      setHasPreloaderRun(false);
-      setHasUserInteracted(false);
+    const isReload = performance.getEntriesByType('navigation')[0]?.type === 'reload';
+
+    if (isReload) {
+      if (location.pathname.includes('/info')) {
+        // Condition 1: Reload on Info page -> Redirect to respective Landing page
+        const parentPath = location.pathname.replace('/info', '').replace('/home', '/');
+        const target = (parentPath === '' || parentPath === '//') ? '/' : parentPath;
+        navigate(target, { replace: true });
+      }
+      else if (location.pathname !== '/') {
+        // Condition 2: Reload on any Landing page (except Home) -> Redirect to Home
+        navigate('/', { replace: true });
+        setIsLoading(true);
+        setHasPreloaderRun(false);
+        setHasUserInteracted(false);
+      }
+      else if (location.pathname === '/') {
+        // Condition 3: Reload on Home -> Reset to beginning
+        setIsLoading(true);
+        setHasPreloaderRun(false);
+        setHasUserInteracted(false);
+      }
     }
   }, []); // Run once on mount
 
   useEffect(() => {
+    // Synchronize loading state with path
     // If we're on home and preloader hasn't run, we want to load.
-    // BUT we wait for user interaction first to trigger fullscreen.
     if (location.pathname === '/' && !hasPreloaderRun) {
       setIsLoading(true);
     } else {
       setIsLoading(false);
+      // If we are on ANY page other than home, we treat preloader as done
       if (location.pathname !== '/') {
         setHasPreloaderRun(true);
-        // If user navigated directly to another page, we might miss fullscreen trigger.
         setHasUserInteracted(true);
       }
     }
