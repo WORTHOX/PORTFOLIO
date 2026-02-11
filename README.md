@@ -1,90 +1,83 @@
 # 🌌 Antigravity: The Intelligent Portfolio
 
-> **"Turning the noise of raw data into a cinematic narrative of technical precision."**
+<div align="center">
 
-Welcome to **Antigravity**, a hyper-modern 3D portfolio experience built at the intersection of **Data Science**, **Mechanical Intelligence**, and **Cinematic Web Engineering**. This isn't just a website; it's a digital monolith representing a career built on transforming complex datasets into actionable insights.
+![Maintainer](https://img.shields.io/badge/Visionary-Sumit_Prasad-blueviolet?style=for-the-badge)
+![Status](https://img.shields.io/badge/Status-Operating-success?style=for-the-badge)
+![Security](https://img.shields.io/badge/Security-Encrypted-red?style=for-the-badge)
 
----
+<br />
 
-## 🛰️ The Vision
-While most portfolios are static résumés, **Antigravity** is an interactive engine. It was designed to reflect a "Data Scientist/Analyst" persona—someone who sees the underlying patterns in the dark and brings them to light through automation and elegant logic.
+![React](https://img.shields.io/badge/react-%2320232a.svg?style=for-the-badge&logo=react&logoColor=%2361DAFB)
+![Three.js](https://img.shields.io/badge/threejs-black?style=for-the-badge&logo=three.js&logoColor=white)
+![Vite](https://img.shields.io/badge/vite-%23646CFF.svg?style=for-the-badge&logo=vite&logoColor=white)
+![TailwindCSS](https://img.shields.io/badge/tailwindcss-%2338B2AC.svg?style=for-the-badge&logo=tailwind-css&logoColor=white)
+![Framer](https://img.shields.io/badge/Framer_Motion-black?style=for-the-badge&logo=framer&logoColor=white)
 
-### Key Experiential Pillars:
-- **The Obsidian Monolith**: A central 3D relic utilizing **Physical Transmission Optics** to distort the digital background as you scroll.
-- **Three-Phase Animation Engine**: Variable-speed scrolling that simulates a "cinematic landing" when navigating between intelligence layers.
-- **Obsidian Aesthetic**: A "High-Contrast / Deep Space" design system (Dark Mode by default) optimized for focus and premium readability.
-
----
-
-## �️ System Architecture (Built With)
-
-The project leverages a high-performance stack to maintain 60FPS while rendering complex glass-refraction materials.
-
-### **The Core Engine**
-*   **React 18.3**: The neural network of the UI.
-*   **Vite 7.2**: Lightning-fast Hot Module Replacement (HMR) for rapid development.
-*   **React Router 7**: Managing stateful navigation across the "Data Matrix."
-
-### **Visual Intelligence (3D)**
-*   **Three.js & R3F**: Driving the GPU to render the central Monolith.
-*   **MeshTransmissionMaterial**: Achieving "Hyper-Real" glass refraction and internal glow effects.
-*   **Environment Mapping**: Studio-grade lighting presets for realistic reflections.
-
-### **Fluid Dynamics (Animation)**
-*   **Framer Motion**: Orchestrating complex page-entry sequences and "Decrypted Text" reveals.
-*   **Lenis Scroll**: Implementing smooth, inertia-based inertia scrolling to simulate physical weight.
-
-### **The Branding Palette**
-*   **Tailwind CSS**: A utility-first design system for pixel-perfect implementation.
-*   **Bebas Neue & Inter**: Typography that balances "Massive Command" with "Technical Clarity."
+</div>
 
 ---
 
-## 🧠 Intelligence Layers (Project Modules)
+## 🏛️ Project Vision & Credits
 
-The portfolio is structured into four distinct sectors:
-
-1.  **Home (The Command Center)**: The entry point where the Monolith responds to user "gravity" (scroll).
-2.  **Projects (The Lab)**: Deep dives into data scraping (like the **Acko Drive Engine**), automation tools, and predictive models.
-3.  **Works (The History)**: A timeline of professional contributions and environmental impact.
-4.  **Interests (The Soul)**: A visual vault of photography and creative pursuits, showing the human behind the algorithms.
+> [!IMPORTANT]
+> **Copyright Notice & Attribution**
+> This entire portfolio, including its interactive 3D concepts, data-driven narrative, and architectural design, is the original vision and intellectual property of **Sumit Prasad**. 
+> 
+> **Role Distribution:**
+> - **Lead Architect & Visionary:** Sumit Prasad (Created all design logic, 3D concepts, and content navigation).
+> - **Development Suite:** Developed with the assistance of **Antigravity (AI Coding Assistant)** to bring Sumit's specific technical requirements to life.
+>
+> **Do not reproduce or claim credit for these designs without explicit permission.**
 
 ---
 
-## �️ Configuration & Deployment
+## 🚀 The Concept
+**Antigravity** is a high-performance 3D intelligence hub. It serves as a digital bridge between raw data theory and cinematic web implementation. Designed specifically for the **Data Science & Analytics** domain, it mirrors the complexity and precision of machine learning models.
 
-### Manual Launch Sequence
+### 💎 Core Features
+- **The Obsidian Monolith**: A reactive 3D transmission prism that serves as the site's anchor.
+- **Cinematic Transition Logic**: A proprietary 3 phase animation sequence for landing page entries.
+- **Dynamic Persona**: Fully optimized for the **Data Science/Analyst** persona, foregrounding SQL, Python, and Predictive Analytics.
+
+---
+
+## 🛠️ Engine Room (Tech Stack)
+
+### **Frontend & Architecture**
+- ⚛️ **React 18**: State-driven UI components.
+- ⚡ **Vite**: Ultra-fast build pipeline.
+- 🛣️ **React Router**: Seamless navigation between intelligence layers.
+
+### **3D & Motion**
+- 🧊 **Three.js**: The rendering powerhouse.
+- 📡 **React Three Fiber (R3F)**: Declarative 3D bridge.
+- ✨ **MeshTransmissionMaterial**: Advanced light refraction optics.
+- 🌊 **Lenis Smooth Scroll**: Physics-based scroll dynamics.
+
+---
+
+## 📂 Intelligence structure
 ```bash
-# Clone the intelligence
-git clone https://github.com/WORTHOX/PORTFOLIO.git
-
-# Install dependencies
-npm install
-
-# Start the dev environment
-npm run dev
-
-# Generate production-ready obfuscated build
-npm run build
+Portfolio/
+├── src/
+│   ├── pages/landing/  # High-fidelity 3D sectors
+│   ├── pages/info/     # Intelligence deep-dives
+│   ├── components/     # Atomic UI units
+│   └── assets/         # Secured intelligence (PDFs, Images)
 ```
 
 ---
 
-## 🛡️ Security Protocols
-The repository is protected by multiple layers of defensive engineering:
-- **JavaScript Obfuscation**: Production code is scrambled to prevent reverse-engineering of my unique 3D logic.
-- **Copy Protection**: Right-click and text selection are restricted to preserve the integrity of the design.
-- **DevTools Monitoring**: Attempts to inspect the "Internal HUD" are detected in real-time.
+## � Security Protocols
+- **JavaScript Obfuscation**: Production-level code scrambling.
+- **Interference Protection**: DevTools monitoring and screenshot prevention.
+- **Asset Encryption**: PDF protection for academic and professional records.
 
 ---
 
-## 🤝 Connection
-**Sumit Prasad**  
-*Data Specialist | System Architect | Content Creator*
+## 🛰️ Connection & HQ
+- **Owner**: [Sumit Prasad](https://github.com/WORTHOX)
+- **Deployment**: [Live Experience](https://workhox.workmitra.com)
 
-- **HQ**: [workhox.workmitra.com](https://workhox.workmitra.com)
-- **Signal**: [@WORTHOX on GitHub](https://github.com/WORTHOX)
-
----
-
-> **Built with ❤️ and a relentless curiosity for what's next.**
+> "In the world of data, the most powerful lens is the human vision behind it." — **Sumit Prasad**
