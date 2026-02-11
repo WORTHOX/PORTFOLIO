@@ -1,305 +1,90 @@
-# Sumit Prasad's Portfolio
+# 🌌 Antigravity: The Intelligent Portfolio
 
-A cutting-edge, interactive 3D portfolio website showcasing projects, skills, and professional journey with military-grade security and performance optimizations.
+> **"Turning the noise of raw data into a cinematic narrative of technical precision."**
 
-[![Live Demo](https://img.shields.io/badge/demo-live-brightgreen)](https://workhox.workmitra.com)
-[![Built with React](https://img.shields.io/badge/React-18.3-61dafb?logo=react)](https://react.dev)
-[![Three.js](https://img.shields.io/badge/Three.js-r169-000000?logo=three.js)](https://threejs.org)
-[![Vite](https://img.shields.io/badge/Vite-7.2-646cff?logo=vite)](https://vitejs.dev)
-[![License](https://img.shields.io/badge/license-private-red)](LICENSE)
+Welcome to **Antigravity**, a hyper-modern 3D portfolio experience built at the intersection of **Data Science**, **Mechanical Intelligence**, and **Cinematic Web Engineering**. This isn't just a website; it's a digital monolith representing a career built on transforming complex datasets into actionable insights.
 
 ---
 
-## ✨ Features
+## 🛰️ The Vision
+While most portfolios are static résumés, **Antigravity** is an interactive engine. It was designed to reflect a "Data Scientist/Analyst" persona—someone who sees the underlying patterns in the dark and brings them to light through automation and elegant logic.
 
-### 🎨 **Immersive 3D Experience**
-- Interactive 3D prisms with unique colors per section
-- Smooth scroll-based animations with custom easing
-- Cinematic reverse animation (3.4s optimized timing)
-- Lenis smooth scrolling integration
-- Framer Motion page transitions
-
-### 🔐 **Military-Grade Security**
-- **Code Obfuscation**: JavaScript completely unreadable in production
-- **DevTools Detection**: Real-time monitoring with warning overlays
-- **Screenshot Prevention**: Keyboard shortcuts blocked, blur on attempt
-- **Content Protection**: Right-click, text selection, and drag disabled
-- **Mobile Security**: iOS/Android screen recording detection with auto-blur
-- **DOM Integrity**: Monitors for code injection and tampering
-- **CSP Headers**: Prevents XSS attacks and clickjacking
-
-### ⚡ **Performance Optimized**
-- **Adaptive Performance**: Auto-detects device capabilities (CPU, RAM, GPU)
-- **3 Performance Modes**: High, Medium, Low (auto-selected)
-- **Optimized 3D**: Rectangular prisms for 40% better performance
-- **Code Splitting**: Lazy loading for faster initial load
-- **Reduced Motion**: Respects user accessibility preferences
-
-### 🎭 **Premium UI/UX**
-- Custom cursor with smooth tracking
-- Gradient backgrounds with glassmorphism
-- Decrypted text animations
-- Scroll progress indicators
-- Responsive design (desktop, tablet, mobile)
-- Watermark overlays and branding
+### Key Experiential Pillars:
+- **The Obsidian Monolith**: A central 3D relic utilizing **Physical Transmission Optics** to distort the digital background as you scroll.
+- **Three-Phase Animation Engine**: Variable-speed scrolling that simulates a "cinematic landing" when navigating between intelligence layers.
+- **Obsidian Aesthetic**: A "High-Contrast / Deep Space" design system (Dark Mode by default) optimized for focus and premium readability.
 
 ---
 
-## 🛠️ Tech Stack
+## �️ System Architecture (Built With)
 
-### Core
-- **React 18.3** - UI framework
-- **Vite 7.2** - Build tool and dev server
-- **React Router 7.1** - Client-side routing
+The project leverages a high-performance stack to maintain 60FPS while rendering complex glass-refraction materials.
 
-### 3D Graphics
-- **Three.js r169** - WebGL 3D engine
-- **@react-three/fiber** - React renderer for Three.js
-- **@react-three/drei** - Useful helpers and abstractions
+### **The Core Engine**
+*   **React 18.3**: The neural network of the UI.
+*   **Vite 7.2**: Lightning-fast Hot Module Replacement (HMR) for rapid development.
+*   **React Router 7**: Managing stateful navigation across the "Data Matrix."
 
-### Animation
-- **Framer Motion 11.15** - Animation library
-- **Lenis 1.1** - Smooth scroll
+### **Visual Intelligence (3D)**
+*   **Three.js & R3F**: Driving the GPU to render the central Monolith.
+*   **MeshTransmissionMaterial**: Achieving "Hyper-Real" glass refraction and internal glow effects.
+*   **Environment Mapping**: Studio-grade lighting presets for realistic reflections.
 
-### Styling
-- **Tailwind CSS 3.4** - Utility-first CSS
-- **PostCSS** - CSS processing
+### **Fluid Dynamics (Animation)**
+*   **Framer Motion**: Orchestrating complex page-entry sequences and "Decrypted Text" reveals.
+*   **Lenis Scroll**: Implementing smooth, inertia-based inertia scrolling to simulate physical weight.
 
-### Security
-- **javascript-obfuscator** - Code protection
-- **DOMPurify** - XSS sanitization
-- **Custom security components** - Multi-layer protection
-
-### Icons & Fonts
-- **React Icons** - Icon library
-- **Google Fonts** - Typography
+### **The Branding Palette**
+*   **Tailwind CSS**: A utility-first design system for pixel-perfect implementation.
+*   **Bebas Neue & Inter**: Typography that balances "Massive Command" with "Technical Clarity."
 
 ---
 
-## 📁 Project Structure
+## 🧠 Intelligence Layers (Project Modules)
 
-```
-Portfolio/
-├── src/
-│   ├── components/          # Reusable UI components
-│   │   ├── CustomCursor.jsx
-│   │   ├── DecryptedText.jsx
-│   │   ├── Layout.jsx
-│   │   ├── Navbar.jsx
-│   │   ├── Preloader.jsx
-│   │   └── ...
-│   ├── contexts/            # React contexts
-│   │   ├── LenisContext.jsx
-│   │   └── PerformanceContext.jsx
-│   ├── hooks/               # Custom React hooks
-│   │   ├── useAutoScrollReset.jsx
-│   │   ├── useContentProtection.js
-│   │   └── useReducedMotion.js
-│   ├── pages/
-│   │   ├── landing/         # Landing pages with 3D
-│   │   │   ├── HomeLanding.jsx
-│   │   │   ├── ProjectsLanding.jsx
-│   │   │   ├── WorksLanding.jsx
-│   │   │   └── InterestsLanding.jsx
-│   │   └── info/            # Detailed info pages
-│   │       ├── HomeInfo.jsx
-│   │       ├── ProjectsInfo.jsx
-│   │       ├── WorksInfo.jsx
-│   │       └── InterestsInfo.jsx
-│   ├── security/            # Security components
-│   │   ├── CodeProtection.jsx
-│   │   ├── ContentProtection.jsx
-│   │   ├── DevToolsDetector.jsx
-│   │   ├── DOMIntegrity.jsx
-│   │   ├── MobileSecurity.jsx
-│   │   ├── ScreenshotPrevention.jsx
-│   │   └── SecurityHeaders.jsx
-│   ├── utils/               # Utility functions
-│   │   └── PerformanceDetector.js
-│   ├── prisms/              # Prism backups
-│   │   └── backup/
-│   ├── App.jsx              # Main app component
-│   ├── main.jsx             # Entry point
-│   └── index.css            # Global styles
-├── public/                  # Static assets
-│   ├── images/
-│   ├── pdfs/
-│   └── ...
-├── dist/                    # Production build
-├── vite.config.js           # Vite configuration
-├── tailwind.config.js       # Tailwind CSS config
-└── package.json             # Dependencies
-```
+The portfolio is structured into four distinct sectors:
+
+1.  **Home (The Command Center)**: The entry point where the Monolith responds to user "gravity" (scroll).
+2.  **Projects (The Lab)**: Deep dives into data scraping (like the **Acko Drive Engine**), automation tools, and predictive models.
+3.  **Works (The History)**: A timeline of professional contributions and environmental impact.
+4.  **Interests (The Soul)**: A visual vault of photography and creative pursuits, showing the human behind the algorithms.
 
 ---
 
-## 🚀 Getting Started
+## �️ Configuration & Deployment
 
-### Prerequisites
-- Node.js 18+ 
-- npm or yarn
-
-### Installation
-
+### Manual Launch Sequence
 ```bash
-# Clone the repository
-git clone https://github.com/WORTHOX/SumitPrasad.git
-
-# Navigate to project directory
-cd SumitPrasad
+# Clone the intelligence
+git clone https://github.com/WORTHOX/PORTFOLIO.git
 
 # Install dependencies
 npm install
 
-# Start development server
+# Start the dev environment
 npm run dev
 
-# Build for production
+# Generate production-ready obfuscated build
 npm run build
-
-# Preview production build
-npm run preview
-```
-
-### Environment Variables
-
-No environment variables required. Everything works out of the box!
-
----
-
-## 🎨 Color Scheme
-
-Each section has a unique prism color:
-
-- **Home**: `#a0c0ff` (Soft Blue) + `#00f3ff` (Cyan wireframe)
-- **Projects**: `#ffffff` (Pure White) + `#505050` (Gray wireframe)
-- **Works**: `#00fa9a` (Spring Green) + `#ccffcc` (Light Green wireframe)
-- **Interests**: `#ff00cc` (Neon Pink) + `#00f3ff` (Cyan wireframe)
-
----
-
-## 🔒 Security Features
-
-### Production-Only Protection
-
-All security features are **disabled in development** for easier debugging and **enabled automatically in production builds**.
-
-### What's Protected
-
-| Feature | Desktop | Mobile |
-|---------|---------|--------|
-| Code Obfuscation | ✅ | ✅ |
-| DevTools Detection | ✅ | ⚠️ Limited |
-| Screenshot Prevention | ✅ | ⚠️ Partial |
-| Screen Recording Detection | N/A | ✅ |
-| Right-Click Blocking | ✅ | ✅ |
-| Text Selection Blocking | ✅ | ✅ |
-| Content Download Prevention | ✅ | ✅ |
-| DOM Tampering Detection | ✅ | ✅ |
-
-**Exception:** Resume/CV downloads are allowed for recruiters.
-
-### Known Limitations
-
-- Cannot prevent physical camera screenshots
-- Cannot block OS-level screen capture tools
-- Code can be deobfuscated with significant effort
-
----
-
-## ⚡ Performance Optimization
-
-### Automatic Device Detection
-
-The site automatically detects your device capabilities and adjusts quality:
-
-**High-End Devices** (M1/M2, RTX, 8+ cores)
-- 60 FPS target
-- Full visual effects
-- High-quality 3D rendering
-
-**Mid-Range Devices** (i5, 4GB RAM)
-- 50 FPS target
-- Reduced effects
-- Optimized rendering
-
-**Low-End Devices** (i3, 2GB RAM)
-- 30 FPS target
-- Minimal effects
-- Maximum performance
-
-### Performance Improvements
-
-- **40% faster** on low-end laptops
-- **70% smaller images** (WebP format)
-- **Optimized prisms** (rectangular vs complex shapes)
-- **Lazy loading** for components and images
-
----
-
-## 🌐 Deployment
-
-### Vercel (Recommended)
-
-1. Connect your GitHub repository to Vercel
-2. Configure build settings:
-   - **Build Command**: `npm run build`
-   - **Output Directory**: `dist`
-   - **Install Command**: `npm install`
-
-3. Deploy automatically on push to `main`
-
-### Manual Deployment
-
-```bash
-# Build for production
-npm run build
-
-# Deploy the dist/ folder to your hosting provider
 ```
 
 ---
 
-## � License
-
-**All Rights Reserved** © 2026 Sumit Prasad
-
-This project and its contents are protected by copyright law. Unauthorized copying, distribution, or modification is prohibited.
-
----
-
-## 👤 Contact
-
-**Sumit Prasad**
-- Portfolio: [workhox.workmitra.com](https://workhox.workmitra.com)
-- GitHub: [@WORTHOX](https://github.com/WORTHOX)
+## 🛡️ Security Protocols
+The repository is protected by multiple layers of defensive engineering:
+- **JavaScript Obfuscation**: Production code is scrambled to prevent reverse-engineering of my unique 3D logic.
+- **Copy Protection**: Right-click and text selection are restricted to preserve the integrity of the design.
+- **DevTools Monitoring**: Attempts to inspect the "Internal HUD" are detected in real-time.
 
 ---
 
-## 🙏 Acknowledgments
+## 🤝 Connection
+**Sumit Prasad**  
+*Data Specialist | System Architect | Content Creator*
 
-- **Three.js** - 3D graphics library
-- **React Three Fiber** - React renderer for Three.js
-- **Framer Motion** - Animation library
-- **Lenis** - Smooth scroll library
-- **Tailwind CSS** - Utility-first CSS framework
-
----
-
-## ⚠️ Important Notes
-
-### For Developers
-
-- Security features only work in **production mode**
-- Use `npm run dev` for development (security disabled)
-- Use `npm run build` for production (security enabled)
-
-### For Recruiters
-
-- Resume download is **allowed** despite security measures
-- Contact information is **always accessible**
-- All content is **real and verifiable**
+- **HQ**: [workhox.workmitra.com](https://workhox.workmitra.com)
+- **Signal**: [@WORTHOX on GitHub](https://github.com/WORTHOX)
 
 ---
 
-**Built with ❤️ using React, Three.js, and modern web technologies.**
+> **Built with ❤️ and a relentless curiosity for what's next.**
