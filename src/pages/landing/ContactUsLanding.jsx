@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FaPaperPlane, FaArrowRight, FaCheck } from 'react-icons/fa';
 import L5aBg from '../../assets/images/backgrounds/L5a.jpg';
+import ContactPP from '../../assets/images/Contact PP.png';
 
 export default function ContactUsLanding() {
     const [formState, setFormState] = useState({
@@ -78,7 +79,7 @@ export default function ContactUsLanding() {
                             <div className="flex items-center gap-5">
                                 <div className="w-16 h-16 rounded-full overflow-hidden border-2 border-white/10 p-1">
                                     <img
-                                        src="/src/assets/images/Contact PP.png"
+                                        src={ContactPP}
                                         alt="Sumit"
                                         className="w-full h-full rounded-full object-cover bg-gray-800"
                                         onError={(e) => { e.target.src = 'https://ui-avatars.com/api/?name=Sumit+Prasad&background=0D8ABC&color=fff'; }}

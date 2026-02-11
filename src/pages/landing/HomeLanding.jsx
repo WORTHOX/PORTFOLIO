@@ -214,6 +214,7 @@ export default function HomeLanding({ isPreloaderActive, hasLandingIntroPlayed, 
                         src={L1Bg}
                         alt=""
                         className="w-full h-full object-cover scale-x-[-1]"
+                        fetchPriority="high"
                         initial={{ scale: 1, opacity: 1 }}
                         animate={{
                             scale: [1, 1.15, 1],
