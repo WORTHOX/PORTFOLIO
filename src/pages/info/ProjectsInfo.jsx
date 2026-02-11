@@ -143,10 +143,10 @@ export default function ProjectsInfo() {
                             links={{ github: "https://github.com/WORTHOX/Web-Scraping-ACKO.git" }}
                         />
 
-                        {/* 3. Portfolio V2 */}
+                        {/* 3. Portfolio */}
                         <ProjectCard
                             index={2}
-                            title="Portfolio V2"
+                            title="Portfolio"
                             type="Interactive Experience"
                             stack={["React", "Three.js", "Framer Motion", "Tailwind"]}
                             points={[
@@ -156,7 +156,7 @@ export default function ProjectsInfo() {
                                 "Optimized Core Web Vitals score to 95+ through aggressive code-splitting, lazy-loading of heavy assets, and semantic HTML structure.",
                                 "Designed a custom 'Sticky Deck' navigation pattern, creating a tactile and immersive user journey distinctive from standard templates."
                             ]}
-                            links={{ github: "https://github.com/WORTHOX/PORTFOLIO.git" }}
+                            links={{}}
                         />
 
                         {/* 4. Bharat Abhiyantrik */}
