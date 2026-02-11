@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FaPaperPlane, FaArrowRight, FaCheck } from 'react-icons/fa';
 import L5aBg from '../../assets/images/backgrounds/L5a.jpg';
-import ContactPP from '../../assets/images/Contact PP.png';
+import ContactPP from '../../assets/images/ContactPP.png';
 
 export default function ContactUsLanding() {
     const [formState, setFormState] = useState({
