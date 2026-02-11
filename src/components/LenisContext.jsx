@@ -15,9 +15,9 @@ export const LenisProvider = ({ children }) => {
             direction: 'vertical',
             gestureDirection: 'vertical',
             smooth: true,
-            mouseMultiplier: 3.0,  // Increased to 3.0
+            mouseMultiplier: 4.0,  // Increased from 3.0 for more snap
             smoothTouch: true,
-            touchMultiplier: 8.5,  // Ultra sensitivity (8.5)
+            touchMultiplier: 12.0, // Increased from 8.5 for ultra-responsive feel
         });
 
         setLenis(lenisInstance);
