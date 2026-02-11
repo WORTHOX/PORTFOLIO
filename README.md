@@ -1,4 +1,4 @@
-# 🌌 Antigravity: The Intelligent Portfolio
+# Sumit Prasad's Portfolio
 
 <div align="center">
 
@@ -25,15 +25,14 @@
 > This entire portfolio, including its interactive 3D concepts, data-driven narrative, and architectural design, is the original vision and intellectual property of **Sumit Prasad**. 
 > 
 > **Role Distribution:**
-> - **Lead Architect & Visionary:** Sumit Prasad (Created all design logic, 3D concepts, and content navigation).
-> - **Development Suite:** Developed with the assistance of **Antigravity (AI Coding Assistant)** to bring Sumit's specific technical requirements to life.
+> - **Lead Architect & Developer:** Sumit Prasad (Created all design logic, 3D concepts, and content navigation).
 >
 > **Do not reproduce or claim credit for these designs without explicit permission.**
 
 ---
 
 ## 🚀 The Concept
-**Antigravity** is a high-performance 3D intelligence hub. It serves as a digital bridge between raw data theory and cinematic web implementation. Designed specifically for the **Data Science & Analytics** domain, it mirrors the complexity and precision of machine learning models.
+This portfolio is a high-performance 3D intelligence hub. It serves as a digital bridge between raw data theory and cinematic web implementation. Designed specifically for the **Data Science & Analytics** domain, it mirrors the complexity and precision of machine learning models.
 
 ### 💎 Core Features
 - **The Obsidian Monolith**: A reactive 3D transmission prism that serves as the site's anchor.
