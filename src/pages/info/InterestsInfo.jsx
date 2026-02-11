@@ -1,6 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { FaPalette, FaFighterJet, FaMapMarkedAlt, FaCube } from 'react-icons/fa';
 import L4fBg from '../../assets/images/backgrounds/L4f.jpg';
+import Footer from '../../components/Footer';
+import ScrollToNext from '../../components/ScrollToNext';
 
 // --- IMAGE SETS ---
 
