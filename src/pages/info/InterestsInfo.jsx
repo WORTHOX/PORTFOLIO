@@ -37,23 +37,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 
 // --- COMPONENTS ---
 
-const RotatingImage = ({ images, title, subtitle, index, className, stagger = 0 }) => {
-    const [current, setCurrent] = useState(0);
-
-    useEffect(() => {
-        // Delay the start of the interval to stagger transitions
-        const startTimeout = setTimeout(() => {
-            const interval = setInterval(() => {
-                if (images && images.length > 0) {
-                    setCurrent((prev) => (prev + 1) % images.length);
-                }
-            }, 60000);
-            return () => clearInterval(interval);
-        }, stagger);
-
-        return () => clearTimeout(startTimeout);
-    }, [images, stagger]);
-
+const RotatingImage = ({ currentImage, title, subtitle, index, className }) => {
     return (
         <motion.div
             initial={{ opacity: 0, y: 20 }}
@@ -63,14 +47,14 @@ const RotatingImage = ({ images, title, subtitle, index, className, stagger = 0 
         >
             <AnimatePresence mode="wait">
                 <motion.img
-                    key={images[current]}
-                    src={images[current]}
+                    key={currentImage}
+                    src={currentImage}
                     alt={title}
-                    initial={{ opacity: 0, scale: 1.1 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    exit={{ opacity: 0, scale: 0.95 }}
-                    transition={{ duration: 1.5, ease: "easeInOut" }}
-                    className="w-full h-full object-cover transition-all duration-700"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0 }}
+                    transition={{ duration: 1, ease: "linear" }}
+                    className="w-full h-full object-cover"
                 />
             </AnimatePresence>
 
@@ -109,7 +93,31 @@ const InterestCard = ({ icon, title, description, delay, large, tall }) => (
     </motion.div>
 );
 
+// Define sets outside to prevent re-renders
+const IMAGE_SETS = [
+    [Leftover1, Leftover2, Leftover3, Leftover4, Leftover6, Leftover7, Leftover8, Leftover9],
+    [ImgSet1_A, ImgSet1_B, ImgSet1_C],
+    [ImgSet3_A, ImgSet3_B],
+    [ImgSet2_A, ImgSet2_B],
+    [ImgSet4_A, ImgSet4_B]
+];
+
 export default function InterestsInfo() {
+    const [indices, setIndices] = useState([0, 0, 0, 0, 0]);
+
+    useEffect(() => {
+        const interval = setInterval(() => {
+            setIndices(prev => {
+                const next = [...prev];
+                const randomIndex = Math.floor(Math.random() * 5);
+                next[randomIndex] = (next[randomIndex] + 1) % IMAGE_SETS[randomIndex].length;
+                return next;
+            });
+        }, 10000); // Change one image every 10 seconds
+
+        return () => clearInterval(interval);
+    }, []);
+
     return (
         <div className="min-h-screen bg-[#050505] text-white selection:bg-rose-500/30 selection:text-rose-200 overflow-hidden font-sans">
 
@@ -186,54 +194,49 @@ export default function InterestsInfo() {
 
                     <div className="grid grid-cols-1 md:grid-cols-12 gap-4 mt-16 md:h-[1000px]">
 
-                        {/* 1. Large Highlight - Focal Point (Leftovers - Biggest) */}
+                        {/* 1. Large Highlight - Focal Point */}
                         <RotatingImage
-                            images={[Leftover1, Leftover2, Leftover3, Leftover4, Leftover6, Leftover7, Leftover8, Leftover9]}
+                            currentImage={IMAGE_SETS[0][indices[0]]}
                             title="MISTY PEAKS"
                             subtitle="ELEVATION"
                             index="01"
                             className="md:col-span-8 md:row-span-2"
-                            stagger={0}
                         />
 
-                        {/* 2. Side Panel Upper (Set 1: 1, 2, 3) */}
+                        {/* 2. Side Panel Upper */}
                         <RotatingImage
-                            images={[ImgSet1_A, ImgSet1_B, ImgSet1_C]}
+                            currentImage={IMAGE_SETS[1][indices[1]]}
                             title="THE UNKNOWN"
                             subtitle="EXPLORATION"
                             index="02"
                             className="md:col-span-4 md:row-span-1"
-                            stagger={4000}
                         />
 
-                        {/* 3. Side Panel Lower (Set 3: 10, 11) */}
+                        {/* 3. Side Panel Lower */}
                         <RotatingImage
-                            images={[ImgSet3_A, ImgSet3_B]}
+                            currentImage={IMAGE_SETS[2][indices[2]]}
                             title="CIRCUITRY"
                             subtitle="HARDWARE"
                             index="03"
                             className="md:col-span-4 md:row-span-1"
-                            stagger={8000}
                         />
 
-                        {/* 4. Bottom Row Left - Narrower (Set 2: 5, 6) */}
+                        {/* 4. Bottom Row Left */}
                         <RotatingImage
-                            images={[ImgSet2_A, ImgSet2_B]}
+                            currentImage={IMAGE_SETS[3][indices[3]]}
                             title="DIGITAL DREAMSCAPES"
                             subtitle="AESTHETICS"
                             index="04"
                             className="md:col-span-4 md:row-span-1"
-                            stagger={12000}
                         />
 
-                        {/* 5. Bottom Row Right - Expanded (Set 4: 13, 14 - Bottom Big) */}
+                        {/* 5. Bottom Row Right */}
                         <RotatingImage
-                            images={[ImgSet4_A, ImgSet4_B]}
+                            currentImage={IMAGE_SETS[4][indices[4]]}
                             title="HORIZON BEYOND"
                             subtitle="ADVENTURE"
                             index="05"
                             className="md:col-span-8 md:row-span-1"
-                            stagger={16000}
                         />
 
                     </div>
