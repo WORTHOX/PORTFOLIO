@@ -1,35 +1,25 @@
-import DevToolsDetector from './DevToolsDetector';
-
 import ContentProtection from './ContentProtection';
 import DOMIntegrity from './DOMIntegrity';
-import SecurityHeaders from './SecurityHeaders';
-import MobileSecurity from './MobileSecurity';
 
 /**
- * CodeProtection - Main security wrapper component
- * Combines all security measures into one component
+ * CodeProtection - Security wrapper
+ * Keeps ContentProtection & DOMIntegrity only
+ * WatermarkOverlay is applied directly in Info pages for document protection
  */
 export default function CodeProtection({ children }) {
     // Only enable in production
     const isProduction = import.meta.env.PROD;
 
     if (!isProduction) {
-        // Development mode - no protection for easier debugging
         return <>{children}</>;
     }
 
     return (
         <>
-            {/* Security layer components */}
-            <SecurityHeaders />
-            <DevToolsDetector />
-
             <ContentProtection />
             <DOMIntegrity />
-            <MobileSecurity />
-
-            {/* Main application content */}
             {children}
         </>
     );
 }
+

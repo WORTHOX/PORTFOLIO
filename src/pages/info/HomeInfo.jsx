@@ -10,7 +10,8 @@ import L1eBg from '../../assets/images/backgrounds/L1e.jpg';
 import Marksheet10 from '../../assets/marksheets/10th marksheet.pdf';
 import Marksheet12 from '../../assets/marksheets/12th marksheet.pdf';
 import MarksheetUni from '../../assets/marksheets/University Marksheet.pdf';
-import ResumePdf from '../../assets/SUMIT RESUME.pdf';
+import BTechCertificate from '../../assets/certificate/B. Tech degree certificate.pdf';
+import ResumePdf from '../../assets/Sumit Prasad.pdf';
 
 // --- COMPONENTS ---
 
@@ -22,7 +23,7 @@ const SectionHeader = ({ title, subtitle, color = "text-cyan-400" }) => (
     </div>
 );
 
-const EducationItem = ({ year, title, subtitle, description, tags, onOpenMarksheet }) => (
+const EducationItem = ({ year, title, subtitle, description, tags, onOpenMarksheet, onOpenCertificate }) => (
     <div className="group relative py-16 border-b border-white/5 hover:border-cyan-500/30 transition-all duration-500">
         <div className="absolute inset-0 bg-gradient-to-r from-cyan-500/[0.02] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
 
@@ -51,6 +52,15 @@ const EducationItem = ({ year, title, subtitle, description, tags, onOpenMarkshe
                             className="px-4 py-2 border border-cyan-500/30 text-cyan-400 font-mono text-xs uppercase tracking-widest hover:bg-cyan-500/10 hover:border-cyan-500 transition-all duration-300"
                         >
                             View Marksheet
+                        </button>
+                    )}
+
+                    {onOpenCertificate && (
+                        <button
+                            onClick={onOpenCertificate}
+                            className="px-4 py-2 border border-purple-500/30 text-purple-400 font-mono text-xs uppercase tracking-widest hover:bg-purple-500/10 hover:border-purple-500 transition-all duration-300"
+                        >
+                            View Degree Certificate
                         </button>
                     )}
 
@@ -133,7 +143,7 @@ export default function HomeInfo() {
 
             {/* Background Texture */}
             <div className="fixed inset-0 z-0 pointer-events-none">
-                <img src={L1eBg} alt="" className="w-full h-full object-cover opacity-70" />
+                <img src={L1eBg} alt="" className="w-full h-full object-cover" />
                 <div className="absolute inset-0 bg-gradient-to-b from-black via-black/80 to-black"></div>
                 <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 mix-blend-overlay"></div>
             </div>
@@ -166,9 +176,9 @@ export default function HomeInfo() {
                                 className="border-l-2 border-cyan-500/50 pl-8 max-w-xl"
                             >
                                 <p className="text-xl md:text-2xl font-light text-gray-300 leading-relaxed">
-                                    A Creative Developer crafting digital
-                                    <span className="text-white font-normal mx-1">monoliths</span>
-                                    from code and chaos.
+                                    A Data Scientist and Analyst turning raw
+                                    <span className="text-white font-normal mx-1">data</span>
+                                    into strategic insights and predictive monoliths.
                                 </p>
                             </motion.div>
 
@@ -195,9 +205,9 @@ export default function HomeInfo() {
                         <div className="bg-white/[0.03] backdrop-blur-md p-8 border-t border-white/10">
                             <h3 className="font-bebas text-2xl mb-4 text-white">Core Philosophy</h3>
                             <p className="text-gray-400 font-mono text-xs leading-loose uppercase tracking-wide">
-                                Engineering is not just about function; it is an art form.
-                                Every line of code contributes to a larger symphony of interaction.
-                                I build systems that are as beautiful internally as they are externally.
+                                Data analysis is not just about numbers; it is about uncovering the narrative within complexity.
+                                Every data point contributes to a larger symphony of evidence-based decisions.
+                                I build intelligent systems that drive strategic growth through data.
                             </p>
                             <div className="mt-6 flex flex-wrap gap-2">
                                 <span className="px-3 py-1 bg-cyan-900/20 text-cyan-400 text-[10px] font-mono uppercase tracking-wider rounded-sm">Precision</span>
@@ -214,20 +224,20 @@ export default function HomeInfo() {
                     <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
                         <TraitCard
                             icon={<FaBrain />}
-                            title="Strategic Vision"
-                            desc="Seeing the big picture before writing a single line. I adhere to strict architectural patterns."
+                            title="Analytical Rigor"
+                            desc="Extracting meaning from noise. I apply rigorous statistical methods to ensure data integrity and accuracy."
                             delay={0.1}
                         />
                         <TraitCard
                             icon={<FaLightbulb />}
-                            title="Creative Logic"
-                            desc="Merging the strict rules of programming with the boundless freedom of design."
+                            title="Predictive Modeling"
+                            desc="Translating historical data into future foresight. I build models that anticipate trends and optimize outcomes."
                             delay={0.2}
                         />
                         <TraitCard
                             icon={<FaRocket />}
-                            title="Future Ready"
-                            desc="Constantly evolving with the tech landscape. From AI integration to WebGL."
+                            title="AI & Data Strategy"
+                            desc="Leveraging machine learning and big data to build self-evolving systems and data-driven roadmaps."
                             delay={0.3}
                         />
                     </div>
@@ -246,6 +256,7 @@ export default function HomeInfo() {
                             description="Specialized in core software engineering principles, algorithms, and system design. Maintained a consistent high performance record while leading technical events and hackathons."
                             tags={["Vadodara", "7.40 CGPA", "Engineering"]}
                             onOpenMarksheet={() => setSelectedMarksheet(MarksheetUni)}
+                            onOpenCertificate={() => setSelectedMarksheet(BTechCertificate)}
                         />
                         <EducationItem
                             year="2021"
@@ -260,7 +271,7 @@ export default function HomeInfo() {
                             title="Kendriya Vidyalaya DRDO"
                             subtitle="Secondary School (X)"
                             description="Built the initial academic groundwork with distinction. Active member of computers and electronics clubs."
-                            tags={["Bengaluru", "85.6%", "General"]}
+                            tags={["Bengaluru", "85.8%", "General"]}
                             onOpenMarksheet={() => setSelectedMarksheet(Marksheet10)}
                             isLast={true}
                         />

@@ -1,15 +1,85 @@
-import React from 'react';
-import ScrollToNext from '../../components/ScrollToNext';
-import Footer from '../../components/Footer';
-import { motion } from 'framer-motion';
-import { FaPalette, FaGamepad, FaFighterJet, FaMapMarkedAlt, FaCube } from 'react-icons/fa';
+import React, { useState, useEffect } from 'react';
+import { FaPalette, FaFighterJet, FaMapMarkedAlt, FaCube } from 'react-icons/fa';
 import L4fBg from '../../assets/images/backgrounds/L4f.jpg';
-import SketchImg from '../../assets/gallery/sketch.png';
-import TravelImg from '../../assets/gallery/travel.png';
-import TechImg from '../../assets/gallery/tech.png';
-import GamingImg from '../../assets/gallery/gaming.png';
+
+// --- IMAGE SETS ---
+
+// Set 1: Frame 2 (Exploration)
+import ImgSet1_A from '../../assets/images/portfolio use/1.jpg';
+import ImgSet1_B from '../../assets/images/portfolio use/2.jpg';
+import ImgSet1_C from '../../assets/images/portfolio use/3.jpg';
+
+// Set 2: Frame 4 (Aesthetics)
+import ImgSet2_A from '../../assets/images/portfolio use/5.jpg';
+import ImgSet2_B from '../../assets/images/portfolio use/6.jpg';
+
+// Set 3: Frame 3 (Hardware)
+import ImgSet3_A from '../../assets/images/portfolio use/10.jpg';
+import ImgSet3_B from '../../assets/images/portfolio use/11.jpg';
+
+// Set 4: Frame 5 (Adventure - Bottom Wide)
+import ImgSet4_A from '../../assets/images/portfolio use/13.jpg';
+import ImgSet4_B from '../../assets/images/portfolio use/14.jpg';
+
+// Leftovers: Frame 1 (Elevation - Biggest)
+import Leftover1 from '../../assets/images/portfolio use/20240922_094125.jpg';
+import Leftover2 from '../../assets/images/portfolio use/20240922_172834.jpg';
+import Leftover3 from '../../assets/images/portfolio use/20240923_123438.jpg';
+import Leftover4 from '../../assets/images/portfolio use/20251220_112306.jpg';
+import Leftover6 from '../../assets/images/portfolio use/IMG20220910164846.jpg';
+import Leftover7 from '../../assets/images/portfolio use/IMG20221015175954.jpg';
+import Leftover8 from '../../assets/images/portfolio use/IMG20221129165932.jpg';
+import Leftover9 from '../../assets/images/portfolio use/IMG20230214163604.jpg';
+
+import { motion, AnimatePresence } from 'framer-motion';
 
 // --- COMPONENTS ---
+
+const RotatingImage = ({ images, title, subtitle, index, className, stagger = 0 }) => {
+    const [current, setCurrent] = useState(0);
+
+    useEffect(() => {
+        // Delay the start of the interval to stagger transitions
+        const startTimeout = setTimeout(() => {
+            const interval = setInterval(() => {
+                if (images && images.length > 0) {
+                    setCurrent((prev) => (prev + 1) % images.length);
+                }
+            }, 60000);
+            return () => clearInterval(interval);
+        }, stagger);
+
+        return () => clearTimeout(startTimeout);
+    }, [images, stagger]);
+
+    return (
+        <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className={`relative group overflow-hidden border border-white/10 ${className}`}
+        >
+            <AnimatePresence mode="wait">
+                <motion.img
+                    key={images[current]}
+                    src={images[current]}
+                    alt={title}
+                    initial={{ opacity: 0, scale: 1.1 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.95 }}
+                    transition={{ duration: 1.5, ease: "easeInOut" }}
+                    className="w-full h-full object-cover transition-all duration-700"
+                />
+            </AnimatePresence>
+
+            <div className="absolute bottom-0 left-0 p-6 bg-gradient-to-t from-black via-black/50 to-transparent w-full z-10">
+                <span className="text-rose-400 font-mono text-xs uppercase tracking-widest">{index} • {subtitle}</span>
+                <h3 className="text-xl md:text-2xl font-bebas text-white mt-1 group-hover:translate-x-2 transition-transform duration-500">{title}</h3>
+            </div>
+        </motion.div>
+    );
+};
+
 const SectionHeader = ({ title, subtitle, color = "text-rose-400" }) => (
     <div className="mb-16 md:mb-24 relative pl-4 md:pl-0 border-l-2 border-white/10 md:border-none">
         <h2 className="text-5xl md:text-8xl font-bebas text-white opacity-90 leading-none">{title}</h2>
@@ -43,7 +113,7 @@ export default function InterestsInfo() {
 
             {/* Background Texture - L4 (Rose/Personal Theme) */}
             <div className="fixed inset-0 z-0 pointer-events-none">
-                <img src={L4fBg} alt="" className="w-full h-full object-cover opacity-85" />
+                <img src={L4fBg} alt="" className="w-full h-full object-cover" />
                 <div className="absolute inset-0 bg-gradient-to-b from-black via-black/80 to-black"></div>
                 <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 mix-blend-overlay"></div>
             </div>
@@ -112,66 +182,57 @@ export default function InterestsInfo() {
                 <section className="mb-32">
                     <SectionHeader title="VISUAL VAULT" subtitle="SNAPSHOTS OF INSPIRATION" color="text-rose-400" />
 
-                    <div className="grid grid-cols-1 md:grid-cols-12 gap-4 mt-16 md:h-[800px]">
+                    <div className="grid grid-cols-1 md:grid-cols-12 gap-4 mt-16 md:h-[1000px]">
 
-                        {/* 1. Sketch - Large, Artistic - 8 cols */}
-                        <motion.div
-                            initial={{ opacity: 0, y: 20 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                            className="md:col-span-8 md:row-span-2 relative group overflow-hidden border border-white/10"
-                        >
-                            <img src={SketchImg} alt="Anime Art Sketch" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-80 group-hover:opacity-100 grayscale group-hover:grayscale-0" />
-                            <div className="absolute bottom-0 left-0 p-6 bg-gradient-to-t from-black via-black/50 to-transparent w-full">
-                                <span className="text-rose-400 font-mono text-xs uppercase tracking-widest">01 • Sketching</span>
-                                <h3 className="text-2xl font-bebas text-white mt-1">EMOTIVE STROKES</h3>
-                            </div>
-                        </motion.div>
+                        {/* 1. Large Highlight - Focal Point (Leftovers - Biggest) */}
+                        <RotatingImage
+                            images={[Leftover1, Leftover2, Leftover3, Leftover4, Leftover6, Leftover7, Leftover8, Leftover9]}
+                            title="MISTY PEAKS"
+                            subtitle="ELEVATION"
+                            index="01"
+                            className="md:col-span-8 md:row-span-2"
+                            stagger={0}
+                        />
 
-                        {/* 2. Travel - Mood - 4 cols */}
-                        <motion.div
-                            initial={{ opacity: 0, y: 20 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            transition={{ delay: 0.1 }}
-                            viewport={{ once: true }}
-                            className="md:col-span-4 md:row-span-1 relative group overflow-hidden border border-white/10"
-                        >
-                            <img src={TravelImg} alt="Travel Photography" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-80 group-hover:opacity-100 grayscale group-hover:grayscale-0" />
-                            <div className="absolute bottom-0 left-0 p-6 bg-gradient-to-t from-black via-black/50 to-transparent w-full">
-                                <span className="text-rose-400 font-mono text-xs uppercase tracking-widest">02 • Exploration</span>
-                                <h3 className="text-xl font-bebas text-white mt-1">THE UNKNOWN</h3>
-                            </div>
-                        </motion.div>
+                        {/* 2. Side Panel Upper (Set 1: 1, 2, 3) */}
+                        <RotatingImage
+                            images={[ImgSet1_A, ImgSet1_B, ImgSet1_C]}
+                            title="THE UNKNOWN"
+                            subtitle="EXPLORATION"
+                            index="02"
+                            className="md:col-span-4 md:row-span-1"
+                            stagger={4000}
+                        />
 
-                        {/* 3. Tech - Macro - 4 cols */}
-                        <motion.div
-                            initial={{ opacity: 0, y: 20 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            transition={{ delay: 0.2 }}
-                            viewport={{ once: true }}
-                            className="md:col-span-4 md:row-span-1 relative group overflow-hidden border border-white/10"
-                        >
-                            <img src={TechImg} alt="Hardware Macro" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-80 group-hover:opacity-100 grayscale group-hover:grayscale-0" />
-                            <div className="absolute bottom-0 left-0 p-6 bg-gradient-to-t from-black via-black/50 to-transparent w-full">
-                                <span className="text-rose-400 font-mono text-xs uppercase tracking-widest">03 • Hardware</span>
-                                <h3 className="text-xl font-bebas text-white mt-1">CIRCUITRY</h3>
-                            </div>
-                        </motion.div>
+                        {/* 3. Side Panel Lower (Set 3: 10, 11) */}
+                        <RotatingImage
+                            images={[ImgSet3_A, ImgSet3_B]}
+                            title="CIRCUITRY"
+                            subtitle="HARDWARE"
+                            index="03"
+                            className="md:col-span-4 md:row-span-1"
+                            stagger={8000}
+                        />
 
-                        {/* 4. Gaming - Wide - 12 cols (Full Width Strip) */}
-                        <motion.div
-                            initial={{ opacity: 0, y: 20 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            transition={{ delay: 0.3 }}
-                            viewport={{ once: true }}
-                            className="md:col-span-12 md:row-span-1 h-64 md:h-auto relative group overflow-hidden border border-white/10"
-                        >
-                            <img src={GamingImg} alt="Cyberpunk Aesthetic" className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 opacity-80 group-hover:opacity-100 grayscale group-hover:grayscale-0" />
-                            <div className="absolute bottom-0 left-0 p-6 bg-gradient-to-t from-black via-black/50 to-transparent w-full">
-                                <span className="text-rose-400 font-mono text-xs uppercase tracking-widest">04 • Aesthetics</span>
-                                <h3 className="text-2xl font-bebas text-white mt-1">DIGITAL DREAMSCAPES</h3>
-                            </div>
-                        </motion.div>
+                        {/* 4. Bottom Row Left - Narrower (Set 2: 5, 6) */}
+                        <RotatingImage
+                            images={[ImgSet2_A, ImgSet2_B]}
+                            title="DIGITAL DREAMSCAPES"
+                            subtitle="AESTHETICS"
+                            index="04"
+                            className="md:col-span-4 md:row-span-1"
+                            stagger={12000}
+                        />
+
+                        {/* 5. Bottom Row Right - Expanded (Set 4: 13, 14 - Bottom Big) */}
+                        <RotatingImage
+                            images={[ImgSet4_A, ImgSet4_B]}
+                            title="HORIZON BEYOND"
+                            subtitle="ADVENTURE"
+                            index="05"
+                            className="md:col-span-8 md:row-span-1"
+                            stagger={16000}
+                        />
 
                     </div>
                 </section>

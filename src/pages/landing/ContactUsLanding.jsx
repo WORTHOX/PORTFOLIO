@@ -13,11 +13,11 @@ export default function ContactUsLanding() {
     });
 
     const servicesList = [
-        "Web Development",
-        "UI/UX Design",
-        "AI Integration",
+        "Data Analysis",
+        "Machine Learning",
+        "Predictive Modeling",
         "Data Engineering",
-        "Consulting"
+        "Business Intelligence"
     ];
 
     const toggleService = (service) => {
@@ -36,7 +36,7 @@ export default function ContactUsLanding() {
     const handleSubmit = (e) => {
         e.preventDefault();
         console.log("Form Submitted:", formState);
-        window.location.href = `mailto:sumitpdgaya1984@gmail.com?subject=Project Inquiry: ${formState.name}&body=Name: ${formState.name}%0D%0AEmail: ${formState.email}%0D%0AOrganization: ${formState.organization}%0D%0AServices: ${formState.services.join(', ')}%0D%0A%0D%0AMessage:%0D%0A${formState.message}`;
+        window.location.href = `mailto:sumitprasad.work@gmail.com?subject=Project Inquiry: ${formState.name}&body=Name: ${formState.name}%0D%0AEmail: ${formState.email}%0D%0AOrganization: ${formState.organization}%0D%0AServices: ${formState.services.join(', ')}%0D%0A%0D%0AMessage:%0D%0A${formState.message}`;
     };
 
     return (
@@ -46,7 +46,7 @@ export default function ContactUsLanding() {
                 <img
                     src={L5aBg}
                     alt="Background"
-                    className="w-full h-full object-cover opacity-70 scale-105"
+                    className="w-full h-full object-cover scale-105"
                 />
                 <div className="absolute inset-0 bg-gradient-to-br from-[#050505] via-[#050505]/60 to-transparent"></div>
                 <div className="absolute inset-0 opacity-[0.03] bg-[url('https://grainy-gradients.vercel.app/noise.svg')] mix-blend-overlay"></div>
@@ -78,7 +78,7 @@ export default function ContactUsLanding() {
                             <div className="flex items-center gap-5">
                                 <div className="w-16 h-16 rounded-full overflow-hidden border-2 border-white/10 p-1">
                                     <img
-                                        src="https://avatars.githubusercontent.com/u/12345678?v=4"
+                                        src="/src/assets/images/Contact PP.png"
                                         alt="Sumit"
                                         className="w-full h-full rounded-full object-cover bg-gray-800"
                                         onError={(e) => { e.target.src = 'https://ui-avatars.com/api/?name=Sumit+Prasad&background=0D8ABC&color=fff'; }}
@@ -86,7 +86,7 @@ export default function ContactUsLanding() {
                                 </div>
                                 <div>
                                     <h3 className="text-xl font-bold">Sumit Prasad</h3>
-                                    <p className="text-sm text-gray-400 font-mono">Creative Developer & Engineer</p>
+                                    <p className="text-sm text-gray-400 font-mono">Data Analyst & Data Scientist</p>
                                 </div>
                             </div>
 
@@ -98,7 +98,7 @@ export default function ContactUsLanding() {
                             </h1>
 
                             <p className="text-gray-400 text-lg leading-relaxed max-w-md font-sans border-l-2 border-white/10 pl-6">
-                                I help companies and brands build digital products that are not only functional but visually compelling.
+                                I help organizations decode their data to drive growth, optimize performance, and build intelligent systems.
                             </p>
                         </motion.div>
 

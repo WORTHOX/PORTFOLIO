@@ -214,10 +214,10 @@ export default function HomeLanding({ isPreloaderActive, hasLandingIntroPlayed, 
                         src={L1Bg}
                         alt=""
                         className="w-full h-full object-cover scale-x-[-1]"
-                        initial={{ scale: 1, opacity: 0.5 }}
+                        initial={{ scale: 1, opacity: 1 }}
                         animate={{
                             scale: [1, 1.15, 1],
-                            opacity: [0.5, 0.85, 0.5],
+                            opacity: 1,
                         }}
                         transition={{
                             duration: 20,
@@ -285,13 +285,13 @@ export default function HomeLanding({ isPreloaderActive, hasLandingIntroPlayed, 
                                 </FadeContent>
 
                                 <div className="flex flex-col md:flex-row items-center justify-start gap-2 md:gap-3 text-xs md:text-sm font-mono text-gray-400 uppercase tracking-widest">
-                                    <span>Creative Developer</span>
+                                    <span>Data Analyst</span>
                                     <span className="hidden md:inline text-[var(--color-neon-purple)]">|</span>
-                                    <span>Problem Solver</span>
+                                    <span>Data Scientist</span>
                                 </div>
 
                                 <p className="mt-4 text-sm md:text-base text-gray-400 max-w-lg font-sans leading-relaxed">
-                                    Hi there! I'm glad you stopped by. I build digital experiences with heart and precision. Think of this as our shared space to innovate—let's make something amazing together.
+                                    Hi there! I'm glad you stopped by. I transform complex datasets into actionable insights and intelligent systems. Think of this as our shared space to innovate—let's uncover the patterns that drive the future.
                                 </p>
                             </div>
 
