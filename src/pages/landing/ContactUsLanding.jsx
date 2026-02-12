@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { FaPaperPlane, FaArrowRight, FaCheck } from 'react-icons/fa';
 import L5aBg from '../../assets/images/backgrounds/L5a.jpg';
 import ContactPP from '../../assets/images/ContactPP.png';
+import emailjs from '@emailjs/browser';
 
 export default function ContactUsLanding() {
     const [formState, setFormState] = useState({
@@ -13,14 +14,47 @@ export default function ContactUsLanding() {
         message: ''
     });
 
+    const [isSending, setIsSending] = useState(false);
+    const [sendError, setSendError] = useState(null);
+    const [sendSuccess, setSendSuccess] = useState(false);
+
     const handleChange = (e) => {
         setFormState({ ...formState, [e.target.name]: e.target.value });
+        if (sendError) setSendError(null);
+        if (sendSuccess) setSendSuccess(false);
     };
 
-    const handleSubmit = (e) => {
+    const handleSubmit = async (e) => {
         e.preventDefault();
-        console.log("Form Submitted:", formState);
-        window.location.href = `mailto:sumitprasad.work@gmail.com?subject=Project Inquiry: ${formState.name}&body=Name: ${formState.name}%0D%0AEmail: ${formState.email}%0D%0AOrganization: ${formState.organization}%0D%0AService Needed: ${formState.serviceNeed}%0D%0A%0D%0AMessage:%0D%0A${formState.message}`;
+        setIsSending(true);
+        setSendError(null);
+        setSendSuccess(false);
+
+        // --- EMAILJS CONFIGURATION ---
+        // Replace these with your actual IDs from EmailJS dashboard
+        const SERVICE_ID = 'YOUR_SERVICE_ID';
+        const TEMPLATE_ID = 'YOUR_TEMPLATE_ID';
+        const PUBLIC_KEY = 'YOUR_PUBLIC_KEY';
+
+        const templateParams = {
+            from_name: formState.name,
+            from_email: formState.email,
+            organization: formState.organization,
+            service_need: formState.serviceNeed,
+            message: formState.message,
+            to_name: 'Sumit Prasad' // To identify who receives the mail
+        };
+
+        try {
+            await emailjs.send(SERVICE_ID, TEMPLATE_ID, templateParams, PUBLIC_KEY);
+            setSendSuccess(true);
+            setFormState({ name: '', email: '', organization: '', serviceNeed: '', message: '' });
+        } catch (error) {
+            console.error('EmailJS Error:', error);
+            setSendError('Failed to send message. Please try again or email sumitprasad.work@gmail.com directly.');
+        } finally {
+            setIsSending(false);
+        }
     };
 
     return (
@@ -187,14 +221,40 @@ export default function ContactUsLanding() {
                                 </div>
                             </div>
 
+                            {/* Status Messages */}
+                            <AnimatePresence>
+                                {sendSuccess && (
+                                    <motion.div
+                                        initial={{ opacity: 0, height: 0 }}
+                                        animate={{ opacity: 1, height: 'auto' }}
+                                        exit={{ opacity: 0, height: 0 }}
+                                        className="mb-4 p-4 bg-cyan-500/10 border border-cyan-500/20 text-cyan-400 rounded-lg text-sm flex items-center gap-3"
+                                    >
+                                        <FaCheck className="flex-shrink-0" /> Your message has been sent successfully! I'll get back to you soon.
+                                    </motion.div>
+                                )}
+                                {sendError && (
+                                    <motion.div
+                                        initial={{ opacity: 0, height: 0 }}
+                                        animate={{ opacity: 1, height: 'auto' }}
+                                        exit={{ opacity: 0, height: 0 }}
+                                        className="mb-4 p-4 bg-rose-500/10 border border-rose-500/20 text-rose-400 rounded-lg text-sm"
+                                    >
+                                        {sendError}
+                                    </motion.div>
+                                )}
+                            </AnimatePresence>
+
                             {/* Submit Action - Pushed Down with PT-10 */}
                             <div className="pt-10 mt-auto border-t border-white/10 flex justify-end">
                                 <button
                                     type="submit"
-                                    className="group relative px-6 py-2 bg-white text-black font-bold uppercase tracking-widest text-xs rounded-lg overflow-hidden transition-all hover:bg-gray-100 hover:scale-[1.01] hover:shadow-lg"
+                                    disabled={isSending}
+                                    className={`group relative px-6 py-2 bg-white text-black font-bold uppercase tracking-widest text-xs rounded-lg overflow-hidden transition-all hover:bg-gray-100 hover:scale-[1.01] hover:shadow-lg disabled:opacity-50 disabled:cursor-not-allowed`}
                                 >
                                     <span className="relative z-10 flex items-center justify-center gap-2">
-                                        Send Message <FaPaperPlane className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+                                        {isSending ? 'Sending...' : 'Send Message'}
+                                        {!isSending && <FaPaperPlane className="group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />}
                                     </span>
                                 </button>
                             </div>
