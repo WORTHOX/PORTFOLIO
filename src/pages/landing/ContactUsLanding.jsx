@@ -9,26 +9,9 @@ export default function ContactUsLanding() {
         name: '',
         email: '',
         organization: '',
-        services: [],
+        serviceNeed: '',
         message: ''
     });
-
-    const servicesList = [
-        "Data Analysis",
-        "Machine Learning",
-        "Predictive Modeling",
-        "Data Engineering",
-        "Business Intelligence"
-    ];
-
-    const toggleService = (service) => {
-        setFormState(prev => {
-            if (prev.services.includes(service)) {
-                return { ...prev, services: prev.services.filter(s => s !== service) };
-            }
-            return { ...prev, services: [...prev.services, service] };
-        });
-    };
 
     const handleChange = (e) => {
         setFormState({ ...formState, [e.target.name]: e.target.value });
@@ -37,7 +20,7 @@ export default function ContactUsLanding() {
     const handleSubmit = (e) => {
         e.preventDefault();
         console.log("Form Submitted:", formState);
-        window.location.href = `mailto:sumitprasad.work@gmail.com?subject=Project Inquiry: ${formState.name}&body=Name: ${formState.name}%0D%0AEmail: ${formState.email}%0D%0AOrganization: ${formState.organization}%0D%0AServices: ${formState.services.join(', ')}%0D%0A%0D%0AMessage:%0D%0A${formState.message}`;
+        window.location.href = `mailto:sumitprasad.work@gmail.com?subject=Project Inquiry: ${formState.name}&body=Name: ${formState.name}%0D%0AEmail: ${formState.email}%0D%0AOrganization: ${formState.organization}%0D%0AService Needed: ${formState.serviceNeed}%0D%0A%0D%0AMessage:%0D%0A${formState.message}`;
     };
 
     return (
@@ -175,20 +158,17 @@ export default function ContactUsLanding() {
                                 {/* 02 Services */}
                                 <div className="space-y-5">
                                     <h4 className="text-xs font-mono uppercase tracking-widest text-gray-500 mb-4 border-b border-white/10 pb-2">02. What do you need?</h4>
-                                    <div className="flex flex-wrap gap-3">
-                                        {servicesList.map((service) => (
-                                            <button
-                                                type="button"
-                                                key={service}
-                                                onClick={() => toggleService(service)}
-                                                className={`px-5 py-2.5 rounded-full text-xs font-medium transition-all duration-300 border ${formState.services.includes(service)
-                                                    ? 'bg-white/90 text-black border-white shadow-sm'
-                                                    : 'bg-transparent text-gray-500 border-white/10 hover:border-white/40 hover:text-gray-300'
-                                                    }`}
-                                            >
-                                                {service}
-                                            </button>
-                                        ))}
+                                    <div className="space-y-2">
+                                        <label className="text-sm text-gray-400 ml-1">Service or Project Type</label>
+                                        <input
+                                            type="text"
+                                            name="serviceNeed"
+                                            value={formState.serviceNeed}
+                                            onChange={handleChange}
+                                            placeholder="e.g. Data Visualization, ML Model Development..."
+                                            required
+                                            className="w-full bg-black/20 border-b border-white/20 rounded-t-lg px-4 py-3 focus:outline-none focus:border-cyan-500/50 focus:bg-white/[0.02] transition-colors duration-300 text-white placeholder-gray-600"
+                                        />
                                     </div>
                                 </div>
 
