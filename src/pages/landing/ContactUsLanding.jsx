@@ -41,7 +41,7 @@ export default function ContactUsLanding() {
     };
 
     return (
-        <div className="relative h-screen bg-[#050505] text-white selection:bg-cyan-500/30 overflow-hidden flex flex-col">
+        <div className="relative min-h-screen bg-[#050505] text-white selection:bg-cyan-500/30 overflow-y-auto flex flex-col">
             {/* Background Image L5a - Fixed & Parallax-like */}
             <div className="fixed inset-0 z-0">
                 <img
@@ -53,14 +53,14 @@ export default function ContactUsLanding() {
                 <div className="absolute inset-0 opacity-[0.03] bg-[url('https://grainy-gradients.vercel.app/noise.svg')] mix-blend-overlay"></div>
             </div>
 
-            {/* Main Content Container - Stretched to fill height */}
-            <div className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-12 h-full flex flex-col justify-center py-6">
+            {/* Main Content Container - Allowed to grow naturally */}
+            <div className="relative z-10 w-full max-w-7xl mx-auto px-6 md:px-12 flex flex-col justify-center py-20">
                 {/* 
                    GRID FIX: Removed 'items-center'. 
                    Now columns stretch/align to top by default.
                    This allows exact alignment of left content top with form content top.
                 */}
-                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16 h-full max-h-[92vh]">
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-16">
 
                     {/* 
                        Left Column: 
@@ -68,7 +68,7 @@ export default function ContactUsLanding() {
                        - pt-8 md:pt-12: Matches the padding of the Form Container (p-8 md:p-12).
                        - This ensures "Sumit Prasad" aligns horizontally with "01. Who are you?"
                     */}
-                    <div className="lg:col-span-5 flex flex-col justify-between h-full pt-8 md:pt-12 pb-2">
+                    <div className="lg:col-span-5 flex flex-col justify-between pt-8 md:pt-12 pb-2">
                         <motion.div
                             initial={{ opacity: 0, x: -20 }}
                             animate={{ opacity: 1, x: 0 }}
@@ -121,15 +121,15 @@ export default function ContactUsLanding() {
                     </div>
 
                     {/* Right Column: The Form - Full Height Stretch */}
-                    <div className="lg:col-span-7 h-full flex flex-col justify-center">
+                    <div className="lg:col-span-7 flex flex-col justify-center">
                         <motion.form
                             initial={{ opacity: 0, y: 30 }}
                             animate={{ opacity: 1, y: 0 }}
                             transition={{ delay: 0.2, duration: 0.8 }}
                             onSubmit={handleSubmit}
-                            className="w-full bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-8 md:p-12 flex flex-col h-full max-h-[85vh] shadow-[0_0_50px_rgba(0,0,0,0.3)]"
+                            className="w-full bg-white/5 backdrop-blur-xl border border-white/10 rounded-3xl p-8 md:p-12 flex flex-col shadow-[0_0_50px_rgba(0,0,0,0.3)]"
                         >
-                            <div className="space-y-6 flex-grow overflow-y-auto pr-2 custom-scrollbar flex flex-col">
+                            <div className="space-y-6 flex-grow flex flex-col">
                                 {/* 01 Identity */}
                                 <div className="space-y-5">
                                     <h4 className="text-xs font-mono uppercase tracking-widest text-gray-500 mb-4 border-b border-white/10 pb-2">01. Who are you?</h4>
@@ -199,8 +199,8 @@ export default function ContactUsLanding() {
                                         name="message"
                                         value={formState.message}
                                         onChange={handleChange}
-                                        rows="12"
-                                        style={{ minHeight: '400px' }}
+                                        rows="6"
+                                        style={{ minHeight: '150px' }}
                                         placeholder="Tell me about your project, goals, and timeline..."
                                         className="w-full bg-black/20 border-b border-white/20 rounded-t-lg px-4 py-3 focus:outline-none focus:border-cyan-500/50 focus:bg-white/[0.02] transition-colors duration-300 text-white placeholder-gray-600 resize-none h-full"
                                     ></textarea>
