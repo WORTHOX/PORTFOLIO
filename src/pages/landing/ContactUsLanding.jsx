@@ -1,9 +1,8 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { FaPaperPlane, FaArrowRight, FaCheck } from 'react-icons/fa';
+import { FaPaperPlane, FaCheck } from 'react-icons/fa';
 import L5aBg from '../../assets/images/backgrounds/L5a.jpg';
 import ContactPP from '../../assets/images/ContactPP.png';
-import emailjs from '@emailjs/browser';
 
 export default function ContactUsLanding() {
     const [formState, setFormState] = useState({
@@ -30,27 +29,32 @@ export default function ContactUsLanding() {
         setSendError(null);
         setSendSuccess(false);
 
-        // --- EMAILJS CONFIGURATION ---
-        // Replace these with your actual IDs from EmailJS dashboard
-        const SERVICE_ID = 'YOUR_SERVICE_ID';
-        const TEMPLATE_ID = 'YOUR_TEMPLATE_ID';
-        const PUBLIC_KEY = 'YOUR_PUBLIC_KEY';
-
-        const templateParams = {
-            from_name: formState.name,
-            from_email: formState.email,
-            organization: formState.organization,
-            service_need: formState.serviceNeed,
-            message: formState.message,
-            to_name: 'Sumit Prasad' // To identify who receives the mail
-        };
-
         try {
-            await emailjs.send(SERVICE_ID, TEMPLATE_ID, templateParams, PUBLIC_KEY);
-            setSendSuccess(true);
-            setFormState({ name: '', email: '', organization: '', serviceNeed: '', message: '' });
+            const response = await fetch("https://formsubmit.co/ajax/sumitprasad.work@gmail.com", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    "Accept": "application/json"
+                },
+                body: JSON.stringify({
+                    name: formState.name,
+                    email: formState.email,
+                    organization: formState.organization,
+                    project_type: formState.serviceNeed,
+                    message: formState.message,
+                    _subject: `New Portfolio Message from ${formState.name}`,
+                    _template: "table"
+                })
+            });
+
+            if (response.ok) {
+                setSendSuccess(true);
+                setFormState({ name: '', email: '', organization: '', serviceNeed: '', message: '' });
+            } else {
+                throw new Error("Form submission failed");
+            }
         } catch (error) {
-            console.error('EmailJS Error:', error);
+            console.error('Submission Error:', error);
             setSendError('Failed to send message. Please try again or email sumitprasad.work@gmail.com directly.');
         } finally {
             setIsSending(false);
