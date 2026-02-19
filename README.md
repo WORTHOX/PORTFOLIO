@@ -2,8 +2,10 @@
   <img src="https://readme-typing-svg.demolab.com?font=Bebas+Neue&size=50&duration=3000&pause=1000&color=FFFFFF&center=true&vCenter=true&multiline=true&width=700&height=120&lines=SUMIT+PRASAD;DATA+SCIENCE+%7C+3D+WEB+%7C+CINEMATIC+UX" alt="Typing SVG" />
 </p>
 
+<br />
+
 <p align="center">
-  <a href="https://workhox.workmitra.com"><img src="https://img.shields.io/badge/🔴_LIVE-Enter_Experience-000000?style=for-the-badge&labelColor=1a1a2e" alt="Live" /></a>
+  <a href="https://sumit.workmitraa.com"><img src="https://img.shields.io/badge/🔴_LIVE-Enter_Experience-000000?style=for-the-badge&labelColor=1a1a2e" alt="Live" /></a>
   <img src="https://img.shields.io/badge/Status-Operational-00ff88?style=for-the-badge&labelColor=0d1117" alt="Status" />
   <img src="https://img.shields.io/badge/Security-Hardened-ff3366?style=for-the-badge&labelColor=0d1117" alt="Security" />
 </p>
@@ -147,38 +149,6 @@ The default cursor is replaced with a magnetic, animated dot that responds to ho
 
 ---
 
-## 📂 Project Structure
-
-```
-Portfolio/
-├── src/
-│   ├── pages/
-│   │   ├── landing/          # 5 cinematic entry points
-│   │   │   ├── HomeLanding       → 3D Monolith + Spiral scroll
-│   │   │   ├── ProjectsLanding   → Data Science projects
-│   │   │   ├── WorksLanding      → Professional experience
-│   │   │   ├── InterestsLanding  → Rotating gallery
-│   │   │   └── ContactUsLanding  → FormSubmit.co integration
-│   │   └── info/             # 4 deep-dive pages
-│   │       ├── HomeInfo          → Academic timeline + traits grid
-│   │       ├── ProjectsInfo      → Technical breakdowns
-│   │       ├── WorksInfo         → DRDO & ACKO experiences
-│   │       └── InterestsInfo     → Auto-rotating photo gallery
-│   ├── components/           # 12 reusable units
-│   │   ├── Preloader             → Liquid SVG + particles
-│   │   ├── DecryptedText         → Cipher text animation
-│   │   ├── CustomCursor          → Magnetic cursor
-│   │   ├── BackgroundRippleEffect→ Simplex noise canvas
-│   │   ├── Layout                → Navigation + footer
-│   │   ├── WatermarkOverlay      → IP protection
-│   │   └── ...
-│   └── contexts/
-│       └── PerformanceContext    → Adaptive quality system
-└── vite.config.js            → Obfuscation + security headers
-```
-
----
-
 ## ⚡ Performance & Security
 
 <table>
@@ -237,7 +207,7 @@ npm run build
 
 <p align="center">
   <a href="https://github.com/WORTHOX"><img src="https://img.shields.io/badge/GitHub-WORTHOX-181717?style=for-the-badge&logo=github" /></a>
-  <a href="https://workhox.workmitra.com"><img src="https://img.shields.io/badge/Portfolio-Live_Experience-000000?style=for-the-badge" /></a>
+  <a href="https://sumit.workmitraa.com"><img src="https://img.shields.io/badge/Portfolio-Live_Experience-000000?style=for-the-badge" /></a>
 </p>
 
 <p align="center">
