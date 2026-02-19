@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="https://readme-typing-svg.demolab.com?font=Bebas+Neue&size=50&duration=3000&pause=1000&color=FFFFFF&center=true&vCenter=true&multiline=true&width=700&height=120&lines=SUMIT+PRASAD;DATA+SCIENCE+%7C+3D+WEB+%7C+CINEMATIC+UX" alt="Typing SVG" />
+  <img src="https://readme-typing-svg.demolab.com?font=Bebas+Neue&size=50&duration=3000&pause=1000&color=FFFFFF&center=true&vCenter=true&multiline=true&width=800&height=180&lines=SUMIT+PRASAD;DATA+SCIENCE+%7C+3D+WEB+%7C+CINEMATIC+UX" alt="Typing SVG" />
 </p>
 
 <br />
@@ -26,7 +26,18 @@
 
 This is not a standard portfolio. It is a **cinematic, fullscreen 3D experience** built from scratch. Every interaction—from the first click to the last scroll—is choreographed with frame-perfect timing, custom physics, and layered animations. The entire site operates as a **single, immersive narrative** rather than a collection of static pages.
 
-> **Design Philosophy**: *"Treat the browser like a movie set, not a document viewer."*
+> **Design Philosophy**: *"Treat the browser like a movie set, not a document viewer. Every bit of data has a story; 3D is the language we use to tell it loudly."*
+
+---
+
+## 👁️ The Vision: Data Meets Cinema
+
+In the modern web, information is usually static. This project challenges that by merging the precision of **Data Analysis** with the impact of **Cinematics**. 
+
+### Why this is different:
+- **Zero Library Bloat**: Despite the 3D depth, the site is highly optimized using a Rust-based build engine.
+- **Cognitive Flow**: The navigation doesn't just "move" you; it "transports" you. Transition durations are calculated to match the human eye's natural focus pattern.
+- **Intelligence First**: Behind the glassmorphism and refraction lies a structure optimized for a Data Scientist's persona—clean, structured, and deep.
 
 ---
 
