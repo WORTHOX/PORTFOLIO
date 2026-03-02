@@ -47,25 +47,25 @@ The user experience is designed as a **theatrical sequence**. No page is accessi
 
 ```
 ┌─────────────────────────────────────────────────────────────────────┐
-│                        THE EXPERIENCE FLOW                         │
-│                                                                    │
-│  ┌──────────┐    ┌──────────┐    ┌──────────┐    ┌──────────────┐  │
-│  │  ACT  1  │───▸│  ACT  2  │───▸│  ACT  3  │───▸│   ACT  4     │  │
-│  │ Fullscre-│    │  Liquid  │    │   3D     │    │   Landing    │  │
-│  │ en Gate  │    │ Preloader│    │ Monolith │    │    Pages     │  │
-│  └──────────┘    └──────────┘    └──────────┘    └──────────────┘  │
-│       ▾               ▾               ▾                ▾           │
-│   User Click     SVG Mask Fill   Spiral Physics    Scroll-driven   │
-│   to Enter       + Particle FX   + Refraction      Transitions    │
-│                                                                    │
-│                              ┌──────────────┐                      │
-│                              │   ACT  5     │                      │
-│                              │  Deep-dive   │                      │
-│                              │  Info Pages  │                      │
-│                              └──────────────┘                      │
-│                                     ▾                              │
-│                              Parallax + Grids                      │
-│                              + Rotating Gallery                    │
+│                        THE EXPERIENCE FLOW                          │
+│                                                                     │
+│  ┌──────────┐    ┌──────────┐    ┌──────────┐    ┌──────────────┐   │
+│  │  ACT  1  │───▸│  ACT  2  │───▸│  ACT  3  │───▸│   ACT  4     │   │
+│  │ Fullscre-│    │  Liquid  │    │   3D     │    │   Landing    │   │
+│  │ en Gate  │    │ Preloader│    │ Monolith │    │    Pages     │   │
+│  └──────────┘    └──────────┘    └──────────┘    └──────────────┘   │
+│       ▾               ▾               ▾                ▾            │
+│   User Click     SVG Mask Fill   Spiral Physics    Scroll-driven    │
+│   to Enter       + Particle FX   + Refraction      Transitions      │
+│                                                                     │
+│                              ┌──────────────┐                       │
+│                              │   ACT  5     │                       │
+│                              │  Deep-dive   │                       │
+│                              │  Info Pages  │                       │
+│                              └──────────────┘                       │
+│                                     ▾                               │
+│                              Parallax + Grids                       │
+│                              + Rotating Gallery                     │
 └─────────────────────────────────────────────────────────────────────┘
 ```
 
