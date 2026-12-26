@@ -1,13 +1,13 @@
 
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { motion } from 'framer-motion';
+import { motion as Motion } from 'framer-motion';
 
 const Footer = () => {
     return (
         <footer className="w-full bg-black text-white py-20 px-8 md:px-16 border-t border-white/10 relative z-10">
             {/* Top Section: CTA */}
-            <motion.div
+            <Motion.div
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ duration: 0.8, ease: "easeOut" }}
@@ -30,19 +30,19 @@ const Footer = () => {
                         <span className="text-lg">↗</span>
                     </a>
                 </div>
-            </motion.div>
+            </Motion.div>
 
             {/* Divider */}
-            <motion.div
+            <Motion.div
                 initial={{ scaleX: 0 }}
                 whileInView={{ scaleX: 1 }}
                 transition={{ duration: 1.5, ease: "circOut" }}
                 viewport={{ once: true }}
                 className="w-full h-px bg-white/20 mb-16 origin-left"
-            ></motion.div>
+            ></Motion.div>
 
             {/* Bottom Section: Info & Links */}
-            <motion.div
+            <Motion.div
                 initial={{ opacity: 0 }}
                 whileInView={{ opacity: 1 }}
                 transition={{ duration: 1, delay: 0.2 }}
@@ -90,10 +90,10 @@ const Footer = () => {
                         Crafting digital experiences that merge technical precision with artistic intuition.
                     </p>
                 </div>
-            </motion.div>
+            </Motion.div>
 
             {/* Background Texture Overlay */}
-            <div className="absolute inset-0 opacity-10 pointer-events-none bg-[url('https://grainy-gradients.vercel.app/noise.svg')] mix-blend-overlay"></div>
+            <div className="absolute inset-0 opacity-10 pointer-events-none bg-[url('/noise.png')] mix-blend-overlay"></div>
         </footer>
     );
 };

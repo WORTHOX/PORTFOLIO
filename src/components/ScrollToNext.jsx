@@ -1,8 +1,19 @@
 import React, { useRef, useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { motion, useSpring, useTransform, useMotionValue } from 'framer-motion';
+import { motion as Motion, useSpring, useTransform, useMotionValue } from 'framer-motion';
+
+import { isCompactScreen } from '../mobileLanding';
 
 export default function ScrollToNext({ nextPath, nextName }) {
+    if (isCompactScreen()) {
+        return <div className="detail-next relative z-40 py-10 px-6">
+            <a href={nextPath} className="flex items-center justify-between gap-4 border border-white/20 rounded-lg p-5 text-base font-medium text-white min-h-14">Next: {nextName || 'Explore'} <span aria-hidden="true">→</span></a>
+        </div>;
+    }
+    return <DesktopScrollToNext nextPath={nextPath} />;
+}
+
+function DesktopScrollToNext({ nextPath }) {
     const containerRef = useRef(null);
     const navigate = useNavigate();
 
@@ -122,30 +133,30 @@ export default function ScrollToNext({ nextPath, nextName }) {
         >
             <div className="relative z-50 flex flex-col items-center justify-center px-6 text-center max-w-4xl mx-auto w-full">
 
-                <motion.h2
+                <Motion.h2
                     initial={{ opacity: 0, y: 20 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     transition={{ duration: 0.8 }}
                     className="text-2xl md:text-3xl font-serif italic text-white mb-8 leading-tight selection:bg-cyan-500/30"
                 >
                     {quote}
-                </motion.h2>
+                </Motion.h2>
 
                 {/* Progress Bar Track: Smaller width (w-32 approx 128px), h-3 thickness, Center Origin */}
                 <div className="w-32 h-3 bg-white/20 rounded-full overflow-hidden mb-6 relative backdrop-blur-sm border border-white/10">
-                    <motion.div
+                    <Motion.div
                         style={{ scaleX }}
                         className="absolute top-0 left-0 bottom-0 w-full bg-cyan-400 origin-center shadow-[0_0_20px_rgba(34,211,238,0.8)]"
                     />
                 </div>
 
                 <div className="flex items-center gap-3">
-                    <motion.span
+                    <Motion.span
                         animate={{ opacity: isLockedState ? 1 : 0.5, scale: isLockedState ? 1.05 : 1 }}
                         className="text-xs font-mono uppercase tracking-[0.2em] text-gray-300 transition-colors duration-300"
                     >
                         {isLockedState ? "SCROLL TO FILL" : "SCROLL DOWN"}
-                    </motion.span>
+                    </Motion.span>
                 </div>
             </div>
         </div>

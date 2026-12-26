@@ -1,18 +1,28 @@
-import React, { useRef, useState, useEffect } from 'react';
-import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import { PerspectiveCamera, MeshTransmissionMaterial, Float, Environment } from '@react-three/drei';
+import { useRef } from 'react';
+import { useFrame, useThree } from '@react-three/fiber';
+import { PerspectiveCamera, MeshTransmissionMaterial, Float } from '@react-three/drei';
 import * as THREE from 'three';
-import { motion } from "framer-motion";
-import { useNavigate, useLocation } from 'react-router-dom';
+import { motion as Motion } from "framer-motion";
+import SceneCanvas, { SceneEnvironment } from '../../components/SceneCanvas';
+import { useLandingScroll } from '../../hooks/useLandingScroll';
+import { compactPrismPlacement, usePrismSlot } from '../../hooks/usePrismPlacement';
+import { usePerformance } from '../../contexts/PerformanceContext';
+import hdr from '../../assets/environments/empty_warehouse_01_1k.hdr?url';
 import FadeContent from "../../components/FadeContent";
-import useAutoScrollReset from '../../hooks/useAutoScrollReset';
-import L4Bg from '../../assets/images/backgrounds/L4a.jpg'; // Experimental: L4 Background
+import L4Bg from '../../assets/images/backgrounds/L4a.webp'; // Experimental: L4 Background
 
 // The "Artifact" - TorusKnot (Organic/Creative)
-function InterestArtifact({ scrollProgress }) {
+function InterestArtifact({ scrollProgress, prismSlotRef }) {
+    const { settings, reducedMotion } = usePerformance();
     const meshRef = useRef();
     const groupRef = useRef();
-    const { mouse } = useThree();
+    const { mouse, viewport, size } = useThree();
+    const slotBounds = usePrismSlot(prismSlotRef);
+    // The original knot's silhouette is identical at lower tessellation.
+    // Keep its full 128 × 32 mesh on capable GPUs and reduce triangles on phones.
+    const tubularSegments = settings.animationQuality === 'high' ? 128 : settings.animationQuality === 'medium' ? 96 : 64;
+    const radialSegments = settings.animationQuality === 'high' ? 32 : settings.animationQuality === 'medium' ? 24 : 16;
+    const knotArgs = [1.3, 0.4, tubularSegments, radialSegments];
 
     useFrame((state) => {
         if (!groupRef.current) return;
@@ -37,9 +47,13 @@ function InterestArtifact({ scrollProgress }) {
         const idleStrength = Math.max(0, 1 - t * 10);
 
         // 3. Apply Position
-        groupRef.current.position.x = finalX;
+        // Portrait/small-screen composition gives text and the prism separate space.
+        const compact = size.width < 1024;
+        const placement = compact ? compactPrismPlacement(size, viewport, slotBounds.current, 2.35) : null;
+        groupRef.current.scale.setScalar(compact ? THREE.MathUtils.lerp(placement.scale, 1, centerStrength) : 1);
+        groupRef.current.position.x = finalX * (compact ? 0.12 : Math.min(1, viewport.width / 9));
         groupRef.current.position.z = finalZ;
-        groupRef.current.position.y = Math.sin(state.clock.elapsedTime * 0.5) * 0.1 * idleStrength;
+        groupRef.current.position.y = (compact ? placement.y * Math.max(0, 1 - t * 2) : 0) + Math.sin(state.clock.elapsedTime * 0.5) * 0.1 * idleStrength;
 
         // 4. Rotations
         const spiralRotY = -t * Math.PI * 4; // Mirrored Spin
@@ -53,7 +67,7 @@ function InterestArtifact({ scrollProgress }) {
         // Mesh Logic
         if (meshRef.current) {
             // Constant spin (Y axis like HomePage)
-            meshRef.current.rotation.y += 0.002;
+            if (!reducedMotion) meshRef.current.rotation.y += 0.002;
 
             // Idle bob (scaled)
             meshRef.current.position.y = Math.sin(state.clock.elapsedTime * 0.5) * 0.1 * idleStrength;
@@ -71,39 +85,44 @@ function InterestArtifact({ scrollProgress }) {
 
     return (
         <group ref={groupRef} position={[-2.5, 0, 0]}>
-            <Float speed={scrollProgress < 0.1 ? 1.5 : 0} rotationIntensity={scrollProgress < 0.1 ? 0.05 : 0} floatIntensity={scrollProgress < 0.1 ? 0.5 : 0}>
-                <mesh ref={meshRef}>
-                    <boxGeometry args={[1.8, 4.5, 1.8]} />
-                    <MeshTransmissionMaterial
-                        backside
-                        samples={16}
-                        thickness={0.5}
-                        chromaticAberration={0.3 + (scrollProgress * 2)}
-                        anisotropy={0.3}
-                        distortion={0.2 + (scrollProgress * 2)}
-                        distortionScale={0.3}
-                        temporalDistortion={0.1}
-                        color="#ff00cc" // Neon Pink
-                        metalness={0.4}
-                        roughness={0.3}
-                    />
-                </mesh>
-                <mesh scale={[0.5, 0.8, 0.5]}>
-                    <boxGeometry args={[1.8, 4.5, 1.8]} />
-                    <meshBasicMaterial color="#00f3ff" wireframe transparent opacity={0.1 + scrollProgress} />
-                </mesh>
+            <Float speed={!reducedMotion && scrollProgress < 0.1 ? 1.5 : 0} rotationIntensity={scrollProgress < 0.1 ? 0.05 : 0} floatIntensity={scrollProgress < 0.1 ? 0.5 : 0}>
+                {/* Restored from src/prisms/backup/InterestsLanding_original_prism.txt.
+                    Keep the transmission shell and wireframe on the same animated group. */}
+                <group ref={meshRef}>
+                    <mesh>
+                        <torusKnotGeometry args={knotArgs} />
+                        <MeshTransmissionMaterial
+                            backside={settings.animationQuality !== 'low'}
+                            samples={settings.prismSamples}
+                            resolution={settings.animationQuality === 'low' ? 128 : 256}
+                            thickness={0.5}
+                            chromaticAberration={0.6 + (scrollProgress * 2)}
+                            anisotropy={0.4}
+                            distortion={0.5 + (scrollProgress * 2)}
+                            distortionScale={0.6}
+                            temporalDistortion={0.2}
+                            color="#ff00cc"
+                            metalness={0.5}
+                            roughness={0.15}
+                        />
+                    </mesh>
+                    <mesh scale={[1.02, 1.02, 1.02]}>
+                        <torusKnotGeometry args={knotArgs} />
+                        <meshBasicMaterial color="#00f3ff" wireframe transparent opacity={0.05 + scrollProgress} />
+                    </mesh>
+                </group>
             </Float>
         </group>
     );
 }
 
-function SceneLighting() {
+function SceneLighting({ onReady }) {
     return (
         <>
             <ambientLight intensity={0.4} />
             <spotLight position={[15, 15, 10]} intensity={2} angle={0.4} penumbra={1} color="#ff00cc" />
             <pointLight position={[-10, -5, -10]} intensity={1.5} color="#00f3ff" />
-            <Environment preset="warehouse" />
+            <SceneEnvironment files={hdr} onReady={onReady} />
         </>
     );
 }
@@ -111,91 +130,19 @@ function SceneLighting() {
 // ... (InterestArtifact component remains unchanged) ...
 
 export default function InterestsLanding() {
-    const navigate = useNavigate();
-    const location = useLocation();
-    const [scrollProgress, setScrollProgress] = useState(0);
-    const [hasNavigated, setHasNavigated] = useState(false);
-
-    // REVERSE ANIMATION: Detect if returning from info page
-    useEffect(() => {
-        const shouldAnimate = location.state?.reverseAnimation;
-        if (location.state?.reverseAnimation) {
-            window.history.replaceState({}, document.title);
-        }
-
-        if (shouldAnimate && location.pathname === '/interests') {
-            setHasNavigated(true);
-            const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
-            window.scrollTo(0, maxScroll);
-
-
-            requestAnimationFrame(() => {
-                setTimeout(() => {
-                    const startScroll = maxScroll;
-                    const endScroll = 0;
-                    const duration = 3400;
-                    const startTime = performance.now();
-
-                    // 3-Phase Variable Speed: 25% in 0.83s, 50% in 1.63s, 25% in 0.94s
-                    const customEasing = (timeProgress) => {
-                        if (timeProgress <= 0.2441) {
-                            return 0.25 * (timeProgress / 0.2441);
-                        }
-                        if (timeProgress <= 0.7235) {
-                            return 0.25 + (0.50 * ((timeProgress - 0.2441) / 0.4794));
-                        }
-                        return 0.75 + (0.25 * ((timeProgress - 0.7235) / 0.2765));
-                    };
-
-                    const animateScroll = (currentTime) => {
-                        const elapsed = currentTime - startTime;
-                        const timeProgress = Math.min(elapsed / duration, 1);
-                        const scrollProgress = customEasing(timeProgress);
-
-                        const currentScroll = startScroll + (endScroll - startScroll) * scrollProgress;
-                        window.scrollTo(0, currentScroll);
-
-                        if (timeProgress < 1) {
-                            requestAnimationFrame(animateScroll);
-                        } else {
-                            setTimeout(() => setHasNavigated(false), 500);
-                        }
-                    };
-
-                    requestAnimationFrame(animateScroll);
-                }, 100);
-            });
-
-            window.history.replaceState({}, document.title);
-        }
-    }, [location]);
-
-    useEffect(() => {
-        const handleScroll = () => {
-            const totalScroll = document.documentElement.scrollHeight - window.innerHeight;
-            const currentScroll = window.scrollY;
-            const progress = Math.min(Math.max(currentScroll / totalScroll, 0), 1);
-            setScrollProgress(progress);
-
-            if (progress > 0.99 && !hasNavigated) {
-                setHasNavigated(true);
-                navigate('/interests/info');
-            }
-        };
-        window.addEventListener('scroll', handleScroll);
-        return () => window.removeEventListener('scroll', handleScroll);
-    }, [hasNavigated, navigate]);
+    const prismSlotRef = useRef(null);
+    const { scrollProgress, onSceneReady } = useLandingScroll('/interests/info');
 
     const uiOpacity = Math.max(0, 1 - (scrollProgress * 2.5));
     const whiteoutOpacity = Math.max(0, (scrollProgress - 0.9) * 10);
 
     return (
-        <div className="relative w-full h-[800vh] bg-[#030005]">
+        <div data-cinematic-progress={scrollProgress.toFixed(3)} className="immersive-landing relative w-full h-[800vh] bg-[#030005]">
             {/* 1. FIXED BACKGROUND */}
             <div className="fixed inset-0 z-0">
                 {/* Experimental Background Image (Alive) */}
                 <div className="absolute inset-0 z-[-2] overflow-hidden">
-                    <motion.img
+                    <Motion.img
                         src={L4Bg}
                         alt=""
                         className="w-full h-full object-cover"
@@ -214,26 +161,26 @@ export default function InterestsLanding() {
                 {/* Background Gradient overlay */}
                 <div className="absolute inset-0 bg-gradient-to-b from-[#1a001a]/90 via-[#030005]/60 to-[#0f0a00]/90 z-[-1]"></div>
 
-                <Canvas>
+                <SceneCanvas onReady={onSceneReady} color="#ff00cc" shape="torus-knot">
                     <PerspectiveCamera makeDefault position={[0, 0, 8]} />
-                    <SceneLighting />
-                    <InterestArtifact scrollProgress={scrollProgress} />
-                </Canvas>
+                    <SceneLighting onReady={onSceneReady} />
+                    <InterestArtifact scrollProgress={scrollProgress} prismSlotRef={prismSlotRef} />
+                </SceneCanvas>
             </div>
 
             {/* 2. FIXED UI (Mirrored) */}
             <div
-                className="fixed inset-0 z-10 w-full max-w-7xl mx-auto px-8 grid grid-cols-1 lg:grid-cols-5 h-screen pointer-events-none transition-opacity duration-100"
+                className="fixed inset-0 z-10 w-full max-w-7xl mx-auto px-6 sm:px-8 grid grid-cols-1 lg:grid-cols-5 h-[100dvh] pointer-events-none transition-opacity duration-100"
                 style={{ opacity: uiOpacity }}
             >
                 {/* Left Column: Empty */}
-                <div className="col-span-1 lg:col-span-2"></div>
+                <div className="hidden lg:block lg:col-span-2"></div>
 
                 {/* Right Column: Content */}
-                <motion.div
-                    className="col-span-1 lg:col-span-3 flex flex-col justify-between h-full pointer-events-auto pl-4 md:pl-0 py-24 md:py-32 lg:pr-12 text-right items-end"
+                <Motion.div
+                    className="landing-prism-content col-span-1 lg:col-span-3 flex flex-col justify-between h-full pointer-events-auto pl-0 lg:pl-4 pt-20 pb-24 md:py-24 lg:py-32 lg:pr-12 text-right items-end"
                 >
-                    <div className="flex flex-col justify-center space-y-2 items-end">
+                    <div className="landing-prism-copy flex flex-col justify-center space-y-2 items-end">
                         <div className="mb-1">
                             <span className="text-xs font-mono text-[#ff00cc] tracking-[0.2em] uppercase opacity-80">
                                 Beyond the Code
@@ -248,7 +195,7 @@ export default function InterestsLanding() {
                             delay={500}
                             style={{ opacity: 0 }}
                         >
-                            <motion.h1
+                            <Motion.h1
                                 className="text-4xl md:text-7xl font-bebas uppercase mb-1 text-white tracking-wider cursor-default select-none leading-none origin-top-right text-right relative"
                                 initial={{ x: 20 }}
                                 animate={{ x: 0 }}
@@ -259,10 +206,10 @@ export default function InterestsLanding() {
                                     Interests
 
                                 </span>
-                            </motion.h1>
+                            </Motion.h1>
                         </FadeContent>
 
-                        <div className="flex flex-col md:flex-row items-center justify-end gap-2 md:gap-3 text-xs md:text-sm font-mono text-gray-400 uppercase tracking-widest">
+                        <div className="landing-prism-meta flex flex-col md:flex-row items-end md:items-center justify-end gap-2 md:gap-3 text-xs md:text-sm font-mono text-gray-400 uppercase tracking-widest">
                             <span>Music</span>
                             <span className="hidden md:inline text-[#ffcc00]">|</span>
                             <span>Art</span>
@@ -275,17 +222,17 @@ export default function InterestsLanding() {
                         </p>
                     </div>
 
+                    <div ref={prismSlotRef} aria-hidden="true" className="landing-prism-slot flex-1 min-h-0 lg:hidden pointer-events-none" />
                     <div className="mt-6">
-                        <div
-                            className="inline-flex items-center gap-2 cursor-pointer opacity-60 hover:opacity-100 transition-opacity"
+                        <button type="button" className="inline-flex items-center gap-2 cursor-pointer opacity-60 hover:opacity-100 transition-opacity"
                             onClick={() => window.scrollTo({ top: window.innerHeight, behavior: 'smooth' })}
                         >
                             <span className="text-xs font-mono text-[#ff00cc] whitespace-nowrap leading-tight animate-pulse">
                                 Scroll To Jam
                             </span>
-                        </div>
+                        </button>
                     </div>
-                </motion.div>
+                </Motion.div>
             </div>
 
             {/* 3. WHITEOUT */}

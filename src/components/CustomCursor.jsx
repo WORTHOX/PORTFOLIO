@@ -1,8 +1,7 @@
-import React, { useEffect, useState, useRef } from 'react';
-import { motion, useSpring, useMotionValue, useTransform } from 'framer-motion';
+import React, { useEffect, useState } from 'react';
+import { motion as Motion, useSpring, useMotionValue } from 'framer-motion';
 
 export default function CustomCursor() {
-    const cursorRef = useRef(null);
     const [isHovering, setIsHovering] = useState(false);
     const [isClicking, setIsClicking] = useState(false);
 
@@ -43,12 +42,12 @@ export default function CustomCursor() {
             window.removeEventListener('mouseup', handleMouseUp);
             window.removeEventListener('mouseover', handleMouseOver);
         };
-    }, []);
+    }, [mouseX, mouseY]);
 
     return (
         <div id="cursor-container">
             {/* Main Dot */}
-            <motion.div
+            <Motion.div
                 className="fixed top-0 left-0 w-3 h-3 bg-white rounded-full pointer-events-none z-[10000] mix-blend-difference"
                 style={{
                     x: mouseX,
@@ -60,7 +59,7 @@ export default function CustomCursor() {
             />
 
             {/* Follower Ring */}
-            <motion.div
+            <Motion.div
                 className="fixed top-0 left-0 w-8 h-8 border border-white rounded-full pointer-events-none z-[9999] mix-blend-difference"
                 style={{
                     x: cursorX,

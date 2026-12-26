@@ -1,37 +1,38 @@
 import React from 'react';
 import ScrollToNext from '../../components/ScrollToNext';
 import Footer from '../../components/Footer';
-import { motion } from 'framer-motion';
+import { motion as Motion } from 'framer-motion';
 import { FaGithub, FaExternalLinkAlt } from 'react-icons/fa';
-import L3eBg from '../../assets/images/backgrounds/L3e.jpg';
+import L3eBg from '../../assets/images/backgrounds/L3e.webp';
 
 // --- COMPONENTS ---
 const SectionHeader = ({ title, subtitle, color = "text-purple-400" }) => (
-    <div className="mb-16 md:mb-24 relative pl-4 md:pl-0 border-l-2 border-white/10 md:border-none">
+    <div className="mb-10 md:mb-24 relative pl-4 md:pl-0 border-l-2 border-white/10 md:border-none">
+        {subtitle && <div className={`mb-2 text-xs sm:text-sm font-mono ${color} uppercase tracking-widest`}>{subtitle}</div>}
         <h2 className="text-5xl md:text-8xl font-bebas text-white opacity-90 leading-none">{title}</h2>
         <div className={`absolute -bottom-4 left-0 md:left-2 w-24 h-1 bg-gradient-to-r from-purple-500 to-transparent`}></div>
-        {subtitle && <div className={`absolute top-0 left-6 md:left-2 text-sm font-mono ${color} uppercase tracking-widest translate-y-2 md:-translate-y-full`}>{subtitle}</div>}
+
     </div>
 );
 
-const ProjectCard = ({ title, type, stack, description, points, links, index }) => {
+const ProjectCard = ({ title, type, stack, points, links, index }) => {
     // Dynamic top offset for sticky stacking effect
     // Base offset (e.g., 8rem / 128px) + incremental step
     const stickyTop = `calc(15vh + ${index * 40}px)`;
 
     return (
-        <motion.div
-            style={{ top: stickyTop }}
+        <Motion.div
+            style={{ "--sticky-top": stickyTop }}
             initial={{ opacity: 0, y: 50, scale: 0.95 }}
             whileInView={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 0.6, delay: 0.1 }}
             viewport={{ once: true, margin: "-10%" }}
-            className="sticky w-full mb-24 last:mb-0"
+            className="relative md:sticky md:top-[var(--sticky-top)] w-full mb-8 md:mb-24 last:mb-0"
         >
-            <div className="group relative border border-white/10 bg-[#080808] backdrop-blur-xl p-8 md:p-12 hover:border-purple-500/40 transition-all duration-500 shadow-2xl shadow-black/50 overflow-hidden">
+            <div className="group relative border border-white/10 bg-[#080808] backdrop-blur-xl p-5 md:p-12 hover:border-purple-500/40 transition-all duration-500 shadow-2xl shadow-black/50 overflow-hidden">
 
                 {/* Card Index (Subtle Background Number) */}
-                <span className="absolute -top-6 -right-6 text-[120px] font-bebas text-white/5 group-hover:text-purple-500/10 transition-colors pointer-events-none select-none">
+                <span aria-hidden="true" className="hidden md:block absolute -top-6 -right-6 text-[120px] font-bebas text-white/5 group-hover:text-purple-500/10 transition-colors pointer-events-none select-none">
                     0{index + 1}
                 </span>
 
@@ -47,15 +48,15 @@ const ProjectCard = ({ title, type, stack, description, points, links, index }) 
                         </div>
                         <div className="flex gap-6 mt-6 md:mt-0">
                             {links.github && (
-                                <a href={links.github} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-gray-500 hover:text-white transition-colors group/link">
+                                <a href={links.github} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-gray-300 hover:text-white transition-colors group/link">
                                     <FaGithub size={20} />
-                                    <span className="text-xs font-mono opacity-0 group-hover/link:opacity-100 transition-opacity translate-x-2 group-hover/link:translate-x-0">CODE</span>
+                                    <span className="text-xs font-mono opacity-100 md:opacity-0 group-hover/link:opacity-100 transition-opacity translate-x-2 group-hover/link:translate-x-0">CODE</span>
                                 </a>
                             )}
                             {links.live && (
-                                <a href={links.live} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-gray-500 hover:text-purple-400 transition-colors group/link">
+                                <a href={links.live} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-gray-300 hover:text-purple-400 transition-colors group/link">
                                     <FaExternalLinkAlt size={18} />
-                                    <span className="text-xs font-mono opacity-0 group-hover/link:opacity-100 transition-opacity translate-x-2 group-hover/link:translate-x-0">DEMO</span>
+                                    <span className="text-xs font-mono opacity-100 md:opacity-0 group-hover/link:opacity-100 transition-opacity translate-x-2 group-hover/link:translate-x-0">DEMO</span>
                                 </a>
                             )}
                         </div>
@@ -67,7 +68,7 @@ const ProjectCard = ({ title, type, stack, description, points, links, index }) 
 
                     <ul className="space-y-4 mb-8">
                         {points.slice(1).map((point, idx) => (
-                            <li key={idx} className="flex items-start gap-4 text-gray-500 font-light text-sm leading-relaxed">
+                            <li key={idx} className="flex items-start gap-4 text-gray-300 font-light text-sm leading-relaxed">
                                 <span className="w-1.5 h-1.5 rounded-full bg-purple-500/50 mt-2 shrink-0"></span>
                                 {point}
                             </li>
@@ -83,7 +84,7 @@ const ProjectCard = ({ title, type, stack, description, points, links, index }) 
                     </div>
                 </div>
             </div>
-        </motion.div>
+        </Motion.div>
     );
 };
 
@@ -93,13 +94,13 @@ export default function ProjectsInfo() {
 
             {/* Background Texture - L3 (Purple/Industrial Theme) */}
             <div className="fixed inset-0 z-0 pointer-events-none">
-                <img src={L3eBg} alt="" className="w-full h-full object-cover opacity-85" />
+                <picture><source media="(max-width: 767px)" srcSet="/mobile/L3e.webp" /><img src={L3eBg} alt="" className="w-full h-full object-cover opacity-85" /></picture>
                 <div className="absolute inset-0 bg-gradient-to-b from-black via-black/80 to-black"></div>
-                <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 mix-blend-overlay"></div>
+                <div className="absolute inset-0 bg-[url('/noise.png')] opacity-20 mix-blend-overlay"></div>
             </div>
 
-            <main className="relative z-10 px-6 md:px-12 py-32 max-w-[1400px] mx-auto">
-                <div className="flex flex-col justify-center items-start min-h-[50vh] mb-24">
+            <main className="relative z-10 px-5 md:px-12 pt-24 pb-12 md:py-32 max-w-[1400px] mx-auto">
+                <div className="flex flex-col justify-center items-start min-h-0 md:min-h-[50vh] mb-12 md:mb-24">
                     <span className="font-mono text-purple-400 tracking-[0.3em] uppercase text-sm block mb-4">Innovation & Code</span>
                     <h1 className="text-[12vw] lg:text-[10rem] font-bebas leading-[0.8] tracking-tighter text-white mix-blend-difference mb-6">
                         BUILD <br />
@@ -108,7 +109,7 @@ export default function ProjectsInfo() {
                 </div>
 
                 {/* --- PROJECT DECK --- */}
-                <section className="pb-64"> {/* Extra padding bottom for last card scroll */}
+                <section className="pb-12 md:pb-64"> {/* Extra padding bottom for last card scroll */}
                     <SectionHeader title="DEPLOYMENTS" subtitle="SELECTED WORKS" />
 
                     <div className="flex flex-col mt-16 px-2 md:px-0">

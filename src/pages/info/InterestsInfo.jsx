@@ -1,54 +1,55 @@
 import React, { useState, useEffect } from 'react';
 import { FaPalette, FaFighterJet, FaMapMarkedAlt, FaCube } from 'react-icons/fa';
-import L4fBg from '../../assets/images/backgrounds/L4f.jpg';
+import L4fBg from '../../assets/images/backgrounds/L4f.webp';
 import Footer from '../../components/Footer';
 import ScrollToNext from '../../components/ScrollToNext';
 
 // --- IMAGE SETS ---
 
 // Set 1: Frame 2 (Exploration)
-import ImgSet1_A from '../../assets/images/portfolio use/1.jpg';
-import ImgSet1_B from '../../assets/images/portfolio use/2.jpg';
-import ImgSet1_C from '../../assets/images/portfolio use/3.jpg';
+import ImgSet1_A from '../../assets/images/portfolio use/1.webp';
+import ImgSet1_B from '../../assets/images/portfolio use/2.webp';
+import ImgSet1_C from '../../assets/images/portfolio use/3.webp';
 
 // Set 2: Frame 4 (Aesthetics)
-import ImgSet2_A from '../../assets/images/portfolio use/5.jpg';
-import ImgSet2_B from '../../assets/images/portfolio use/6.jpg';
+import ImgSet2_A from '../../assets/images/portfolio use/5.webp';
+import ImgSet2_B from '../../assets/images/portfolio use/6.webp';
 
 // Set 3: Frame 3 (Hardware)
-import ImgSet3_A from '../../assets/images/portfolio use/10.jpg';
-import ImgSet3_B from '../../assets/images/portfolio use/11.jpg';
+import ImgSet3_A from '../../assets/images/portfolio use/10.webp';
+import ImgSet3_B from '../../assets/images/portfolio use/11.webp';
 
 // Set 4: Frame 5 (Adventure - Bottom Wide)
-import ImgSet4_A from '../../assets/images/portfolio use/13.jpg';
-import ImgSet4_B from '../../assets/images/portfolio use/14.jpg';
+import ImgSet4_A from '../../assets/images/portfolio use/13.webp';
+import ImgSet4_B from '../../assets/images/portfolio use/14.webp';
 
 // Leftovers: Frame 1 (Elevation - Biggest)
-import Leftover1 from '../../assets/images/portfolio use/20240922_094125.jpg';
-import Leftover2 from '../../assets/images/portfolio use/20240922_172834.jpg';
-import Leftover3 from '../../assets/images/portfolio use/20240923_123438.jpg';
-import Leftover4 from '../../assets/images/portfolio use/20251220_112306.jpg';
-import Leftover6 from '../../assets/images/portfolio use/IMG20220910164846.jpg';
-import Leftover7 from '../../assets/images/portfolio use/IMG20221015175954.jpg';
-import Leftover8 from '../../assets/images/portfolio use/IMG20221129165932.jpg';
-import Leftover9 from '../../assets/images/portfolio use/IMG20230214163604.jpg';
+import Leftover1 from '../../assets/images/portfolio use/20240922_094125.webp';
+import Leftover2 from '../../assets/images/portfolio use/20240922_172834.webp';
+import Leftover3 from '../../assets/images/portfolio use/20240923_123438.webp';
+import Leftover4 from '../../assets/images/portfolio use/20251220_112306.webp';
+import Leftover6 from '../../assets/images/portfolio use/IMG20220910164846.webp';
+import Leftover7 from '../../assets/images/portfolio use/IMG20221015175954.webp';
+import Leftover8 from '../../assets/images/portfolio use/IMG20221129165932.webp';
+import Leftover9 from '../../assets/images/portfolio use/IMG20230214163604.webp';
 
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion as Motion, AnimatePresence } from 'framer-motion';
 
 // --- COMPONENTS ---
 
-const RotatingImage = ({ currentImage, title, subtitle, index, className }) => {
+const RotatingImage = ({ currentImage, images, title, subtitle, index, className }) => {
     return (
-        <motion.div
+        <Motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className={`relative group overflow-hidden border border-white/10 ${className}`}
+            data-gallery-images={JSON.stringify(images)} className={`relative group overflow-hidden border border-white/10 ${className}`}
         >
             <AnimatePresence mode="wait">
-                <motion.img
+                <Motion.img
                     key={currentImage}
                     src={currentImage}
+                    loading="lazy" decoding="async"
                     alt={title}
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
@@ -62,20 +63,21 @@ const RotatingImage = ({ currentImage, title, subtitle, index, className }) => {
                 <span className="text-rose-400 font-mono text-xs uppercase tracking-widest">{index} • {subtitle}</span>
                 <h3 className="text-xl md:text-2xl font-bebas text-white mt-1 group-hover:translate-x-2 transition-transform duration-500">{title}</h3>
             </div>
-        </motion.div>
+        </Motion.div>
     );
 };
 
 const SectionHeader = ({ title, subtitle, color = "text-rose-400" }) => (
-    <div className="mb-16 md:mb-24 relative pl-4 md:pl-0 border-l-2 border-white/10 md:border-none">
+    <div className="mb-10 md:mb-24 relative pl-4 md:pl-0 border-l-2 border-white/10 md:border-none">
+        {subtitle && <div className={`mb-2 text-xs sm:text-sm font-mono ${color} uppercase tracking-widest`}>{subtitle}</div>}
         <h2 className="text-5xl md:text-8xl font-bebas text-white opacity-90 leading-none">{title}</h2>
         <div className={`absolute -bottom-4 left-0 md:left-2 w-24 h-1 bg-gradient-to-r from-rose-500 to-transparent`}></div>
-        {subtitle && <div className={`absolute top-0 left-6 md:left-2 text-sm font-mono ${color} uppercase tracking-widest translate-y-2 md:-translate-y-full`}>{subtitle}</div>}
+
     </div>
 );
 
 const InterestCard = ({ icon, title, description, delay, large, tall }) => (
-    <motion.div
+    <Motion.div
         initial={{ opacity: 0, scale: 0.9 }}
         whileInView={{ opacity: 1, scale: 1 }}
         transition={{ duration: 0.5, delay }}
@@ -90,7 +92,7 @@ const InterestCard = ({ icon, title, description, delay, large, tall }) => (
         <p className="text-gray-300 font-light text-sm leading-relaxed relative z-10 group-hover:text-white transition-colors ml-4 border-l border-rose-500/30 pl-4">
             {description}
         </p>
-    </motion.div>
+    </Motion.div>
 );
 
 // Define sets outside to prevent re-renders
@@ -123,13 +125,13 @@ export default function InterestsInfo() {
 
             {/* Background Texture - L4 (Rose/Personal Theme) */}
             <div className="fixed inset-0 z-0 pointer-events-none">
-                <img src={L4fBg} alt="" className="w-full h-full object-cover" />
+                <picture><source media="(max-width: 767px)" srcSet="/mobile/L4f.webp" /><img src={L4fBg} alt="" className="w-full h-full object-cover" /></picture>
                 <div className="absolute inset-0 bg-gradient-to-b from-black via-black/80 to-black"></div>
-                <div className="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20 mix-blend-overlay"></div>
+                <div className="absolute inset-0 bg-[url('/noise.png')] opacity-20 mix-blend-overlay"></div>
             </div>
 
-            <main className="relative z-10 px-6 md:px-12 py-32 max-w-[1400px] mx-auto">
-                <div className="flex flex-col justify-center items-start min-h-[50vh] mb-24">
+            <main className="relative z-10 px-5 md:px-12 pt-24 pb-12 md:py-32 max-w-[1400px] mx-auto">
+                <div className="flex flex-col justify-center items-start min-h-0 md:min-h-[50vh] mb-12 md:mb-24">
                     <span className="font-mono text-rose-400 tracking-[0.3em] uppercase text-sm block mb-4">Passion & Soul</span>
                     <h1 className="text-[12vw] lg:text-[10rem] font-bebas leading-[0.8] tracking-tighter text-white mix-blend-difference mb-6">
                         LIFE <br />
@@ -196,7 +198,7 @@ export default function InterestsInfo() {
 
                         {/* 1. Large Highlight - Focal Point */}
                         <RotatingImage
-                            currentImage={IMAGE_SETS[0][indices[0]]}
+                            currentImage={IMAGE_SETS[0][indices[0]]} images={IMAGE_SETS[0]}
                             title="MISTY PEAKS"
                             subtitle="ELEVATION"
                             index="01"
@@ -205,7 +207,7 @@ export default function InterestsInfo() {
 
                         {/* 2. Side Panel Upper */}
                         <RotatingImage
-                            currentImage={IMAGE_SETS[1][indices[1]]}
+                            currentImage={IMAGE_SETS[1][indices[1]]} images={IMAGE_SETS[1]}
                             title="THE UNKNOWN"
                             subtitle="EXPLORATION"
                             index="02"
@@ -214,7 +216,7 @@ export default function InterestsInfo() {
 
                         {/* 3. Side Panel Lower */}
                         <RotatingImage
-                            currentImage={IMAGE_SETS[2][indices[2]]}
+                            currentImage={IMAGE_SETS[2][indices[2]]} images={IMAGE_SETS[2]}
                             title="CIRCUITRY"
                             subtitle="HARDWARE"
                             index="03"
@@ -223,7 +225,7 @@ export default function InterestsInfo() {
 
                         {/* 4. Bottom Row Left */}
                         <RotatingImage
-                            currentImage={IMAGE_SETS[3][indices[3]]}
+                            currentImage={IMAGE_SETS[3][indices[3]]} images={IMAGE_SETS[3]}
                             title="DIGITAL DREAMSCAPES"
                             subtitle="AESTHETICS"
                             index="04"
@@ -232,7 +234,7 @@ export default function InterestsInfo() {
 
                         {/* 5. Bottom Row Right */}
                         <RotatingImage
-                            currentImage={IMAGE_SETS[4][indices[4]]}
+                            currentImage={IMAGE_SETS[4][indices[4]]} images={IMAGE_SETS[4]}
                             title="HORIZON BEYOND"
                             subtitle="ADVENTURE"
                             index="05"

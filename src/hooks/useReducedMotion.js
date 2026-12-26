@@ -1,23 +1,10 @@
-import { useEffect, useRef } from 'react';
+import { useSyncExternalStore } from 'react';
 
-/**
- * Custom hook for reduced motion support
- * Returns true if user prefers reduced motion
- */
-export const useReducedMotion = () => {
-    const prefersReducedMotion = useRef(false);
-
-    useEffect(() => {
-        const mediaQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-        prefersReducedMotion.current = mediaQuery.matches;
-
-        const handleChange = (e) => {
-            prefersReducedMotion.current = e.matches;
-        };
-
-        mediaQuery.addEventListener('change', handleChange);
-        return () => mediaQuery.removeEventListener('change', handleChange);
-    }, []);
-
-    return prefersReducedMotion.current;
+const query = '(prefers-reduced-motion: reduce)';
+const subscribe = callback => {
+    const media = window.matchMedia(query);
+    media.addEventListener('change', callback);
+    return () => media.removeEventListener('change', callback);
 };
+const getSnapshot = () => window.matchMedia(query).matches;
+export const useReducedMotion = () => useSyncExternalStore(subscribe, getSnapshot, () => false);

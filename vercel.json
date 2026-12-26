@@ -1,8 +1,21 @@
 {
-    "rewrites": [
-        {
-            "source": "/(.*)",
-            "destination": "/index.html"
-        }
-    ]
+  "rewrites": [
+    { "source": "/home", "destination": "/index.html" },
+    { "source": "/works", "destination": "/works.html" },
+    { "source": "/projects", "destination": "/projects.html" },
+    { "source": "/interests", "destination": "/interests.html" },
+    { "source": "/contact", "destination": "/contact.html" },
+    { "source": "/home/info", "destination": "/home-info.html" },
+    { "source": "/works/info", "destination": "/works-info.html" },
+    { "source": "/projects/info", "destination": "/projects-info.html" },
+    { "source": "/interests/info", "destination": "/interests-info.html" }
+  ],
+  "headers": [
+    { "source": "/(.*)", "headers": [
+      { "key": "X-Content-Type-Options", "value": "nosniff" },
+      { "key": "X-Frame-Options", "value": "SAMEORIGIN" },
+      { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+      { "key": "Permissions-Policy", "value": "camera=(), microphone=(), geolocation=()" }
+    ] }
+  ]
 }

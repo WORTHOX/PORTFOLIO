@@ -1,43 +1,21 @@
-import React, { createContext, useContext, useEffect, useState } from 'react';
+import { createContext, useContext, useEffect, useState } from 'react';
 import Lenis from 'lenis';
+import { usePerformance } from '../contexts/PerformanceContext';
 
 const LenisContext = createContext(null);
-
+// eslint-disable-next-line react-refresh/only-export-components
 export const useLenis = () => useContext(LenisContext);
 
-export const LenisProvider = ({ children }) => {
+export function LenisProvider({ children }) {
+    const { reducedMotion } = usePerformance();
     const [lenis, setLenis] = useState(null);
-
     useEffect(() => {
-        const lenisInstance = new Lenis({
-            duration: 0.5,  // Reduced to 0.5 for raw, immediate scroll
-            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-            direction: 'vertical',
-            gestureDirection: 'vertical',
-            smooth: true,
-            mouseMultiplier: 4.0,  // Increased from 3.0 for more snap
-            smoothTouch: true,
-            touchMultiplier: 12.0, // Increased from 8.5 for ultra-responsive feel
-        });
-
-        setLenis(lenisInstance);
-
-        function raf(time) {
-            lenisInstance.raf(time);
-            requestAnimationFrame(raf);
-        }
-
-        requestAnimationFrame(raf);
-
-        return () => {
-            lenisInstance.destroy();
-            setLenis(null);
-        };
-    }, []);
-
-    return (
-        <LenisContext.Provider value={lenis}>
-            {children}
-        </LenisContext.Provider>
-    );
-};
+        if (reducedMotion || matchMedia('(pointer: coarse)').matches) return;
+        const instance = new Lenis({ duration: 0.5, easing: t => Math.min(1, 1.001 - Math.pow(2, -10 * t)), smoothWheel: true, wheelMultiplier: 2, autoRaf: true });
+        // The state exposes the external Lenis instance to route effects.
+        // eslint-disable-next-line react-hooks/set-state-in-effect
+        setLenis(instance);
+        return () => instance.destroy();
+    }, [reducedMotion]);
+    return <LenisContext.Provider value={lenis}>{children}</LenisContext.Provider>;
+}

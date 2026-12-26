@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion as Motion } from "framer-motion";
 import gsap from "gsap";
 import DecryptedText from "./DecryptedText";
 import { BackgroundRippleEffect } from "./BackgroundRippleEffect";
@@ -15,7 +15,7 @@ const Preloader = ({ loading, name = "Sumit", duration = 4.0, onFinish }) => {
     const [particles, setParticles] = useState([]);
 
     // Sequential Animation States
-    const [line1, setLine1] = useState(false);
+    const line1 = loading;
     const [line2, setLine2] = useState(false);
     const [line3, setLine3] = useState(false);
 
@@ -23,11 +23,12 @@ const Preloader = ({ loading, name = "Sumit", duration = 4.0, onFinish }) => {
         if (loading) {
             // Trigger Text Sequence (Speed 45ms)
             // Line 1: "Crafting Digital Experiences" (28 chars) -> 1260ms
-            setLine1(true);
+
 
             const t1 = setTimeout(() => setLine2(true), 1260);
             // Line 2: "Welcome to my Creative Universe" (31 chars) -> 1395ms + 1260 start = 2655ms
             const t2 = setTimeout(() => setLine3(true), 2655);
+            const watchdog = setTimeout(onFinish, 8500);
 
             // ... (font ready check essentially same, slightly abbreviated for diff context if needed) ...
             document.fonts.ready.then(() => {
@@ -145,6 +146,8 @@ const Preloader = ({ loading, name = "Sumit", duration = 4.0, onFinish }) => {
             return () => {
                 clearTimeout(t1);
                 clearTimeout(t2);
+                clearTimeout(watchdog);
+                tl.kill();
             };
 
         }
@@ -153,7 +156,7 @@ const Preloader = ({ loading, name = "Sumit", duration = 4.0, onFinish }) => {
     return (
         <AnimatePresence mode="wait">
             {loading && (
-                <motion.div
+                <Motion.div
                     initial={{ opacity: 1 }}
                     exit={{ opacity: 0 }}
                     transition={{ duration: 0.5, delay: 0.5 }}
@@ -309,7 +312,7 @@ const Preloader = ({ loading, name = "Sumit", duration = 4.0, onFinish }) => {
                     {/* Particle Scattering Effect */}
                     <div className="fixed inset-0 z-[70] pointer-events-none">
                         {particles.map((particle) => (
-                            <motion.div
+                            <Motion.div
                                 key={particle.id}
                                 initial={{
                                     x: particle.x,
@@ -340,7 +343,7 @@ const Preloader = ({ loading, name = "Sumit", duration = 4.0, onFinish }) => {
                             />
                         ))}
                     </div>
-                </motion.div>
+                </Motion.div>
             )}
         </AnimatePresence>
     );

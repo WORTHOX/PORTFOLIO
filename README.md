@@ -133,7 +133,7 @@ The default cursor is replaced with a magnetic, animated dot that responds to ho
 <td>Three.js</td>
 <td>Framer Motion</td>
 <td>Tailwind CSS 4</td>
-<td>JS Obfuscation</td>
+<td>HTTP Security Headers</td>
 </tr>
 <tr>
 <td>React Router 7</td>
@@ -146,15 +146,15 @@ The default cursor is replaced with a magnetic, animated dot that responds to ho
 <td>Vite (Rolldown)</td>
 <td>Drei</td>
 <td>Lenis Scroll</td>
-<td>Google Fonts</td>
-<td>DevTools Guard</td>
+<td>Self-hosted Fonts</td>
+<td>Private Doc Requests</td>
 </tr>
 <tr>
-<td>DOMPurify</td>
+<td>Playwright</td>
 <td>Transmission Material</td>
 <td>AnimatePresence</td>
 <td>Glassmorphism</td>
-<td>.htaccess Rules</td>
+<td>Dependency Audit</td>
 </tr>
 </table>
 
@@ -177,11 +177,10 @@ The default cursor is replaced with a magnetic, animated dot that responds to ho
 <td width="50%">
 
 ### Security
-- 🔐 **JavaScript Obfuscation** (hexadecimal identifiers, string array encoding, dead code removal)
 - 🚫 **Source maps disabled** in production
 - 🛡️ **Security headers**: `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`
 - 🔒 `.htaccess` blocks access to `.git`, `.env`
-- 🧹 **DOMPurify** for sanitized content rendering
+- 🔏 **Private documents**: request verification directly; only the public CV is bundled
 
 </td>
 </tr>
@@ -196,13 +195,18 @@ The default cursor is replaced with a magnetic, animated dot that responds to ho
 git clone https://github.com/WORTHOX/PORTFOLIO.git
 
 # Install dependencies
-cd PORTFOLIO && npm install
+cd PORTFOLIO && npm ci
 
 # Start development server
 npm run dev
 
-# Production build (with obfuscation)
+# Production build
 npm run build
+
+# Browser regression checks against the production build
+npm run lint
+npx playwright install chromium
+npm test
 ```
 
 ---

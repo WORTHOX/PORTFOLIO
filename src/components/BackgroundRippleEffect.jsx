@@ -89,7 +89,7 @@ export const BackgroundRippleEffect = () => {
             <div className="pointer-events-none absolute inset-0 bg-black [mask-image:radial-gradient(ellipse_at_center,transparent_20%,black)]" />
 
             {/* Scanline Overlay (Optional, subtle noise) */}
-            <div className="pointer-events-none absolute inset-0 opacity-[0.03] bg-[url('https://grainy-gradients.vercel.app/noise.svg')]" />
+            <div className="pointer-events-none absolute inset-0 opacity-[0.03] bg-[url('/noise.png')]" />
         </div>
     );
 };

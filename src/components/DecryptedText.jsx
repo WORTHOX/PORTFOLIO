@@ -1,5 +1,5 @@
 import { useEffect, useState, useRef } from 'react';
-import { motion } from 'framer-motion';
+import { motion as Motion } from 'framer-motion';
 
 export default function DecryptedText({
     text,
@@ -175,7 +175,7 @@ export default function DecryptedText({
             : {};
 
     return (
-        <motion.span
+        <Motion.span
             ref={containerRef}
             className={`inline - block whitespace - pre - wrap ${parentClassName} `}
             {...hoverProps}
@@ -194,6 +194,6 @@ export default function DecryptedText({
                     );
                 })}
             </span>
-        </motion.span>
+        </Motion.span>
     );
 }

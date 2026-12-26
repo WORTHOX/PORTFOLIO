@@ -9,6 +9,11 @@ export const detectDevicePerformance = () => {
         return 'medium';
     }
 
+    // Content-only mobile routes use native scrolling and never need a GPU probe.
+    if (matchMedia('(max-width: 767px), (pointer: coarse) and (max-width: 1023px)').matches && /\/(?:info|contact)\/?$/.test(location.pathname)) {
+        return 'low';
+    }
+
     let score = 0;
 
     // 1. CPU Cores (weight: 30%)
@@ -33,6 +38,7 @@ export const detectDevicePerformance = () => {
         const debugInfo = gl.getExtension('WEBGL_debug_renderer_info');
         if (debugInfo) {
             const renderer = gl.getParameter(debugInfo.UNMASKED_RENDERER_WEBGL);
+            if (/swiftshader|llvmpipe|software/i.test(renderer)) { gl.getExtension("WEBGL_lose_context")?.loseContext(); return "low"; }
 
             // High-end GPUs
             if (renderer.match(/RTX|RX 6|M1|M2|M3|Apple GPU/i)) {
@@ -52,6 +58,8 @@ export const detectDevicePerformance = () => {
     } else {
         score += 5; // No WebGL support
     }
+
+    gl?.getExtension("WEBGL_lose_context")?.loseContext();
 
     // 4. Connection Speed (weight: 10%)
     const connection = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
@@ -74,6 +82,7 @@ export const detectDevicePerformance = () => {
     else score += 3;
 
     // Determine tier based on total score (out of 100)
+    if (matchMedia("(pointer: coarse)").matches && score >= 70) return "medium";
     if (score >= 70) return 'high';
     if (score >= 40) return 'medium';
     return 'low';
